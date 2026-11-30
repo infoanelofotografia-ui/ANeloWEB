@@ -3,30 +3,30 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>ANelo — Fotografía emocional en Madrid</title>
-  
+  <title>ANelo — Fotografía emocional</title>
+
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
-  
+
   <!-- Tipografías editoriales de Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Plus+Jakarta+Sans:wght@300;400;500&display=swap" rel="stylesheet">
-  
+
   <script>
     tailwind.config = {
       theme: {
         extend: {
           colors: {
             ivory: '#FFFFFF',       /* Blanco puro tipo galería */
-            charcoal: '#1E1C1A',    /* Carbón editorial principal */
-            earth: '#6E6A66',       /* Gris neutro cálido secundario */
-            sand: '#ECEAE6',        /* Línea divisoria muy fina */
-            stone: '#F8F7F5',       /* Fondo piedra sutil */
+            charcoal: '#1E1C1A',    /* Carbón editorial limpio */
+            earth: '#6E6A66',       /* Gris neutro suave */
+            sand: '#ECEAE6',        /* Línea divisoria sutil */
+            stone: '#F8F7F5',       /* Acento cálido mínimo */
           },
           fontFamily: {
             serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
-            sans: ['"Plus Jakarta Sans"', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+            sans: ['"Plus Jakarta Sans"', '-apple-system', 'sans-serif'],
           }
         }
       }
@@ -46,1134 +46,757 @@
       color: #FFFFFF;
     }
 
-    /* Transiciones entre páginas (SPA Multipágina) */
-    .page-view {
-      display: none;
-      opacity: 0;
-      transition: opacity 0.35s ease;
-    }
-    .page-view.active {
-      display: block;
-      opacity: 1;
+    .fade-in {
+      animation: fadeIn 0.35s ease forwards;
     }
 
-    /* Filtrado de galería en Portfolio */
-    .portfolio-card {
-      transition: opacity 0.3s ease, transform 0.3s ease;
-    }
-    .portfolio-card.hidden-card {
-      display: none;
-    }
-
-    /* Acordeón suave para Preguntas Frecuentes */
-    .faq-answer {
-      max-height: 0;
-      overflow: hidden;
-      transition: max-height 0.35s ease, opacity 0.3s ease;
-      opacity: 0;
-    }
-    .faq-item.open .faq-answer {
-      max-height: 360px;
-      opacity: 1;
-    }
-    .faq-item.open .faq-icon {
-      transform: rotate(45deg);
-    }
-
-    /* Garantía estricta de bordes en pico (90 grados) para cualquier imagen o marco fotográfico */
-    .sharp-photo,
-    .sharp-photo img {
-      border-radius: 0 !important;
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
     }
   </style>
 </head>
-<body class="bg-ivory text-charcoal font-sans font-light leading-relaxed selection:bg-charcoal selection:text-ivory min-h-screen flex flex-col">
+<body class="font-sans font-light leading-relaxed selection:bg-charcoal selection:text-ivory bg-ivory text-charcoal">
 
   <!-- =========================================================
-       CABECERA MINIMALISTA CON NAVEGACIÓN MULTIPÁGINA
+       VISTA PRINCIPAL (INICIO)
   ========================================================== -->
-  <header class="sticky top-0 z-40 bg-ivory/95 backdrop-blur-sm border-b border-sand/70">
-    <div class="max-w-7xl mx-auto px-6 sm:px-12 py-6 sm:py-7 flex flex-col lg:flex-row justify-between items-center gap-5">
-      <!-- Marca ANelo -->
-      <button type="button" data-nav="inicio" class="nav-trigger group flex flex-col items-center lg:items-start cursor-pointer text-left">
-        <span class="font-serif text-4xl sm:text-[2.65rem] font-normal tracking-[0.03em] text-charcoal leading-none">
+  <div id="home-view">
+
+    <!-- CABECERA MINIMALISTA -->
+    <header class="max-w-7xl mx-auto px-6 sm:px-12 py-8 sm:py-10 flex flex-col md:flex-row justify-between items-center gap-6">
+      <a href="#" class="group flex flex-col items-center md:items-start">
+        <span class="font-serif text-4xl sm:text-[2.6rem] font-normal tracking-[0.04em] text-charcoal leading-none">
           ANelo
         </span>
-        <span class="text-[10px] tracking-[0.24em] uppercase text-earth mt-1.5">
+        <span class="text-[10px] tracking-[0.22em] uppercase text-earth mt-1.5">
           Fotografía emocional
         </span>
-      </button>
+      </a>
 
-      <!-- Pestañas multipágina -->
-      <nav aria-label="Navegación principal" class="flex flex-wrap justify-center items-center gap-x-6 sm:gap-x-8 gap-y-2">
-        <button type="button" data-nav="inicio" class="nav-tab text-xs tracking-[0.16em] uppercase text-charcoal border-b border-charcoal py-1 transition-colors cursor-pointer">
-          Inicio
-        </button>
-        <button type="button" data-nav="portfolio" class="nav-tab text-xs tracking-[0.16em] uppercase text-earth hover:text-charcoal border-b border-transparent py-1 transition-colors cursor-pointer">
+      <nav class="flex flex-wrap justify-center items-center gap-x-7 sm:gap-x-9 gap-y-2">
+        <button type="button" data-open-portfolio="bodas" class="text-xs tracking-[0.16em] uppercase text-earth hover:text-charcoal transition-colors py-1 cursor-pointer">
           Portfolio
         </button>
-        <button type="button" data-nav="sobre-anelo" class="nav-tab text-xs tracking-[0.16em] uppercase text-earth hover:text-charcoal border-b border-transparent py-1 transition-colors cursor-pointer">
+        <a href="#proceso" class="text-xs tracking-[0.16em] uppercase text-earth hover:text-charcoal transition-colors py-1">
+          Proceso
+        </a>
+        <a href="#sobre-nosotros" class="text-xs tracking-[0.16em] uppercase text-earth hover:text-charcoal transition-colors py-1">
           Sobre ANelo
-        </button>
-        <button type="button" data-nav="testimonios" class="nav-tab text-xs tracking-[0.16em] uppercase text-earth hover:text-charcoal border-b border-transparent py-1 transition-colors cursor-pointer">
+        </a>
+        <a href="#testimonios" class="text-xs tracking-[0.16em] uppercase text-earth hover:text-charcoal transition-colors py-1">
           Testimonios
-        </button>
-        <button type="button" data-nav="preguntas" class="nav-tab text-xs tracking-[0.16em] uppercase text-earth hover:text-charcoal border-b border-transparent py-1 transition-colors cursor-pointer">
-          Preguntas
-        </button>
-        <button type="button" data-nav="contacto" class="nav-tab text-xs tracking-[0.16em] uppercase text-earth hover:text-charcoal border-b border-transparent py-1 transition-colors cursor-pointer">
+        </a>
+        <a href="#hablemos" class="text-xs tracking-[0.16em] uppercase text-charcoal border-b border-charcoal/40 hover:border-charcoal transition-colors py-1">
           Contacto
-        </button>
+        </a>
       </nav>
-    </div>
-  </header>
+    </header>
 
-  <main class="flex-1">
+    <!-- FOTOGRAFÍA HORIZONTAL EDITORIAL EN CABECERA (HCOLORBODA.jpg) -->
+    <section class="max-w-7xl mx-auto px-6 sm:px-12 mb-4 sm:mb-8">
+      <div class="aspect-[16/9] sm:aspect-[21/9] max-h-[62vh] w-full overflow-hidden rounded-sm bg-stone">
+        <img
+          id="hero-banner-img"
+          src=""
+          alt="ANelo — Fotografía emocional de bodas"
+          class="w-full h-full object-cover object-center transition-transform duration-1000 ease-out hover:scale-[1.015]"
+        >
+      </div>
+    </section>
 
-    <!-- =========================================================
-         PÁGINA 1: INICIO
-         Orden exacto:
-         (a) Hero -> (b) 6 Fotos Destacadas -> (c) Breve Sobre Nosotros + Cita ->
-         (d) Penúltimo: Cronograma 4 pasos -> (e) Último abajo del todo: Formulario rápido
-    ========================================================== -->
-    <div id="page-inicio" class="page-view active">
-      
-      <!-- (a) HERO EDITORIAL -->
-      <section class="max-w-3xl mx-auto px-6 sm:px-8 pt-14 pb-20 sm:pt-24 sm:pb-28 text-center">
-        <h1 class="font-serif text-4xl sm:text-6xl md:text-[4.15rem] font-light leading-[1.12] tracking-tight text-charcoal mb-7">
-          Instantes que no se repiten, recuerdos que duran <em class="italic font-light text-earth">para siempre</em>.
-        </h1>
-        <p class="font-sans font-light text-base sm:text-lg text-earth max-w-2xl mx-auto leading-relaxed tracking-[0.01em] mb-11">
-          Somos Andrés y Noelia. Retratamos historias reales de bodas, familia, embarazo y pareja en Madrid y donde nos llevéis, desde la calma, la luz natural y la emoción sincera.
+    <!-- HERO EDITORIAL -->
+    <section class="max-w-3xl mx-auto px-6 sm:px-8 pt-12 pb-20 sm:pt-16 sm:pb-24 text-center">
+      <h1 class="font-serif text-4xl sm:text-6xl md:text-[4.1rem] font-light leading-[1.12] tracking-tight text-charcoal mb-7">
+        Instantes que no se repiten, recuerdos que duran <em class="italic text-earth font-light">para siempre</em>.
+      </h1>
+      <p class="font-serif italic text-xl sm:text-2xl text-earth max-w-2xl mx-auto font-light leading-relaxed mb-10">
+        Somos Andrés y Noelia. Retratamos historias reales de bodas, familia, embarazo y pareja en Madrid y donde nos llevéis, con una mirada documental, cercana y sin artificios.
+      </p>
+      <div class="flex flex-col sm:flex-row justify-center items-center gap-4 sm:gap-6">
+        <button type="button" data-open-portfolio="bodas" class="w-full sm:w-auto px-8 py-3.5 bg-charcoal text-ivory text-xs tracking-[0.16em] uppercase rounded-sm hover:bg-charcoal/85 transition-colors duration-300 cursor-pointer">
+          Ver portfolio
+        </button>
+        <a href="#hablemos" class="w-full sm:w-auto px-8 py-3.5 border border-charcoal/25 text-charcoal text-xs tracking-[0.16em] uppercase rounded-sm hover:border-charcoal transition-colors duration-300">
+          Contadnos vuestra historia
+        </a>
+      </div>
+    </section>
+
+    <!-- SELECCIÓN DESTACADA (SOLO 6 FOTOGRAFÍAS) -->
+    <section id="destacados" class="max-w-7xl mx-auto px-6 sm:px-12 mb-32 sm:mb-40">
+      <div class="flex flex-col sm:flex-row justify-between items-baseline pb-6 mb-10 border-b border-sand gap-2">
+        <span class="text-[11px] tracking-[0.22em] uppercase text-earth">Selección destacada</span>
+        <span class="font-serif italic text-lg text-earth">Una pequeña muestra de nuestra mirada</span>
+      </div>
+
+      <!-- Cuadrícula de 6 fotos destacadas -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 sm:gap-10" id="featured-grid"></div>
+
+      <!-- Acceso directo al Portfolio completo dividido por categorías -->
+      <div class="mt-16 pt-12 border-t border-sand text-center">
+        <p class="text-[11px] tracking-[0.22em] uppercase text-earth mb-6">
+          Explorar el portfolio por categorías
         </p>
-        <div class="flex flex-col sm:flex-row justify-center items-center gap-4 sm:gap-5">
-          <button type="button" data-nav="portfolio" class="nav-trigger w-full sm:w-auto px-8 py-3.5 bg-charcoal text-ivory text-xs tracking-[0.16em] uppercase rounded-sm hover:bg-charcoal/85 transition-colors duration-300 cursor-pointer">
-            Ver portfolio
+        <div class="flex flex-wrap justify-center items-center gap-3 sm:gap-4 mb-7">
+          <button type="button" data-open-portfolio="bodas" class="px-6 py-2.5 border border-sand bg-stone/70 text-xs tracking-[0.16em] uppercase text-charcoal hover:border-charcoal transition-colors rounded-sm cursor-pointer">
+            Bodas
           </button>
-          <a href="#inicio-contacto-rapido" class="w-full sm:w-auto px-8 py-3.5 border border-charcoal/25 text-charcoal text-xs tracking-[0.16em] uppercase rounded-sm hover:border-charcoal transition-colors duration-300">
-            Contadnos vuestra historia
-          </a>
-        </div>
-      </section>
-
-      <!-- (b) SELECCIÓN DESTACADA (6 fotografías con bordes en pico 90º) -->
-      <section class="max-w-7xl mx-auto px-6 sm:px-12 mb-28 sm:mb-36">
-        <div class="flex flex-col sm:flex-row justify-between items-baseline border-b border-sand pb-5 mb-12 gap-2">
-          <span class="text-[11px] tracking-[0.22em] uppercase text-earth">Historias seleccionadas</span>
-          <span class="font-serif italic text-lg text-earth">Bodas · Pareja · Embarazo · Familia</span>
-        </div>
-
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 sm:gap-10">
-          <!-- Destacada 1 -->
-          <figure class="lightbox-item sharp-photo group cursor-pointer" data-group="home" data-title="El sí quiero · Luz de la tarde">
-            <div class="overflow-hidden rounded-none bg-stone aspect-[4/5]">
-              <img 
-                src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=900&q=85" 
-                onerror="this.src='https://placehold.co/800x1000/F8F7F5/6E6A66?text=ANelo+Bodas+01'"
-                alt="El sí quiero · Luz de la tarde" 
-                class="w-full h-full object-cover rounded-none transition-transform duration-700 ease-out group-hover:scale-[1.03]"
-                loading="lazy"
-              >
-            </div>
-            <figcaption class="mt-3 flex justify-between items-center text-[11px] tracking-wider text-earth/85 group-hover:text-charcoal transition-colors">
-              <span>El sí quiero · Luz de la tarde</span>
-              <span class="uppercase text-[10px] tracking-[0.16em]">Bodas</span>
-            </figcaption>
-          </figure>
-
-          <!-- Destacada 2 -->
-          <figure class="lightbox-item sharp-photo group cursor-pointer" data-group="home" data-title="Emoción sin artificios">
-            <div class="overflow-hidden rounded-none bg-stone aspect-[4/5]">
-              <img 
-                src="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=900&q=85" 
-                onerror="this.src='https://placehold.co/800x1000/F8F7F5/6E6A66?text=ANelo+Bodas+02'"
-                alt="Emoción sin artificios" 
-                class="w-full h-full object-cover rounded-none transition-transform duration-700 ease-out group-hover:scale-[1.03]"
-                loading="lazy"
-              >
-            </div>
-            <figcaption class="mt-3 flex justify-between items-center text-[11px] tracking-wider text-earth/85 group-hover:text-charcoal transition-colors">
-              <span>Emoción sin artificios</span>
-              <span class="uppercase text-[10px] tracking-[0.16em]">Bodas</span>
-            </figcaption>
-          </figure>
-
-          <!-- Destacada 3 -->
-          <figure class="lightbox-item sharp-photo group cursor-pointer" data-group="home" data-title="Paseo al atardecer">
-            <div class="overflow-hidden rounded-none bg-stone aspect-[4/5]">
-              <img 
-                src="https://images.unsplash.com/photo-1522673607200-164d1b6ce486?auto=format&fit=crop&w=900&q=85" 
-                onerror="this.src='https://placehold.co/800x1000/F8F7F5/6E6A66?text=ANelo+Pareja'"
-                alt="Paseo al atardecer" 
-                class="w-full h-full object-cover rounded-none transition-transform duration-700 ease-out group-hover:scale-[1.03]"
-                loading="lazy"
-              >
-            </div>
-            <figcaption class="mt-3 flex justify-between items-center text-[11px] tracking-wider text-earth/85 group-hover:text-charcoal transition-colors">
-              <span>Paseo al atardecer</span>
-              <span class="uppercase text-[10px] tracking-[0.16em]">Pareja</span>
-            </figcaption>
-          </figure>
-
-          <!-- Destacada 4 -->
-          <figure class="lightbox-item sharp-photo group cursor-pointer" data-group="home" data-title="La dulce espera">
-            <div class="overflow-hidden rounded-none bg-stone aspect-[4/5]">
-              <img 
-                src="https://images.unsplash.com/photo-1544126592-807ade215a0b?auto=format&fit=crop&w=900&q=85" 
-                onerror="this.src='https://placehold.co/800x1000/F8F7F5/6E6A66?text=ANelo+Embarazo'"
-                alt="La dulce espera" 
-                class="w-full h-full object-cover rounded-none transition-transform duration-700 ease-out group-hover:scale-[1.03]"
-                loading="lazy"
-              >
-            </div>
-            <figcaption class="mt-3 flex justify-between items-center text-[11px] tracking-wider text-earth/85 group-hover:text-charcoal transition-colors">
-              <span>La dulce espera</span>
-              <span class="uppercase text-[10px] tracking-[0.16em]">Embarazo</span>
-            </figcaption>
-          </figure>
-
-          <!-- Destacada 5 -->
-          <figure class="lightbox-item sharp-photo group cursor-pointer" data-group="home" data-title="Lo cotidiano hecho recuerdo">
-            <div class="overflow-hidden rounded-none bg-stone aspect-[4/5]">
-              <img 
-                src="https://images.unsplash.com/photo-1511895426328-dc8714191300?auto=format&fit=crop&w=900&q=85" 
-                onerror="this.src='https://placehold.co/800x1000/F8F7F5/6E6A66?text=ANelo+Familia'"
-                alt="Lo cotidiano hecho recuerdo" 
-                class="w-full h-full object-cover rounded-none transition-transform duration-700 ease-out group-hover:scale-[1.03]"
-                loading="lazy"
-              >
-            </div>
-            <figcaption class="mt-3 flex justify-between items-center text-[11px] tracking-wider text-earth/85 group-hover:text-charcoal transition-colors">
-              <span>Lo cotidiano hecho recuerdo</span>
-              <span class="uppercase text-[10px] tracking-[0.16em]">Familia</span>
-            </figcaption>
-          </figure>
-
-          <!-- Destacada 6 -->
-          <figure class="lightbox-item sharp-photo group cursor-pointer" data-group="home" data-title="Celebración bajo las luces">
-            <div class="overflow-hidden rounded-none bg-stone aspect-[4/5]">
-              <img 
-                src="https://images.unsplash.com/photo-1532712938310-34cb3982ef74?auto=format&fit=crop&w=900&q=85" 
-                onerror="this.src='https://placehold.co/800x1000/F8F7F5/6E6A66?text=ANelo+Bodas+03'"
-                alt="Celebración bajo las luces" 
-                class="w-full h-full object-cover rounded-none transition-transform duration-700 ease-out group-hover:scale-[1.03]"
-                loading="lazy"
-              >
-            </div>
-            <figcaption class="mt-3 flex justify-between items-center text-[11px] tracking-wider text-earth/85 group-hover:text-charcoal transition-colors">
-              <span>Celebración bajo las luces</span>
-              <span class="uppercase text-[10px] tracking-[0.16em]">Bodas</span>
-            </figcaption>
-          </figure>
-        </div>
-
-        <div class="mt-14 text-center">
-          <button type="button" data-nav="portfolio" class="nav-trigger px-9 py-3.5 border border-charcoal text-charcoal text-xs tracking-[0.18em] uppercase rounded-sm hover:bg-charcoal hover:text-ivory transition-colors duration-300 cursor-pointer">
-            Ver todo el portfolio
+          <button type="button" data-open-portfolio="parejas" class="px-6 py-2.5 border border-sand bg-stone/70 text-xs tracking-[0.16em] uppercase text-charcoal hover:border-charcoal transition-colors rounded-sm cursor-pointer">
+            Parejas
+          </button>
+          <button type="button" data-open-portfolio="familia" class="px-6 py-2.5 border border-sand bg-stone/70 text-xs tracking-[0.16em] uppercase text-charcoal hover:border-charcoal transition-colors rounded-sm cursor-pointer">
+            Familia &amp; Embarazo
           </button>
         </div>
-      </section>
+        <button type="button" data-open-portfolio="bodas" class="px-9 py-3.5 bg-charcoal text-ivory text-xs tracking-[0.18em] uppercase rounded-sm hover:bg-charcoal/85 transition-colors duration-300 cursor-pointer">
+          Abrir Portfolio completo
+        </button>
+      </div>
+    </section>
 
-      <!-- (c) BREVE PRESENTACIÓN "SOMOS ANDRÉS Y NOELIA" + CITA MANIFIESTO -->
-      <section class="max-w-6xl mx-auto px-6 sm:px-12 mb-28 sm:mb-36">
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
-          
-          <!-- Composición de 2 fotos con bordes rectos en pico -->
-          <div class="lg:col-span-5 grid grid-cols-12 gap-4 items-end sharp-photo">
-            <div class="col-span-7 overflow-hidden rounded-none bg-stone aspect-[3/4]">
-              <img 
-                src="https://images.unsplash.com/photo-1554048612-b6a482bc67e5?auto=format&fit=crop&w=900&q=85" 
-                onerror="this.src='https://placehold.co/750x1000/F8F7F5/6E6A66?text=Andr%C3%A9s+y+Noelia'"
-                alt="Andrés y Noelia, fotógrafos de ANelo" 
-                class="w-full h-full object-cover rounded-none"
-                loading="lazy"
-              >
-            </div>
-            <div class="col-span-5 overflow-hidden rounded-none bg-stone aspect-[3/4] mb-8">
-              <img 
-                src="https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&fit=crop&w=700&q=85" 
-                onerror="this.src='https://placehold.co/600x800/F8F7F5/6E6A66?text=ANelo+C%C3%A1mara'"
-                alt="Cámara y mirada documental de ANelo" 
-                class="w-full h-full object-cover rounded-none"
-                loading="lazy"
-              >
-            </div>
+    <!-- CRONOGRAMA DE FLUJO DE TRABAJO (#proceso) -->
+    <section id="proceso" class="max-w-6xl mx-auto px-6 sm:px-12 py-24 sm:py-28 mb-28 border-y border-sand">
+      <div class="max-w-xl mb-16">
+        <span class="block text-[11px] tracking-[0.22em] uppercase text-earth mb-3">Cómo trabajamos</span>
+        <h2 class="font-serif text-3xl sm:text-5xl font-light text-charcoal leading-tight">
+          Un camino tranquilo, de principio a fin.
+        </h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-10 md:gap-8 relative">
+        <div class="hidden md:block absolute top-4 left-0 right-0 h-[1px] bg-sand z-0"></div>
+
+        <div class="relative z-10">
+          <div class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-ivory border border-charcoal/30 font-serif italic text-sm text-charcoal mb-6">
+            01
           </div>
-
-          <div class="lg:col-span-7">
-            <span class="block text-[11px] tracking-[0.22em] uppercase text-earth mb-3">Detrás de las cámaras</span>
-            <h2 class="font-serif text-3xl sm:text-5xl font-light text-charcoal leading-tight mb-6">
-              Somos <span class="italic">Andrés y Noelia</span>
-            </h2>
-            <p class="text-earth text-base leading-relaxed mb-4">
-              Pareja en la vida y en la fotografía. <strong class="font-normal text-charcoal">ANelo</strong> nació de nuestro amor por retratar emociones reales y del anhelo de llevar este camino juntos, cuidando cada historia con ilusión, dedicación y cercanía.
-            </p>
-            <p class="text-earth text-base leading-relaxed mb-8">
-              Queremos que disfrutéis de vuestro día sin preocupaciones mientras transformamos los instantes vividos en recuerdos eternos a los que siempre podáis volver.
-            </p>
-            <button type="button" data-nav="sobre-anelo" class="nav-trigger text-xs tracking-[0.18em] uppercase text-charcoal border-b border-charcoal pb-1.5 hover:text-earth hover:border-earth transition-colors cursor-pointer">
-              Conocer nuestra historia →
-            </button>
-          </div>
-
-        </div>
-
-        <!-- Cita manifiesto -->
-        <div class="max-w-4xl mx-auto text-center mt-24 py-14 border-y border-sand">
-          <p class="font-serif italic text-2xl sm:text-4xl text-charcoal font-light leading-snug mb-3">
-            “Las fotografías no son solo para mostrar, son para volver, para recordar.”
+          <h3 class="font-serif text-2xl font-normal text-charcoal mb-2.5">Nos conocemos</h3>
+          <p class="text-sm text-earth leading-relaxed">
+            Charlamos sin compromiso por videollamada o tomando un café para escuchar vuestra idea, dudas e imprescindibles.
           </p>
-          <span class="text-[10px] tracking-[0.24em] uppercase text-earth">ANelo</span>
         </div>
-      </section>
 
-      <!-- (d) PENÚLTIMO BLOQUE EN INICIO: CRONOGRAMA DE FLUJO DE TRABAJO -->
-      <section class="max-w-6xl mx-auto px-6 sm:px-12 py-20 sm:py-24 mb-16 border-b border-sand">
-        <div class="max-w-xl mb-16">
-          <span class="block text-[11px] tracking-[0.22em] uppercase text-earth mb-3">Cómo trabajamos</span>
-          <h2 class="font-serif text-3xl sm:text-5xl font-light text-charcoal leading-tight">
-            Un camino tranquilo, de principio a fin.
+        <div class="relative z-10">
+          <div class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-ivory border border-charcoal/30 font-serif italic text-sm text-charcoal mb-6">
+            02
+          </div>
+          <h3 class="font-serif text-2xl font-normal text-charcoal mb-2.5">Preparamos el día</h3>
+          <p class="text-sm text-earth leading-relaxed">
+            Cuidamos cada detalle con antelación —horarios, luz y localizaciones— anticipándonos a lo que pueda ser importante.
+          </p>
+        </div>
+
+        <div class="relative z-10">
+          <div class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-ivory border border-charcoal/30 font-serif italic text-sm text-charcoal mb-6">
+            03
+          </div>
+          <h3 class="font-serif text-2xl font-normal text-charcoal mb-2.5">Vivís el momento</h3>
+          <p class="text-sm text-earth leading-relaxed">
+            Disfrutad sin preocupaciones ni posados forzados. Nosotros acompañamos con discreción capturando la emoción real.
+          </p>
+        </div>
+
+        <div class="relative z-10">
+          <div class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-ivory border border-charcoal/30 font-serif italic text-sm text-charcoal mb-6">
+            04
+          </div>
+          <h3 class="font-serif text-2xl font-normal text-charcoal mb-2.5">Vuestro recuerdo</h3>
+          <p class="text-sm text-earth leading-relaxed">
+            Editamos cada imagen con mimo y os entregamos vuestra galería privada en alta resolución para revivirlo siempre.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SOBRE ANELO — ANDRÉS Y NOELIA (#sobre-nosotros) -->
+    <section id="sobre-nosotros" class="max-w-6xl mx-auto px-6 sm:px-12 mb-32 sm:mb-40">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+
+        <!-- Composición de dos fotografías de Andrés y Noelia -->
+        <div class="lg:col-span-6 grid grid-cols-12 gap-4 items-end">
+          <div class="col-span-7 overflow-hidden rounded-sm bg-stone aspect-[3/4]">
+            <img
+              id="about-img-1"
+              src=""
+              alt="Andrés y Noelia, fotógrafos de ANelo"
+              class="w-full h-full object-cover"
+              loading="lazy"
+            >
+          </div>
+          <div class="col-span-5 overflow-hidden rounded-sm bg-stone aspect-[3/4] mb-6">
+            <img
+              id="about-img-2"
+              src=""
+              alt="Andrés y Noelia trabajando con sus cámaras"
+              class="w-full h-full object-cover"
+              loading="lazy"
+            >
+          </div>
+        </div>
+
+        <!-- Texto real de presentación, enfoque y objetivo -->
+        <div class="lg:col-span-6">
+          <span class="block text-[11px] tracking-[0.22em] uppercase text-earth mb-3">Meet the team</span>
+          <h2 class="font-serif text-3xl sm:text-5xl font-light text-charcoal leading-tight mb-6">
+            Somos <span class="italic">Andrés y Noelia</span>
           </h2>
+          <p class="text-earth text-base leading-relaxed mb-4">
+            ¡Hola! Somos pareja en la vida y en la fotografía, y quienes estamos detrás de las cámaras de <strong class="font-normal text-charcoal">ANelo</strong>: un nombre que nace de nuestro amor por la fotografía y del anhelo de poder llevarlo a cabo juntos.
+          </p>
+          <p class="text-earth text-base leading-relaxed mb-8">
+            Es el fruto de nuestra ilusión, dedicación y pasión, y todo eso es lo que intentamos transmitir en cada imagen y durante todo el proceso. Es un privilegio que confiéis en nosotros para capturar los momentos especiales de vuestra vida.
+          </p>
+
+          <!-- Enfoque y Objetivo -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 pt-6 border-t border-sand">
+            <div>
+              <h3 class="font-serif text-xl text-charcoal mb-2">Nuestro enfoque</h3>
+              <p class="text-xs sm:text-sm text-earth leading-relaxed">
+                Buscamos que disfrutéis sin preocupaciones. Queremos crear una experiencia completa, escuchando vuestra visión y anticipándonos a cada detalle importante.
+              </p>
+            </div>
+            <div>
+              <h3 class="font-serif text-xl text-charcoal mb-2">Nuestro objetivo</h3>
+              <p class="text-xs sm:text-sm text-earth leading-relaxed">
+                Que cada fotografía sea una puerta al recuerdo, despertando las emociones vividas en ese instante y otras nuevas al revivirlo con el tiempo.
+              </p>
+            </div>
+          </div>
         </div>
 
-        <div class="grid grid-cols-1 md:grid-cols-4 gap-10 md:gap-8 relative">
-          <!-- Línea fina conectora horizontal en escritorio -->
-          <div class="hidden md:block absolute top-4 left-0 right-0 h-[1px] bg-sand z-0"></div>
+      </div>
+    </section>
 
-          <!-- Paso 01 -->
-          <div class="relative z-10">
-            <div class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-ivory border border-charcoal/30 font-serif italic text-sm text-charcoal mb-5">
-              01
-            </div>
-            <h3 class="font-serif text-2xl font-normal text-charcoal mb-2.5">Nos conocemos</h3>
-            <p class="text-sm text-earth leading-relaxed">
-              Charlamos sin compromiso por videollamada o tomando un café en Madrid para escuchar vuestra idea, dudas e imprescindibles.
-            </p>
+    <!-- TESTIMONIOS CON FOTOGRAFÍA (#testimonios) -->
+    <section id="testimonios" class="max-w-6xl mx-auto px-6 sm:px-12 mb-32 sm:mb-40">
+      <div class="text-center max-w-2xl mx-auto mb-16">
+        <span class="block text-[11px] tracking-[0.22em] uppercase text-earth mb-3">Testimonios</span>
+        <h2 class="font-serif text-3xl sm:text-5xl font-light text-charcoal mb-4">
+          Palabras de otros
+        </h2>
+        <p class="text-sm text-earth leading-relaxed">
+          Para nosotros es un verdadero privilegio que nos dejéis formar parte de vuestra historia y confiéis en nosotros para guardar vuestros recuerdos.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-10 lg:gap-12">
+
+        <!-- Testimonio 1: Diego & Dayanna -->
+        <article class="flex flex-col">
+          <div class="overflow-hidden rounded-sm bg-stone aspect-[4/3] mb-6">
+            <img
+              id="testimonial-img-1"
+              src=""
+              alt="Diego y Dayanna"
+              class="w-full h-full object-cover"
+              loading="lazy"
+            >
           </div>
+          <blockquote class="font-serif italic text-xl text-charcoal leading-relaxed mb-4 flex-1">
+            “¡Qué fotos tan hermosas! Qué preciosidad, lloramos y todo. De verdad, nos encantaron, superó nuestras expectativas... ¡muchas gracias! Estamos súper felices.”
+          </blockquote>
+          <span class="text-[11px] tracking-[0.2em] uppercase text-earth pt-3 border-t border-sand">
+            Diego &amp; Dayanna
+          </span>
+        </article>
 
-          <!-- Paso 02 -->
-          <div class="relative z-10">
-            <div class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-ivory border border-charcoal/30 font-serif italic text-sm text-charcoal mb-5">
-              02
-            </div>
-            <h3 class="font-serif text-2xl font-normal text-charcoal mb-2.5">Preparamos el día</h3>
-            <p class="text-sm text-earth leading-relaxed">
-              Cuidamos cada detalle con antelación —tiempos, luz natural y espacios— anticipándonos a todo lo que pueda ser importante.
-            </p>
+        <!-- Testimonio 2: Lev & Anna -->
+        <article class="flex flex-col">
+          <div class="overflow-hidden rounded-sm bg-stone aspect-[4/3] mb-6">
+            <img
+              id="testimonial-img-2"
+              src=""
+              alt="Lev y Anna"
+              class="w-full h-full object-cover"
+              loading="lazy"
+            >
           </div>
+          <blockquote class="font-serif italic text-xl text-charcoal leading-relaxed mb-4 flex-1">
+            “¡Nos encantan! Lo habéis hecho súper bien, todas son muy bonitas y algunas increíbles. Me he puesto a guardar las que más me gustan y al final me las estoy guardando todas.”
+          </blockquote>
+          <span class="text-[11px] tracking-[0.2em] uppercase text-earth pt-3 border-t border-sand">
+            Lev &amp; Anna
+          </span>
+        </article>
 
-          <!-- Paso 03 -->
-          <div class="relative z-10">
-            <div class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-ivory border border-charcoal/30 font-serif italic text-sm text-charcoal mb-5">
-              03
-            </div>
-            <h3 class="font-serif text-2xl font-normal text-charcoal mb-2.5">Vivís el momento</h3>
-            <p class="text-sm text-earth leading-relaxed">
-              Disfrutad sin preocupaciones ni posados rígidos. Os acompañamos con cercanía y discreción capturando lo que sucede de verdad.
-            </p>
+        <!-- Testimonio 3: Cristofer & Laura -->
+        <article class="flex flex-col">
+          <div class="overflow-hidden rounded-sm bg-stone aspect-[4/3] mb-6">
+            <img
+              id="testimonial-img-3"
+              src=""
+              alt="Cristofer y Laura"
+              class="w-full h-full object-cover"
+              loading="lazy"
+            >
           </div>
+          <blockquote class="font-serif italic text-xl text-charcoal leading-relaxed mb-4 flex-1">
+            “¡Madre mía, no dejo de verlas! Nos gustan todas, son preciosas. Muchas gracias a los dos.”
+          </blockquote>
+          <span class="text-[11px] tracking-[0.2em] uppercase text-earth pt-3 border-t border-sand">
+            Cristofer &amp; Laura
+          </span>
+        </article>
 
-          <!-- Paso 04 -->
-          <div class="relative z-10">
-            <div class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-ivory border border-charcoal/30 font-serif italic text-sm text-charcoal mb-5">
-              04
-            </div>
-            <h3 class="font-serif text-2xl font-normal text-charcoal mb-2.5">Vuestro recuerdo</h3>
-            <p class="text-sm text-earth leading-relaxed">
-              Editamos cada fotografía una a una con mimo y os entregamos vuestra galería privada en alta resolución para volver siempre a ella.
+      </div>
+
+      <!-- Cita manifiesto de ANelo -->
+      <div class="max-w-3xl mx-auto text-center mt-24 pt-16 border-t border-sand">
+        <p class="font-serif italic text-2xl sm:text-3xl text-charcoal font-light leading-relaxed">
+          “Las fotografías no son solo para mostrar, son para volver, para recordar.”
+        </p>
+      </div>
+    </section>
+
+    <!-- CONTACTO CERCANO (#hablemos) -->
+    <section id="hablemos" class="max-w-5xl mx-auto px-6 sm:px-12 py-16 sm:py-24 mb-24 border-t border-sand">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+
+        <!-- Columna izquierda: Datos reales de contacto -->
+        <div class="lg:col-span-5">
+          <span class="block text-[11px] tracking-[0.22em] uppercase text-earth mb-3">Contáctanos</span>
+          <h2 class="font-serif text-3xl sm:text-4xl font-light text-charcoal leading-tight mb-5">
+            ¿Tenéis algo especial en mente? Nos encantará conoceros
+          </h2>
+          <p class="text-earth text-sm sm:text-base leading-relaxed mb-8">
+            Contadnos vuestra idea sin compromiso. Si lo preferís, también podéis escribirnos o llamarnos directamente; os responderemos en las próximas 24-48 h.
+          </p>
+
+          <div class="space-y-3.5 pt-6 border-t border-sand text-xs tracking-wider">
+            <p class="text-earth">
+              <span class="text-charcoal uppercase">Teléfono:</span>
+              <a href="tel:+34603432764" class="ml-1.5 underline underline-offset-4 hover:text-charcoal transition-colors">+34 603 432 764</a>
+            </p>
+            <p class="text-earth">
+              <span class="text-charcoal uppercase">Email:</span>
+              <a href="mailto:infoanelofotografia@gmail.com" class="ml-1.5 underline underline-offset-4 hover:text-charcoal transition-colors">infoanelofotografia@gmail.com</a>
+            </p>
+            <p class="text-earth">
+              <span class="text-charcoal uppercase">Ubicación:</span>
+              <span class="ml-1.5 text-charcoal">Madrid</span>
             </p>
           </div>
         </div>
-      </section>
 
-      <!-- (e) ÚLTIMO BLOQUE ABAJO DEL TODO EN INICIO: FORMULARIO RÁPIDO DE CONTACTO -->
-      <section id="inicio-contacto-rapido" class="max-w-5xl mx-auto px-6 sm:px-12 py-16 sm:py-24 mb-20">
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
-          
-          <!-- Datos reales de contacto -->
-          <div class="lg:col-span-5">
-            <span class="block text-[11px] tracking-[0.22em] uppercase text-earth mb-3">Contáctanos</span>
-            <h2 class="font-serif text-3xl sm:text-4xl font-light text-charcoal leading-tight mb-5">
-              ¿Tenéis algo especial en mente? Nos encantará conoceros
-            </h2>
-            <p class="text-earth text-sm sm:text-base leading-relaxed mb-4">
-              Completad el formulario y contadnos vuestra idea, sin compromiso. Si lo preferís, también podéis escribirnos por email o llamarnos directamente.
-            </p>
-            <p class="text-earth text-xs tracking-wide mb-8">
-              Os responderemos en las próximas 24–48 h.
-            </p>
+        <!-- Columna derecha: Formulario relajado -->
+        <div class="lg:col-span-7 bg-stone/75 p-7 sm:p-10 rounded-sm border border-sand/90">
+          <form id="booking-form" class="space-y-6">
 
-            <div class="space-y-3.5 pt-6 border-t border-sand text-xs tracking-wider">
-              <p class="text-earth">
-                <span class="text-charcoal uppercase">Teléfono:</span>
-                <a href="tel:+34603432764" class="ml-1.5 underline underline-offset-4 hover:text-charcoal transition-colors">+34 603 432 764</a>
-              </p>
-              <p class="text-earth">
-                <span class="text-charcoal uppercase">Email:</span>
-                <a href="mailto:infoanelofotografia@gmail.com" class="ml-1.5 underline underline-offset-4 hover:text-charcoal transition-colors">infoanelofotografia@gmail.com</a>
-              </p>
-              <p class="text-earth">
-                <span class="text-charcoal uppercase">Ubicación:</span>
-                <span class="ml-1.5 text-charcoal">Madrid</span>
-              </p>
-            </div>
-          </div>
-
-          <!-- Instancia reutilizable 1 del Formulario Rápido -->
-          <div class="lg:col-span-7 bg-stone p-7 sm:p-10 rounded-sm border border-sand anelo-contact-widget">
-            <form class="anelo-booking-form space-y-6">
-              <div>
-                <span class="block text-[11px] tracking-[0.16em] uppercase text-earth mb-2.5">
-                  ¿Qué historia os gustaría recordar?
-                </span>
-                <div class="flex flex-wrap gap-2">
-                  <button type="button" data-value="Boda" class="type-btn py-2 px-4 text-xs tracking-wider uppercase border border-charcoal bg-charcoal text-ivory rounded-sm transition-colors cursor-pointer">
-                    Boda
-                  </button>
-                  <button type="button" data-value="Familia" class="type-btn py-2 px-4 text-xs tracking-wider uppercase border border-sand bg-ivory text-earth hover:border-charcoal/40 rounded-sm transition-colors cursor-pointer">
-                    Familia
-                  </button>
-                  <button type="button" data-value="Embarazo" class="type-btn py-2 px-4 text-xs tracking-wider uppercase border border-sand bg-ivory text-earth hover:border-charcoal/40 rounded-sm transition-colors cursor-pointer">
-                    Embarazo
-                  </button>
-                  <button type="button" data-value="Pareja" class="type-btn py-2 px-4 text-xs tracking-wider uppercase border border-sand bg-ivory text-earth hover:border-charcoal/40 rounded-sm transition-colors cursor-pointer">
-                    Pareja
-                  </button>
-                </div>
-              </div>
-
-              <div>
-                <label class="block text-[11px] tracking-[0.16em] uppercase text-earth mb-1.5">
-                  Nombre/s *
-                  <input 
-                    type="text" 
-                    name="clientName"
-                    required
-                    placeholder="Ej. Elena y Marcos"
-                    class="mt-1.5 w-full px-3.5 py-2.5 bg-ivory border border-sand rounded-sm text-sm text-charcoal font-light normal-case tracking-normal placeholder:text-earth/45 focus:outline-none focus:border-charcoal transition-colors"
-                  >
-                </label>
-              </div>
-
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <div>
-                  <label class="block text-[11px] tracking-[0.16em] uppercase text-earth mb-1.5">
-                    Email *
-                    <input 
-                      type="email" 
-                      name="clientEmail"
-                      required
-                      placeholder="hola@ejemplo.com"
-                      class="mt-1.5 w-full px-3.5 py-2.5 bg-ivory border border-sand rounded-sm text-sm text-charcoal font-light normal-case tracking-normal placeholder:text-earth/45 focus:outline-none focus:border-charcoal transition-colors"
-                    >
-                  </label>
-                </div>
-                <div>
-                  <label class="block text-[11px] tracking-[0.16em] uppercase text-earth mb-1.5">
-                    Teléfono *
-                    <input 
-                      type="tel" 
-                      name="clientPhone"
-                      required
-                      placeholder="+34 600 000 000"
-                      class="mt-1.5 w-full px-3.5 py-2.5 bg-ivory border border-sand rounded-sm text-sm text-charcoal font-light normal-case tracking-normal placeholder:text-earth/45 focus:outline-none focus:border-charcoal transition-colors"
-                    >
-                  </label>
-                </div>
-              </div>
-
-              <div>
-                <label class="block text-[11px] tracking-[0.16em] uppercase text-earth mb-1.5">
-                  Mensaje *
-                  <textarea 
-                    name="clientMessage"
-                    rows="3"
-                    required
-                    placeholder="Contadnos vuestra idea, fecha aproximada, lugar o cualquier detalle especial..."
-                    class="mt-1.5 w-full px-3.5 py-2.5 bg-ivory border border-sand rounded-sm text-sm text-charcoal font-light normal-case tracking-normal placeholder:text-earth/45 focus:outline-none focus:border-charcoal transition-colors resize-none"
-                  ></textarea>
-                </label>
-              </div>
-
-              <div class="pt-3 border-t border-sand">
-                <p class="text-[11px] tracking-[0.16em] uppercase text-earth mb-3">
-                  Si os apetece, sugerid un día para charlar <span class="normal-case tracking-normal text-earth/75">(opcional)</span>
-                </p>
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                  <div>
-                    <input 
-                      type="date" 
-                      name="meetingDate"
-                      aria-label="Día sugerido para charlar"
-                      class="meeting-date-input w-full px-3.5 py-2 bg-ivory border border-sand rounded-sm text-sm text-charcoal focus:outline-none focus:border-charcoal transition-colors"
-                    >
-                  </div>
-                  <div class="grid grid-cols-2 gap-2">
-                    <button type="button" data-value="Videollamada" class="format-btn py-2 px-2 text-[11px] tracking-wider uppercase border border-charcoal bg-ivory text-charcoal rounded-sm transition-colors cursor-pointer">
-                      Videollamada
-                    </button>
-                    <button type="button" data-value="Café en Madrid" class="format-btn py-2 px-2 text-[11px] tracking-wider uppercase border border-sand bg-ivory text-earth hover:border-charcoal/40 rounded-sm transition-colors cursor-pointer">
-                      Café en Madrid
-                    </button>
-                  </div>
-                </div>
-              </div>
-
-              <button type="submit" class="w-full sm:w-auto px-8 py-3.5 bg-charcoal text-ivory text-xs tracking-[0.18em] uppercase rounded-sm hover:bg-charcoal/85 transition-colors duration-300 cursor-pointer">
-                Enviar mensaje
-              </button>
-            </form>
-
-            <!-- Confirmación suave -->
-            <div class="booking-confirmation hidden text-center py-8 space-y-4">
-              <span class="inline-block font-serif italic text-3xl text-charcoal">¡Qué alegría leeros!</span>
-              <p class="confirmation-summary text-sm text-earth leading-relaxed max-w-md mx-auto"></p>
-              <div class="pt-3 flex flex-col sm:flex-row justify-center gap-3">
-                <a href="#" class="mailto-fallback px-6 py-2.5 bg-charcoal text-ivory text-xs tracking-[0.14em] uppercase rounded-sm hover:bg-charcoal/85 transition-colors">
-                  Enviar ahora por correo
-                </a>
-                <button type="button" class="reset-booking px-6 py-2.5 border border-sand bg-ivory text-earth text-xs tracking-[0.14em] uppercase rounded-sm hover:text-charcoal transition-colors cursor-pointer">
-                  Editar mensaje
+            <div>
+              <label class="block text-[11px] tracking-[0.16em] uppercase text-earth mb-2.5">
+                ¿Qué historia os gustaría recordar?
+              </label>
+              <div class="flex flex-wrap gap-2" id="session-type-group">
+                <button type="button" data-value="Boda" class="type-btn py-2 px-4 text-xs tracking-wider uppercase border border-charcoal bg-charcoal text-ivory rounded-sm transition-colors cursor-pointer">
+                  Boda
+                </button>
+                <button type="button" data-value="Familia" class="type-btn py-2 px-4 text-xs tracking-wider uppercase border border-sand bg-ivory text-earth hover:border-charcoal/40 rounded-sm transition-colors cursor-pointer">
+                  Familia
+                </button>
+                <button type="button" data-value="Embarazo" class="type-btn py-2 px-4 text-xs tracking-wider uppercase border border-sand bg-ivory text-earth hover:border-charcoal/40 rounded-sm transition-colors cursor-pointer">
+                  Embarazo
+                </button>
+                <button type="button" data-value="Pareja" class="type-btn py-2 px-4 text-xs tracking-wider uppercase border border-sand bg-ivory text-earth hover:border-charcoal/40 rounded-sm transition-colors cursor-pointer">
+                  Pareja
                 </button>
               </div>
             </div>
-          </div>
 
-        </div>
-      </section>
-
-    </div>
-
-    <!-- =========================================================
-         PÁGINA 2: PORTFOLIO COMPLETO (18 FOTOGRAFÍAS EN PICO)
-    ========================================================== -->
-    <div id="page-portfolio" class="page-view">
-      <section class="max-w-7xl mx-auto px-6 sm:px-12 pt-14 pb-28 sm:pt-20 sm:pb-36">
-        
-        <!-- Cabecera de Portfolio -->
-        <div class="max-w-2xl mx-auto text-center mb-14">
-          <span class="block text-[11px] tracking-[0.22em] uppercase text-earth mb-3">Archivo visual</span>
-          <h1 class="font-serif text-4xl sm:text-6xl font-light text-charcoal mb-4">
-            Portfolio
-          </h1>
-          <p class="text-sm sm:text-base text-earth leading-relaxed">
-            Una selección extensa de bodas íntimas, grandes celebraciones, sesiones de pareja, dulce espera y tardes en familia retratadas con luz natural.
-          </p>
-        </div>
-
-        <!-- Filtros con contador en vivo -->
-        <div class="flex flex-wrap justify-center items-center gap-6 sm:gap-9 pb-7 mb-12 border-b border-sand" id="portfolio-filters">
-          <button type="button" data-filter="all" class="portfolio-filter-btn text-xs tracking-[0.18em] uppercase text-charcoal border-b border-charcoal pb-1.5 transition-colors cursor-pointer">
-            Todo <span class="text-[10px] text-earth ml-1">(18)</span>
-          </button>
-          <button type="button" data-filter="bodas" class="portfolio-filter-btn text-xs tracking-[0.18em] uppercase text-earth hover:text-charcoal border-b border-transparent pb-1.5 transition-colors cursor-pointer">
-            Bodas <span class="text-[10px] text-earth/80 ml-1">(8)</span>
-          </button>
-          <button type="button" data-filter="pareja" class="portfolio-filter-btn text-xs tracking-[0.18em] uppercase text-earth hover:text-charcoal border-b border-transparent pb-1.5 transition-colors cursor-pointer">
-            Pareja <span class="text-[10px] text-earth/80 ml-1">(4)</span>
-          </button>
-          <button type="button" data-filter="embarazo" class="portfolio-filter-btn text-xs tracking-[0.18em] uppercase text-earth hover:text-charcoal border-b border-transparent pb-1.5 transition-colors cursor-pointer">
-            Embarazo <span class="text-[10px] text-earth/80 ml-1">(3)</span>
-          </button>
-          <button type="button" data-filter="familia" class="portfolio-filter-btn text-xs tracking-[0.18em] uppercase text-earth hover:text-charcoal border-b border-transparent pb-1.5 transition-colors cursor-pointer">
-            Familia <span class="text-[10px] text-earth/80 ml-1">(3)</span>
-          </button>
-        </div>
-
-        <!-- Cuadrícula de 18 fotografías (renderizada por JS con bordes 100% en pico rounded-none) -->
-        <div id="extended-portfolio-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 sm:gap-10"></div>
-
-        <!-- Llamada final a contacto -->
-        <div class="mt-24 pt-16 border-t border-sand text-center max-w-xl mx-auto">
-          <p class="font-serif italic text-2xl sm:text-3xl text-charcoal mb-6">
-            ¿Os imagináis vuestra historia contada así?
-          </p>
-          <button type="button" data-nav="contacto" class="nav-trigger px-9 py-3.5 bg-charcoal text-ivory text-xs tracking-[0.18em] uppercase rounded-sm hover:bg-charcoal/85 transition-colors cursor-pointer">
-            Escribidnos sin compromiso
-          </button>
-        </div>
-      </section>
-    </div>
-
-    <!-- =========================================================
-         PÁGINA 3: SOBRE ANELO (HISTORIA COMPLETA ANDRÉS Y NOELIA)
-    ========================================================== -->
-    <div id="page-sobre-anelo" class="page-view">
-      <section class="max-w-6xl mx-auto px-6 sm:px-12 pt-14 pb-28 sm:pt-20 sm:pb-36">
-        
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center mb-24">
-          <!-- Dos retratos editoriales con bordes en pico (rounded-none) -->
-          <div class="lg:col-span-5 grid grid-cols-12 gap-4 items-end sharp-photo">
-            <div class="col-span-7 overflow-hidden rounded-none bg-stone aspect-[3/4]">
-              <img 
-                src="https://images.unsplash.com/photo-1554048612-b6a482bc67e5?auto=format&fit=crop&w=900&q=85" 
-                onerror="this.src='https://placehold.co/750x1000/F8F7F5/6E6A66?text=Andr%C3%A9s+y+Noelia'"
-                alt="Retrato de Andrés y Noelia, creadores de ANelo" 
-                class="w-full h-full object-cover rounded-none"
+            <div>
+              <label for="client-name" class="block text-[11px] tracking-[0.16em] uppercase text-earth mb-1.5">
+                Nombre/s *
+              </label>
+              <input
+                type="text"
+                id="client-name"
+                required
+                placeholder="Ej. Elena y Marcos"
+                class="w-full px-3.5 py-2.5 bg-ivory border border-sand rounded-sm text-sm text-charcoal placeholder:text-earth/40 focus:outline-none focus:border-charcoal transition-colors"
               >
             </div>
-            <div class="col-span-5 overflow-hidden rounded-none bg-stone aspect-[3/4] mb-8">
-              <img 
-                src="https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&fit=crop&w=700&q=85" 
-                onerror="this.src='https://placehold.co/600x800/F8F7F5/6E6A66?text=ANelo+Equipo'"
-                alt="Andrés y Noelia detrás de las cámaras" 
-                class="w-full h-full object-cover rounded-none"
-              >
-            </div>
-          </div>
 
-          <!-- Texto íntegro del usuario -->
-          <div class="lg:col-span-7">
-            <span class="block text-[11px] tracking-[0.22em] uppercase text-earth mb-3">Meet the team</span>
-            <h1 class="font-serif text-4xl sm:text-5xl font-light text-charcoal leading-tight mb-6">
-              Somos <span class="italic">Andrés y Noelia</span>
-            </h1>
-            <p class="text-earth text-base leading-relaxed mb-4">
-              ¡Hola! Nos presentamos: somos <strong class="font-normal text-charcoal">Andrés y Noelia</strong>, pareja en la vida y en la fotografía.
-            </p>
-            <p class="text-earth text-base leading-relaxed mb-4">
-              Somos nosotros quienes estamos detrás de las cámaras de <strong class="font-normal text-charcoal">ANelo</strong>, el nombre que le hemos dado a este proyecto, en referencia a cómo nació de nuestro amor por la fotografía y del anhelo de poder llevarlo a cabo juntos.
-            </p>
-            <p class="text-earth text-base leading-relaxed mb-4">
-              Es el fruto de nuestra ilusión, dedicación y pasión, y todo eso es lo que intentamos transmitir en cada fotografía, así como durante todo el proceso, desde la preparación hasta los resultados finales.
-            </p>
-            <p class="text-charcoal text-base font-normal leading-relaxed">
-              Es un privilegio que confiéis en nosotros para capturar los momentos especiales de vuestra vida.
-            </p>
-          </div>
-        </div>
-
-        <!-- Nuestro Enfoque y Nuestro Objetivo -->
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-12 pt-16 border-t border-sand mb-24">
-          <div>
-            <span class="block text-[11px] tracking-[0.22em] uppercase text-earth mb-2">01 · Enfoque</span>
-            <h2 class="font-serif text-3xl font-light text-charcoal mb-4">Nuestro enfoque</h2>
-            <p class="text-earth text-sm sm:text-base leading-relaxed mb-4">
-              Buscamos que disfrutéis del momento sin preocupaciones. Nuestro trabajo va más allá de hacer fotografías: queremos crear una experiencia completa, cuidando cada detalle y anticipándonos a lo que pueda ser importante.
-            </p>
-            <p class="text-earth text-sm sm:text-base leading-relaxed">
-              Escuchamos atentamente vuestra visión, dudas e imprescindibles, para que vuestra historia y personalidad se reflejen en cada imagen.
-            </p>
-          </div>
-
-          <div>
-            <span class="block text-[11px] tracking-[0.22em] uppercase text-earth mb-2">02 · Objetivo</span>
-            <h2 class="font-serif text-3xl font-light text-charcoal mb-4">Nuestro objetivo</h2>
-            <p class="text-earth text-sm sm:text-base leading-relaxed mb-4">
-              Nuestro objetivo es capturar instantes y personas importantes, así como los sentimientos que queréis recordar después, haciendo que esos instantes se hagan eternos.
-            </p>
-            <p class="text-earth text-sm sm:text-base leading-relaxed">
-              Queremos que cada fotografía sea una puerta al recuerdo, despertando las emociones vividas en ese instante y nuevas emociones que surgen al revivirlo con el tiempo. Porque, al final, de los momentos vividos, lo que realmente queda son los recuerdos y las emociones sentidas.
-            </p>
-          </div>
-        </div>
-
-        <!-- Cita manifiesto -->
-        <div class="max-w-4xl mx-auto text-center py-14 border-y border-sand">
-          <p class="font-serif italic text-2xl sm:text-4xl text-charcoal font-light leading-snug mb-3">
-            “Las fotografías no son solo para mostrar, son para volver, para recordar.”
-          </p>
-          <span class="text-[10px] tracking-[0.24em] uppercase text-earth">ANelo</span>
-        </div>
-
-      </section>
-    </div>
-
-    <!-- =========================================================
-         PÁGINA 4: TESTIMONIOS (CON FOTOS EN PICO)
-    ========================================================== -->
-    <div id="page-testimonios" class="page-view">
-      <section class="max-w-6xl mx-auto px-6 sm:px-12 pt-14 pb-28 sm:pt-20 sm:pb-36">
-        
-        <div class="text-center max-w-2xl mx-auto mb-16">
-          <span class="block text-[11px] tracking-[0.22em] uppercase text-earth mb-3">Testimonios</span>
-          <h1 class="font-serif text-4xl sm:text-6xl font-light text-charcoal mb-4">
-            Palabras de otros
-          </h1>
-          <p class="text-sm sm:text-base text-earth leading-relaxed">
-            Palabras de personas con las que hemos tenido el placer de trabajar. Para nosotros es un verdadero privilegio que nos dejéis formar parte de vuestra historia y confiéis en nosotros para guardar vuestros recuerdos.
-          </p>
-        </div>
-
-        <!-- 3 Testimonios reales con marcos en pico 90 grados (rounded-none) -->
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-10 lg:gap-12">
-          
-          <!-- Diego & Dayanna -->
-          <article class="flex flex-col sharp-photo">
-            <div class="overflow-hidden rounded-none bg-stone aspect-[4/3] mb-6">
-              <img 
-                src="https://images.unsplash.com/photo-1583939003579-730e3918a45a?auto=format&fit=crop&w=800&q=85" 
-                onerror="this.src='https://placehold.co/800x600/F8F7F5/6E6A66?text=Diego+%26+Dayanna'"
-                alt="Diego y Dayanna" 
-                class="w-full h-full object-cover rounded-none transition-transform duration-700 hover:scale-[1.02]"
-                loading="lazy"
-              >
-            </div>
-            <blockquote class="font-serif italic text-xl text-charcoal leading-relaxed mb-5 flex-1">
-              “¡Qué fotos tan hermosas! Qué preciosidad, lloramos y todo. De verdad, nos encantaron, superó nuestras expectativas... ¡muchas gracias! Estamos súper felices.”
-            </blockquote>
-            <footer class="text-[11px] tracking-[0.2em] uppercase text-earth pt-3.5 border-t border-sand">
-              Diego &amp; Dayanna
-            </footer>
-          </article>
-
-          <!-- Lev & Anna -->
-          <article class="flex flex-col sharp-photo">
-            <div class="overflow-hidden rounded-none bg-stone aspect-[4/3] mb-6">
-              <img 
-                src="https://images.unsplash.com/photo-1529636798458-92182e662485?auto=format&fit=crop&w=800&q=85" 
-                onerror="this.src='https://placehold.co/800x600/F8F7F5/6E6A66?text=Lev+%26+Anna'"
-                alt="Lev y Anna" 
-                class="w-full h-full object-cover rounded-none transition-transform duration-700 hover:scale-[1.02]"
-                loading="lazy"
-              >
-            </div>
-            <blockquote class="font-serif italic text-xl text-charcoal leading-relaxed mb-5 flex-1">
-              “¡Nos encantan! Lo habéis hecho súper bien, todas son muy bonitas y algunas increíbles. Muchas gracias por poder contar con vosotros. Me he puesto a guardar las que más me gustan y al final me las estoy guardando todas. ¡Me encantan todas, son súper bonitas!”
-            </blockquote>
-            <footer class="text-[11px] tracking-[0.2em] uppercase text-earth pt-3.5 border-t border-sand">
-              Lev &amp; Anna
-            </footer>
-          </article>
-
-          <!-- Cristofer & Laura -->
-          <article class="flex flex-col sharp-photo">
-            <div class="overflow-hidden rounded-none bg-stone aspect-[4/3] mb-6">
-              <img 
-                src="https://images.unsplash.com/photo-1537633552985-df8429e8048b?auto=format&fit=crop&w=800&q=85" 
-                onerror="this.src='https://placehold.co/800x600/F8F7F5/6E6A66?text=Cristofer+%26+Laura'"
-                alt="Cristofer y Laura" 
-                class="w-full h-full object-cover rounded-none transition-transform duration-700 hover:scale-[1.02]"
-                loading="lazy"
-              >
-            </div>
-            <blockquote class="font-serif italic text-xl text-charcoal leading-relaxed mb-5 flex-1">
-              “¡Madre mía, no dejo de verlas! Nos gustan todas, son preciosas. Muchas gracias a los dos.”
-            </blockquote>
-            <footer class="text-[11px] tracking-[0.2em] uppercase text-earth pt-3.5 border-t border-sand">
-              Cristofer &amp; Laura
-            </footer>
-          </article>
-
-        </div>
-
-        <!-- Cita destacada -->
-        <div class="max-w-4xl mx-auto text-center mt-24 py-14 border-y border-sand">
-          <p class="font-serif italic text-2xl sm:text-4xl text-charcoal font-light leading-snug mb-3">
-            “Las fotografías no son solo para mostrar, son para volver, para recordar.”
-          </p>
-          <span class="text-[10px] tracking-[0.24em] uppercase text-earth">ANelo</span>
-        </div>
-
-      </section>
-    </div>
-
-    <!-- =========================================================
-         PÁGINA 5: PREGUNTAS FRECUENTES
-    ========================================================== -->
-    <div id="page-preguntas" class="page-view">
-      <section class="max-w-3xl mx-auto px-6 sm:px-12 pt-14 pb-28 sm:pt-20 sm:pb-36">
-        
-        <div class="text-center mb-16">
-          <span class="block text-[11px] tracking-[0.22em] uppercase text-earth mb-3">Resolvemos vuestras dudas</span>
-          <h1 class="font-serif text-4xl sm:text-6xl font-light text-charcoal mb-4">
-            Preguntas frecuentes
-          </h1>
-          <p class="text-sm sm:text-base text-earth">
-            Todo lo que suele surgir antes de empezar a preparar vuestra boda o sesión con nosotros.
-          </p>
-        </div>
-
-        <div class="divide-y divide-sand border-y border-sand">
-          <!-- FAQ 1 -->
-          <div class="faq-item open py-6">
-            <button type="button" class="faq-trigger w-full flex justify-between items-center text-left gap-4 cursor-pointer group">
-              <span class="font-serif text-xl sm:text-2xl font-normal text-charcoal group-hover:text-earth transition-colors">
-                ¿Os desplazáis fuera de Madrid para bodas o sesiones?
-              </span>
-              <span class="faq-icon text-xl font-light text-earth transition-transform duration-300 shrink-0">+</span>
-            </button>
-            <div class="faq-answer">
-              <p class="pt-3 text-sm sm:text-base text-earth leading-relaxed">
-                Sí. Vivimos en Madrid, pero nos encanta viajar allí donde celebréis vuestra boda o donde tengáis un lugar con significado especial para vuestra sesión de pareja, embarazo o familia. Contadnos dónde será y lo organizamos juntos.
-              </p>
-            </div>
-          </div>
-
-          <!-- FAQ 2 -->
-          <div class="faq-item py-6">
-            <button type="button" class="faq-trigger w-full flex justify-between items-center text-left gap-4 cursor-pointer group">
-              <span class="font-serif text-xl sm:text-2xl font-normal text-charcoal group-hover:text-earth transition-colors">
-                ¿Vais los dos a cubrir las bodas?
-              </span>
-              <span class="faq-icon text-xl font-light text-earth transition-transform duration-300 shrink-0">+</span>
-            </button>
-            <div class="faq-answer">
-              <p class="pt-3 text-sm sm:text-base text-earth leading-relaxed">
-                Sí, somos Andrés y Noelia y trabajamos en equipo. Estar los dos nos permite cubrir simultáneamente los preparativos, captar tanto los momentos principales como las reacciones espontáneas de vuestra gente y no perder ningún abrazo importante.
-              </p>
-            </div>
-          </div>
-
-          <!-- FAQ 3 -->
-          <div class="faq-item py-6">
-            <button type="button" class="faq-trigger w-full flex justify-between items-center text-left gap-4 cursor-pointer group">
-              <span class="font-serif text-xl sm:text-2xl font-normal text-charcoal group-hover:text-earth transition-colors">
-                ¿Cómo y en cuánto tiempo entregáis las fotografías?
-              </span>
-              <span class="faq-icon text-xl font-light text-earth transition-transform duration-300 shrink-0">+</span>
-            </button>
-            <div class="faq-answer">
-              <p class="pt-3 text-sm sm:text-base text-earth leading-relaxed">
-                Pocos días después de vuestra boda o sesión os enviamos un adelanto muy especial para revivir la emoción enseguida. La galería completa, editada foto a foto en máxima resolución y sin marcas de agua, se entrega en una galería privada online lista para descargar y compartir.
-              </p>
-            </div>
-          </div>
-
-          <!-- FAQ 4 -->
-          <div class="faq-item py-6">
-            <button type="button" class="faq-trigger w-full flex justify-between items-center text-left gap-4 cursor-pointer group">
-              <span class="font-serif text-xl sm:text-2xl font-normal text-charcoal group-hover:text-earth transition-colors">
-                ¿Con cuánta antelación debemos reservar?
-              </span>
-              <span class="faq-icon text-xl font-light text-earth transition-transform duration-300 shrink-0">+</span>
-            </button>
-            <div class="faq-answer">
-              <p class="pt-3 text-sm sm:text-base text-earth leading-relaxed">
-                En bodas os aconsejamos escribirnos en cuanto tengáis la fecha confirmada, ya que hacemos un número limitado al año para cuidar cada reportaje con total dedicación. Para sesiones de embarazo (ideal entre las semanas 28 y 34), familia o pareja, unas semanas antes suele ser suficiente.
-              </p>
-            </div>
-          </div>
-
-          <!-- FAQ 5 -->
-          <div class="faq-item py-6">
-            <button type="button" class="faq-trigger w-full flex justify-between items-center text-left gap-4 cursor-pointer group">
-              <span class="font-serif text-xl sm:text-2xl font-normal text-charcoal group-hover:text-earth transition-colors">
-                Nos da un poco de corte la cámara, ¿tenemos que posar?
-              </span>
-              <span class="faq-icon text-xl font-light text-earth transition-transform duration-300 shrink-0">+</span>
-            </button>
-            <div class="faq-answer">
-              <p class="pt-3 text-sm sm:text-base text-earth leading-relaxed">
-                ¡Para nada! Casi nadie está acostumbrado a ponerse delante de una cámara. Os guiamos de forma muy natural y tranquila para que simplemente charléis, caminéis y disfrutéis juntos, olvidándoos de que estamos ahí.
-              </p>
-            </div>
-          </div>
-        </div>
-
-        <div class="mt-16 text-center">
-          <p class="text-sm text-earth mb-5">¿Tenéis alguna otra pregunta o queréis consultar disponibilidad?</p>
-          <button type="button" data-nav="contacto" class="nav-trigger px-8 py-3.5 bg-charcoal text-ivory text-xs tracking-[0.16em] uppercase rounded-sm hover:bg-charcoal/85 transition-colors cursor-pointer">
-            Ir a contacto
-          </button>
-        </div>
-
-      </section>
-    </div>
-
-    <!-- =========================================================
-         PÁGINA 6: CONTACTO DEDICADO (INDEPENDIENTE)
-    ========================================================== -->
-    <div id="page-contacto" class="page-view">
-      <section class="max-w-5xl mx-auto px-6 sm:px-12 pt-14 pb-28 sm:pt-20 sm:pb-36">
-        
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
-          
-          <!-- Columna izquierda con datos reales -->
-          <div class="lg:col-span-5">
-            <span class="block text-[11px] tracking-[0.22em] uppercase text-earth mb-3">Contáctanos</span>
-            <h1 class="font-serif text-4xl sm:text-5xl font-light text-charcoal leading-tight mb-5">
-              ¿Tenéis algo especial en mente? Nos encantará conoceros
-            </h1>
-            <p class="text-earth text-sm sm:text-base leading-relaxed mb-4">
-              Completad el formulario y contadnos vuestra idea, sin compromiso. Si lo preferís, también podéis contactarnos directamente por teléfono o email.
-            </p>
-            <p class="text-earth text-xs tracking-wide mb-8">
-              Te responderemos en las próximas 24–48 h.
-            </p>
-
-            <div class="space-y-4 pt-6 border-t border-sand text-xs tracking-wider">
-              <p class="text-earth">
-                <span class="text-charcoal uppercase">Teléfono:</span>
-                <a href="tel:+34603432764" class="ml-1.5 underline underline-offset-4 hover:text-charcoal transition-colors">+34 603 432 764</a>
-              </p>
-              <p class="text-earth">
-                <span class="text-charcoal uppercase">Email:</span>
-                <a href="mailto:infoanelofotografia@gmail.com" class="ml-1.5 underline underline-offset-4 hover:text-charcoal transition-colors">infoanelofotografia@gmail.com</a>
-              </p>
-              <p class="text-earth">
-                <span class="text-charcoal uppercase">Ubicación:</span>
-                <span class="ml-1.5 text-charcoal">Madrid (y desplazamientos)</span>
-              </p>
-            </div>
-          </div>
-
-          <!-- Instancia reutilizable 2 del Formulario de Contacto -->
-          <div class="lg:col-span-7 bg-stone p-7 sm:p-10 rounded-sm border border-sand anelo-contact-widget">
-            <form class="anelo-booking-form space-y-6">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
-                <span class="block text-[11px] tracking-[0.16em] uppercase text-earth mb-2.5">
-                  ¿Qué historia os gustaría recordar?
-                </span>
-                <div class="flex flex-wrap gap-2">
-                  <button type="button" data-value="Boda" class="type-btn py-2 px-4 text-xs tracking-wider uppercase border border-charcoal bg-charcoal text-ivory rounded-sm transition-colors cursor-pointer">
-                    Boda
-                  </button>
-                  <button type="button" data-value="Familia" class="type-btn py-2 px-4 text-xs tracking-wider uppercase border border-sand bg-ivory text-earth hover:border-charcoal/40 rounded-sm transition-colors cursor-pointer">
-                    Familia
-                  </button>
-                  <button type="button" data-value="Embarazo" class="type-btn py-2 px-4 text-xs tracking-wider uppercase border border-sand bg-ivory text-earth hover:border-charcoal/40 rounded-sm transition-colors cursor-pointer">
-                    Embarazo
-                  </button>
-                  <button type="button" data-value="Pareja" class="type-btn py-2 px-4 text-xs tracking-wider uppercase border border-sand bg-ivory text-earth hover:border-charcoal/40 rounded-sm transition-colors cursor-pointer">
-                    Pareja
-                  </button>
-                </div>
-              </div>
-
-              <div>
-                <label class="block text-[11px] tracking-[0.16em] uppercase text-earth mb-1.5">
-                  Nombre/s *
-                  <input 
-                    type="text" 
-                    name="clientName"
-                    required
-                    placeholder="Ej. Elena y Marcos"
-                    class="mt-1.5 w-full px-3.5 py-2.5 bg-ivory border border-sand rounded-sm text-sm text-charcoal font-light normal-case tracking-normal placeholder:text-earth/45 focus:outline-none focus:border-charcoal transition-colors"
-                  >
+                <label for="client-email" class="block text-[11px] tracking-[0.16em] uppercase text-earth mb-1.5">
+                  Email *
                 </label>
+                <input
+                  type="email"
+                  id="client-email"
+                  required
+                  placeholder="hola@ejemplo.com"
+                  class="w-full px-3.5 py-2.5 bg-ivory border border-sand rounded-sm text-sm text-charcoal placeholder:text-earth/40 focus:outline-none focus:border-charcoal transition-colors"
+                >
               </div>
+              <div>
+                <label for="client-phone" class="block text-[11px] tracking-[0.16em] uppercase text-earth mb-1.5">
+                  Teléfono *
+                </label>
+                <input
+                  type="tel"
+                  id="client-phone"
+                  required
+                  placeholder="+34 600 000 000"
+                  class="w-full px-3.5 py-2.5 bg-ivory border border-sand rounded-sm text-sm text-charcoal placeholder:text-earth/40 focus:outline-none focus:border-charcoal transition-colors"
+                >
+              </div>
+            </div>
 
+            <div>
+              <label for="client-message" class="block text-[11px] tracking-[0.16em] uppercase text-earth mb-1.5">
+                Mensaje *
+              </label>
+              <textarea
+                id="client-message"
+                rows="3"
+                required
+                placeholder="Contadnos vuestra idea, fecha o lugar..."
+                class="w-full px-3.5 py-2.5 bg-ivory border border-sand rounded-sm text-sm text-charcoal placeholder:text-earth/40 focus:outline-none focus:border-charcoal transition-colors resize-none"
+              ></textarea>
+            </div>
+
+            <div class="pt-2 border-t border-sand/80">
+              <p class="text-[11px] tracking-[0.16em] uppercase text-earth mb-3">
+                Si os apetece, sugerid un día para charlar <span class="normal-case tracking-normal text-earth/75">(opcional)</span>
+              </p>
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label class="block text-[11px] tracking-[0.16em] uppercase text-earth mb-1.5">
-                    Email *
-                    <input 
-                      type="email" 
-                      name="clientEmail"
-                      required
-                      placeholder="hola@ejemplo.com"
-                      class="mt-1.5 w-full px-3.5 py-2.5 bg-ivory border border-sand rounded-sm text-sm text-charcoal font-light normal-case tracking-normal placeholder:text-earth/45 focus:outline-none focus:border-charcoal transition-colors"
-                    >
-                  </label>
+                  <input
+                    type="date"
+                    id="meeting-date"
+                    aria-label="Día sugerido para hablar"
+                    class="w-full px-3.5 py-2 bg-ivory border border-sand rounded-sm text-sm text-charcoal focus:outline-none focus:border-charcoal transition-colors"
+                  >
                 </div>
-                <div>
-                  <label class="block text-[11px] tracking-[0.16em] uppercase text-earth mb-1.5">
-                    Teléfono *
-                    <input 
-                      type="tel" 
-                      name="clientPhone"
-                      required
-                      placeholder="+34 600 000 000"
-                      class="mt-1.5 w-full px-3.5 py-2.5 bg-ivory border border-sand rounded-sm text-sm text-charcoal font-light normal-case tracking-normal placeholder:text-earth/45 focus:outline-none focus:border-charcoal transition-colors"
-                    >
-                  </label>
+                <div class="grid grid-cols-2 gap-2" id="format-group">
+                  <button type="button" data-value="Videollamada" class="format-btn py-2 px-2 text-xs tracking-wider uppercase border border-charcoal bg-ivory text-charcoal rounded-sm transition-colors cursor-pointer">
+                    Videollamada
+                  </button>
+                  <button type="button" data-value="Café en Madrid" class="format-btn py-2 px-2 text-xs tracking-wider uppercase border border-sand bg-ivory text-earth hover:border-charcoal/40 rounded-sm transition-colors cursor-pointer">
+                    Café
+                  </button>
                 </div>
-              </div>
-
-              <div>
-                <label class="block text-[11px] tracking-[0.16em] uppercase text-earth mb-1.5">
-                  Mensaje *
-                  <textarea 
-                    name="clientMessage"
-                    rows="4"
-                    required
-                    placeholder="Contadnos vuestra idea, fecha aproximada, lugar o cualquier detalle que queráis compartir..."
-                    class="mt-1.5 w-full px-3.5 py-2.5 bg-ivory border border-sand rounded-sm text-sm text-charcoal font-light normal-case tracking-normal placeholder:text-earth/45 focus:outline-none focus:border-charcoal transition-colors resize-none"
-                  ></textarea>
-                </label>
-              </div>
-
-              <div class="pt-3 border-t border-sand">
-                <p class="text-[11px] tracking-[0.16em] uppercase text-earth mb-3">
-                  Si os apetece, sugerid un día para charlar <span class="normal-case tracking-normal text-earth/75">(opcional)</span>
-                </p>
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                  <div>
-                    <input 
-                      type="date" 
-                      name="meetingDate"
-                      aria-label="Día sugerido para charlar"
-                      class="meeting-date-input w-full px-3.5 py-2 bg-ivory border border-sand rounded-sm text-sm text-charcoal focus:outline-none focus:border-charcoal transition-colors"
-                    >
-                  </div>
-                  <div class="grid grid-cols-2 gap-2">
-                    <button type="button" data-value="Videollamada" class="format-btn py-2 px-2 text-[11px] tracking-wider uppercase border border-charcoal bg-ivory text-charcoal rounded-sm transition-colors cursor-pointer">
-                      Videollamada
-                    </button>
-                    <button type="button" data-value="Café en Madrid" class="format-btn py-2 px-2 text-[11px] tracking-wider uppercase border border-sand bg-ivory text-earth hover:border-charcoal/40 rounded-sm transition-colors cursor-pointer">
-                      Café en Madrid
-                    </button>
-                  </div>
-                </div>
-              </div>
-
-              <button type="submit" class="w-full sm:w-auto px-8 py-3.5 bg-charcoal text-ivory text-xs tracking-[0.18em] uppercase rounded-sm hover:bg-charcoal/85 transition-colors duration-300 cursor-pointer">
-                Enviar mensaje
-              </button>
-            </form>
-
-            <!-- Confirmación suave -->
-            <div class="booking-confirmation hidden text-center py-8 space-y-4">
-              <span class="inline-block font-serif italic text-3xl text-charcoal">¡Qué alegría leeros!</span>
-              <p class="confirmation-summary text-sm text-earth leading-relaxed max-w-md mx-auto"></p>
-              <div class="pt-3 flex flex-col sm:flex-row justify-center gap-3">
-                <a href="#" class="mailto-fallback px-6 py-2.5 bg-charcoal text-ivory text-xs tracking-[0.14em] uppercase rounded-sm hover:bg-charcoal/85 transition-colors">
-                  Enviar ahora por correo
-                </a>
-                <button type="button" class="reset-booking px-6 py-2.5 border border-sand bg-ivory text-earth text-xs tracking-[0.14em] uppercase rounded-sm hover:text-charcoal transition-colors cursor-pointer">
-                  Editar mensaje
-                </button>
               </div>
             </div>
-          </div>
 
+            <button type="submit" class="w-full sm:w-auto px-8 py-3.5 bg-charcoal text-ivory text-xs tracking-[0.18em] uppercase rounded-sm hover:bg-charcoal/85 transition-colors duration-300 cursor-pointer">
+              Enviar mensaje
+            </button>
+          </form>
+
+          <!-- Mensaje de confirmación suave -->
+          <div id="booking-confirmation" class="hidden text-center py-8 space-y-4">
+            <span class="inline-block font-serif italic text-3xl text-charcoal">¡Qué alegría leeros!</span>
+            <p id="confirmation-summary" class="text-sm text-earth leading-relaxed max-w-md mx-auto"></p>
+            <div class="pt-3 flex flex-col sm:flex-row justify-center gap-3">
+              <a id="mailto-fallback" href="#" class="px-6 py-2.5 bg-charcoal text-ivory text-xs tracking-[0.14em] uppercase rounded-sm hover:bg-charcoal/85 transition-colors">
+                Abrir en mi correo para enviar
+              </a>
+              <button type="button" id="reset-booking" class="px-6 py-2.5 border border-sand bg-ivory text-earth text-xs tracking-[0.14em] uppercase rounded-sm hover:text-charcoal transition-colors cursor-pointer">
+                Editar mensaje
+              </button>
+            </div>
+          </div>
         </div>
 
-      </section>
-    </div>
+      </div>
+    </section>
 
-  </main>
+    <!-- PIE DE PÁGINA MINIMALISTA -->
+    <footer class="border-t border-sand py-12 px-6">
+      <div class="max-w-7xl mx-auto flex flex-col sm:flex-row justify-between items-center gap-4 text-xs text-earth tracking-wider">
+        <span class="font-serif text-xl text-charcoal tracking-wider">ANelo</span>
+        <span>© 2026 ANelo · Fotografía emocional · Madrid</span>
+        <div class="flex gap-6 uppercase tracking-[0.14em]">
+          <a href="tel:+34603432764" class="hover:text-charcoal transition-colors">+34 603 432 764</a>
+          <a href="mailto:infoanelofotografia@gmail.com" class="hover:text-charcoal transition-colors">Email</a>
+        </div>
+      </div>
+    </footer>
+
+  </div><!-- /#home-view -->
 
   <!-- =========================================================
-       PIE DE PÁGINA MINIMALISTA
+       VISTA COMPLETA DE PORTFOLIO (3 CATEGORÍAS, SIN "TODO")
   ========================================================== -->
-  <footer class="border-t border-sand py-12 px-6 bg-ivory">
-    <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-4 text-xs text-earth tracking-wider">
-      <button type="button" data-nav="inicio" class="nav-trigger font-serif text-2xl text-charcoal tracking-[0.04em] cursor-pointer">
-        ANelo
-      </button>
-      <span class="text-center">© 2026 ANelo · Fotografía emocional · Madrid</span>
-      <div class="flex flex-wrap justify-center gap-5">
-        <a href="tel:+34603432764" class="hover:text-charcoal transition-colors">+34 603 432 764</a>
-        <span class="text-sand">·</span>
-        <a href="mailto:infoanelofotografia@gmail.com" class="hover:text-charcoal transition-colors">infoanelofotografia@gmail.com</a>
+  <div id="portfolio-view" class="hidden min-h-screen bg-ivory">
+
+    <!-- Barra superior fija del Portfolio -->
+    <div class="sticky top-0 z-40 bg-ivory/95 backdrop-blur-sm border-b border-sand">
+      <div class="max-w-7xl mx-auto px-6 sm:px-12 py-5 flex flex-col md:flex-row justify-between items-center gap-4">
+        <button type="button" id="close-portfolio-btn" class="text-xs tracking-[0.16em] uppercase text-earth hover:text-charcoal transition-colors cursor-pointer self-start md:self-auto">
+          ← Volver al inicio
+        </button>
+
+        <!-- 3 Pestañas de categoría (sin "Todo") -->
+        <div class="flex flex-wrap justify-center items-center gap-6 sm:gap-9" id="portfolio-tabs">
+          <button type="button" data-cat="bodas" class="portfolio-tab text-xs tracking-[0.18em] uppercase text-charcoal border-b border-charcoal pb-1 transition-colors cursor-pointer">
+            Bodas
+          </button>
+          <button type="button" data-cat="parejas" class="portfolio-tab text-xs tracking-[0.18em] uppercase text-earth hover:text-charcoal border-b border-transparent pb-1 transition-colors cursor-pointer">
+            Parejas
+          </button>
+          <button type="button" data-cat="familia" class="portfolio-tab text-xs tracking-[0.18em] uppercase text-earth hover:text-charcoal border-b border-transparent pb-1 transition-colors cursor-pointer">
+            Familia &amp; Embarazo
+          </button>
+        </div>
+
+        <button type="button" id="close-portfolio-x" aria-label="Cerrar portfolio" class="hidden md:inline-block text-xs tracking-[0.16em] uppercase text-earth hover:text-charcoal transition-colors cursor-pointer">
+          Cerrar ✕
+        </button>
       </div>
     </div>
-  </footer>
+
+    <!-- Contenido del Portfolio -->
+    <div class="max-w-7xl mx-auto px-6 sm:px-12 py-12 sm:py-16">
+      <div class="text-center max-w-2xl mx-auto mb-12">
+        <span class="block text-[11px] tracking-[0.22em] uppercase text-earth mb-2">Portfolio ANelo</span>
+        <h2 id="portfolio-category-title" class="font-serif text-4xl sm:text-5xl font-light text-charcoal mb-3">
+          Bodas
+        </h2>
+        <p id="portfolio-category-subtitle" class="text-sm text-earth">
+          Ceremonias, detalles, invitados y emociones irrepetibles en color y blanco y negro.
+        </p>
+      </div>
+
+      <!-- Cuadrícula inteligente que respeta Vertical (V/v) y Horizontal (H/h) -->
+      <div id="portfolio-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 grid-flow-dense gap-6 sm:gap-8"></div>
+
+      <!-- Botón inferior de vuelta -->
+      <div class="mt-20 pt-12 border-t border-sand text-center">
+        <button type="button" id="portfolio-contact-cta" class="px-8 py-3.5 bg-charcoal text-ivory text-xs tracking-[0.16em] uppercase rounded-sm hover:bg-charcoal/85 transition-colors cursor-pointer">
+          Contadnos vuestra historia
+        </button>
+      </div>
+    </div>
+  </div>
 
   <!-- =========================================================
-       VISOR LIGHTBOX A PANTALLA COMPLETA (IMAGEN EN PICO + FLECHAS)
+       VISOR A PANTALLA COMPLETA (LIGHTBOX)
   ========================================================== -->
   <div id="lightbox" role="dialog" aria-modal="true" class="fixed inset-0 z-50 hidden bg-ivory/98 backdrop-blur-sm flex items-center justify-center p-4 sm:p-10 opacity-0 transition-opacity duration-300">
-    
-    <!-- Cerrar -->
-    <button id="close-lightbox" type="button" aria-label="Cerrar imagen ampliada" class="absolute top-5 right-6 sm:top-8 sm:right-10 text-charcoal/75 hover:text-charcoal text-xs tracking-[0.2em] uppercase p-3 transition-colors cursor-pointer z-10">
+    <button id="close-lightbox" type="button" aria-label="Cerrar vista ampliada" class="absolute top-5 right-6 sm:top-8 sm:right-10 text-charcoal/70 hover:text-charcoal text-xs tracking-[0.2em] uppercase p-2 transition-colors cursor-pointer z-10">
       Cerrar [ESC]
     </button>
 
-    <!-- Flecha Anterior -->
-    <button id="prev-lightbox" type="button" aria-label="Fotografía anterior" class="absolute left-2 sm:left-8 top-1/2 -translate-y-1/2 p-3 sm:p-4 text-charcoal/60 hover:text-charcoal text-2xl font-serif transition-colors cursor-pointer z-10 select-none">
+    <button id="prev-lightbox" type="button" aria-label="Foto anterior" class="absolute left-3 sm:left-8 top-1/2 -translate-y-1/2 p-3 text-charcoal/60 hover:text-charcoal text-2xl font-serif transition-colors cursor-pointer z-10 select-none">
       ←
     </button>
 
-    <!-- Imagen con esquinas rectas en pico (rounded-none) -->
-    <div class="max-w-5xl max-h-[86vh] flex flex-col items-center px-8 sm:px-14 sharp-photo">
-      <img id="lightbox-img" src="" alt="" class="max-h-[76vh] w-auto object-contain rounded-none">
-      <p id="lightbox-caption" class="font-serif italic text-lg sm:text-xl text-earth mt-4 text-center"></p>
+    <div class="max-w-5xl max-h-[86vh] flex flex-col items-center px-8 sm:px-14">
+      <img id="lightbox-img" src="" alt="Fotografía ANelo" class="max-h-[78vh] w-auto object-contain rounded-sm">
+      <p id="lightbox-caption" class="font-serif italic text-base sm:text-lg text-earth mt-4 text-center"></p>
     </div>
 
-    <!-- Flecha Siguiente -->
-    <button id="next-lightbox" type="button" aria-label="Fotografía siguiente" class="absolute right-2 sm:right-8 top-1/2 -translate-y-1/2 p-3 sm:p-4 text-charcoal/60 hover:text-charcoal text-2xl font-serif transition-colors cursor-pointer z-10 select-none">
+    <button id="next-lightbox" type="button" aria-label="Foto siguiente" class="absolute right-3 sm:right-8 top-1/2 -translate-y-1/2 p-3 text-charcoal/60 hover:text-charcoal text-2xl font-serif transition-colors cursor-pointer z-10 select-none">
       →
     </button>
   </div>
 
   <!-- =========================================================
-       JAVASCRIPT: NAVEGACIÓN SPA, PORTFOLIO 18 FOTOS, LIGHTBOX Y FORMULARIOS
+       INTERACTIVIDAD Y CATÁLOGO FOTOGRÁFICO
   ========================================================== -->
   <script>
     document.addEventListener('DOMContentLoaded', () => {
 
       /* ---------------------------------------------------------
-         1. DATOS DEL PORTFOLIO EXTENDIDO (18 FOTOGRAFÍAS)
+         1. RUTA INTELIGENTE DE IMÁGENES (Preview + GitHub Pages)
       --------------------------------------------------------- */
-      const portfolioPhotos = [
-        // 8 Bodas
-        { category: 'bodas', label: 'Bodas', title: 'El sí quiero · Luz de la tarde', url: 'https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=900&q=85' },
-        { category: 'bodas', label: 'Bodas', title: 'Emoción sin artificios', url: 'https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=900&q=85' },
-        { category: 'bodas', label: 'Bodas', title: 'Camino al altar entre olivos', url: 'https://images.unsplash.com/photo-1583939003579-730e3918a45a?auto=format&fit=crop&w=900&q=85' },
-        { category: 'bodas', label: 'Bodas', title: 'Pequeños grandes detalles', url: 'https://images.unsplash.com/photo-1520854221256-17451cc331bf?auto=format&fit=crop&w=900&q=85' },
-        { category: 'bodas', label: 'Bodas', title: 'Celebración bajo las luces', url: 'https://images.unsplash.com/photo-1532712938310-34cb3982ef74?auto=format&fit=crop&w=900&q=85' },
-        { category: 'bodas', label: 'Bodas', title: 'Miradas cómplices tras la ceremonia', url: 'https://images.unsplash.com/photo-1606800052052-a08af7148866?auto=format&fit=crop&w=900&q=85' },
-        { category: 'bodas', label: 'Bodas', title: 'Abrazos que quedan para siempre', url: 'https://images.unsplash.com/photo-1529636798458-92182e662485?auto=format&fit=crop&w=900&q=85' },
-        { category: 'bodas', label: 'Bodas', title: 'El primer baile al anochecer', url: 'https://images.unsplash.com/photo-1519225421980-715cb0215aed?auto=format&fit=crop&w=900&q=85' },
+      const BASE_URL = (window.location.hostname.includes('github.io') || window.location.protocol === 'file:')
+        ? 'fotos/'
+        : 'https://infoanelofotografia-ui.github.io/ANeloWEB/fotos/';
 
-        // 4 Pareja
-        { category: 'pareja', label: 'Pareja', title: 'Paseo al atardecer en la sierra', url: 'https://images.unsplash.com/photo-1522673607200-164d1b6ce486?auto=format&fit=crop&w=900&q=85' },
-        { category: 'pareja', label: 'Pareja', title: 'Risas espontáneas en Madrid', url: 'https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?auto=format&fit=crop&w=900&q=85' },
-        { category: 'pareja', label: 'Pareja', title: 'Vuestra historia antes del gran día', url: 'https://images.unsplash.com/photo-1537633552985-df8429e8048b?auto=format&fit=crop&w=900&q=85' },
-        { category: 'pareja', label: 'Pareja', title: 'Luz dorada de domingo', url: 'https://images.unsplash.com/photo-1494774157365-9e04c6720e47?auto=format&fit=crop&w=900&q=85' },
+      const getPhotoUrl = (filename) => BASE_URL + encodeURI(filename);
 
-        // 3 Embarazo
-        { category: 'embarazo', label: 'Embarazo', title: 'La dulce espera · Luz natural', url: 'https://images.unsplash.com/photo-1544126592-807ade215a0b?auto=format&fit=crop&w=900&q=85' },
-        { category: 'embarazo', label: 'Embarazo', title: 'Calma en casa antes de conocerte', url: 'https://images.unsplash.com/photo-1519689680058-324335c77eba?auto=format&fit=crop&w=900&q=85' },
-        { category: 'embarazo', label: 'Embarazo', title: 'Nuevos comienzos en pareja', url: 'https://images.unsplash.com/photo-1555252333-9f8e92e65df9?auto=format&fit=crop&w=900&q=85' },
+      /* ---------------------------------------------------------
+         2. ASIGNACIÓN DE FOTOS FIJAS (CABECERA, SOBRE ANELO, TESTIMONIOS)
+      --------------------------------------------------------- */
+      const assignImage = (id, filename) => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        el.src = getPhotoUrl(filename);
+        el.onerror = () => { el.style.opacity = '0'; };
+      };
 
-        // 3 Familia
-        { category: 'familia', label: 'Familia', title: 'Lo cotidiano hecho recuerdo', url: 'https://images.unsplash.com/photo-1511895426328-dc8714191300?auto=format&fit=crop&w=900&q=85' },
-        { category: 'familia', label: 'Familia', title: 'Tarde de juegos al aire libre', url: 'https://images.unsplash.com/photo-1475503572774-15a45e5d60b9?auto=format&fit=crop&w=900&q=85' },
-        { category: 'familia', label: 'Familia', title: 'Primeros pasos juntos', url: 'https://images.unsplash.com/photo-1542037104857-ffbb0b9155fb?auto=format&fit=crop&w=900&q=85' }
+      assignImage('hero-banner-img', 'HCOLORBODA.jpg');
+      assignImage('about-img-1', 'VA&N4.jpg');
+      assignImage('about-img-2', 'VA&N7.jpg');
+      assignImage('testimonial-img-1', 'VCOLORPAREJA4.jpg');
+      assignImage('testimonial-img-2', 'VCOLORBODA (3).jpg');
+      assignImage('testimonial-img-3', 'VCOLORPAREJA23.jpg');
+
+      /* ---------------------------------------------------------
+         3. LAS 6 FOTOS DESTACADAS EN PORTADA
+      --------------------------------------------------------- */
+      const featuredPhotos = [
+        { file: 'VBNNOVIA (2).jpg', label: 'Bodas' },
+        { file: 'VCOLORBODA (3).jpg', label: 'Bodas' },
+        { file: 'VBNDETALLESBODA (4).jpg', label: 'Bodas' },
+        { file: 'VCLORBODA.jpg', label: 'Bodas' },
+        { file: 'VCOLORPAREJA23.jpg', label: 'Parejas' },
+        { file: 'VCOLORPAREJA4.jpg', label: 'Parejas' }
       ];
 
-      const portfolioGrid = document.getElementById('extended-portfolio-grid');
+      /* ---------------------------------------------------------
+         4. PORTFOLIO DIVIDIDO EN 3 CATEGORÍAS (COLOR Y BN INTERCALADOS)
+            - Bodas incluye Detalles e Invitados
+            - Detecta automáticamente V/v (vertical) y H/h (horizontal)
+      --------------------------------------------------------- */
+      const portfolioData = {
+        bodas: {
+          title: 'Bodas',
+          subtitle: 'Ceremonias, detalles, invitados y emociones irrepetibles en color y blanco y negro.',
+          files: [
+            'HCOLORBODA.jpg',
+            'VBBODA3.jpg',
+            'VCOLORBODA10.jpg',
+            'VBNNOVIA (2).jpg',
+            'VCOLORBODA (3).jpg',
+            'VBNDETALLESBODA (4).jpg',
+            'VCLORBODA.jpg',
+            'VBNBODA (5).jpg',
+            'HBODAINVITADOSCOLOR.jpg',
+            'VBNBODA (6).jpg',
+            'VCOLORBODA (2).jpg',
+            'VBNDETALLESBODA (3).jpg',
+            'hcolordetallesboda.jpg',
+            'VBNBODA (8).jpg',
+            'VCLORINVITADOSBODA.jpg',
+            'VBNBODA (9).jpg',
+            'HBODAINVITADOSCOLOR2.jpg',
+            'VBNBODA (10).jpg',
+            'VBODAINVITADOSCOLOR.jpg',
+            'VBNBODA (11).jpg',
+            'VBNDETALLESBODA (5).jpg',
+            'VBNBODA (12).jpg',
+            'VBNINVITADOSBODA (2).jpg',
+            'VBNBODA (13).jpg',
+            'VBNDETALLESBODA (6).jpg',
+            'VBNBODA (14).jpg',
+            'VBNINITADOS3.jpg',
+            'VBNBODA (15).jpg',
+            'VBNDETALLESBODA (7).jpg',
+            'VBNBODA (16).jpg',
+            'VBNNOVIA.jpg',
+            'VBNBODA (17).jpg',
+            'VBNDETALLESBODA (8).jpg',
+            'vbnbodanovio.jpg',
+            'VBNBODA (2).jpg',
+            'VBNDETALLESBODA (9).jpg',
+            'VBNBODA (3).jpg',
+            'VBNDETALLESBODA (2).jpg',
+            'VBNBODA (4).jpg',
+            'VBNBODA (7).jpg',
+            'VBNDETALLESBODA.jpg',
+            'VBNBODA58.jpg',
+            'VBNBODA.jpg',
+            'VBNBODA5.jpg',
+            'VBNBODA6.jpg'
+          ]
+        },
+        parejas: {
+          title: 'Parejas',
+          subtitle: 'Sesiones relajadas, miradas cómplices y luz natural.',
+          files: [
+            'VCOLORPAREJA23.jpg',
+            'HBNPAREJA.jpg',
+            'VCOLORPAREJA4.jpg',
+            'HBNPAREJA (2).jpg',
+            'VCOLORPAREJA18.jpg',
+            'VA&N3.jpg',
+            'VA&N2.jpg'
+          ]
+        },
+        familia: {
+          title: 'Familia & Embarazo',
+          subtitle: 'La dulce espera y los primeros días de vida guardados con ternura.',
+          files: [
+            'VCOLOREMBARAZO (6).jpg',
+            'HBNEMBARAZO (2).jpg',
+            'VCOLOREMBARAZO.jpg',
+            'VBNBEBE.jpg',
+            'HCOLORBEBE.jpg',
+            'HBNBEBE (3).jpg',
+            'VCOLOREMBARAZO (2).jpg',
+            'VBNBEBE (2).jpg',
+            'HCOLOREMBARAZO (3).jpg',
+            'HBNEMBARAZO (3).jpg',
+            'VCOLORBEBE (3).jpg',
+            'VBNBEBE (3).jpg',
+            'VCOLOREMBARAZO (3).jpg',
+            'hbnembarazo.jpg',
+            'VCOLORBEBE (5).jpg',
+            'HBNBEBE (2).jpg',
+            'VCLORBEBE.jpg',
+            'VBNBEBE (4).jpg',
+            'hcolorembarazo.jpg',
+            'VBNBEBE (5).jpg',
+            'VCOLORBEBE (2).jpg',
+            'HBNBEBE.jpg',
+            'VCOLOREMBARAZO (4).jpg',
+            'VBNBEBE (1).jpg',
+            'VCOLORBEBE (4).jpg',
+            'hbnbebe.jpg',
+            'VCOLOREMBARAZO (5).jpg',
+            'vbnbebes.jpg',
+            'VCOLORBEBE (6).jpg',
+            'HBNBEBE (4).jpg',
+            'VCOLORBEBE.jpg',
+            'VBNBEBE (6).jpg',
+            'HBNBEBE (5).jpg'
+          ]
+        }
+      };
 
-      portfolioPhotos.forEach((photo, idx) => {
+      /* ---------------------------------------------------------
+         5. RENDERIZADO DE DESTACADOS (6 FOTOS EN PORTADA)
+      --------------------------------------------------------- */
+      const featuredGrid = document.getElementById('featured-grid');
+      featuredPhotos.forEach((item, idx) => {
         const figure = document.createElement('figure');
-        figure.className = 'portfolio-card lightbox-item sharp-photo group cursor-pointer';
-        figure.dataset.category = photo.category;
-        figure.dataset.group = 'portfolio';
-        figure.dataset.title = photo.title;
-
-        const fallbackText = encodeURIComponent(`ANelo ${photo.label} ${idx + 1}`);
+        figure.className = 'group cursor-pointer';
         figure.innerHTML = `
-          <div class="overflow-hidden rounded-none bg-stone aspect-[4/5]">
-            <img 
-              src="${photo.url}" 
-              onerror="this.src='https://placehold.co/800x1000/F8F7F5/6E6A66?text=${fallbackText}'"
-              alt="${photo.title}" 
-              class="w-full h-full object-cover rounded-none transition-transform duration-700 ease-out group-hover:scale-[1.03]"
+          <div class="overflow-hidden rounded-sm bg-stone aspect-[4/5]">
+            <img
+              src="${getPhotoUrl(item.file)}"
+              alt="ANelo — ${item.label}"
+              class="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.02]"
               loading="lazy"
             >
           </div>
-          <figcaption class="mt-3 flex justify-between items-center text-[11px] tracking-wider text-earth/85 group-hover:text-charcoal transition-colors">
-            <span>${photo.title}</span>
-            <span class="uppercase text-[10px] tracking-[0.16em]">${photo.label}</span>
+          <figcaption class="mt-3 flex justify-between items-center text-[11px] tracking-wider text-earth opacity-75 group-hover:opacity-100 transition-opacity">
+            <span>ANelo</span>
+            <span class="uppercase text-[10px] tracking-[0.14em]">${item.label}</span>
           </figcaption>
         `;
-        portfolioGrid.appendChild(figure);
+        const img = figure.querySelector('img');
+        img.onerror = () => figure.remove();
+        figure.addEventListener('click', () => {
+          const urls = featuredPhotos.map(p => ({ src: getPhotoUrl(p.file), caption: `Destacados · ${p.label}` }));
+          openLightbox(urls, idx);
+        });
+        featuredGrid.appendChild(figure);
       });
 
       /* ---------------------------------------------------------
-         2. NAVEGACIÓN MULTIPÁGINA (TABS SPA)
+         6. VISTA DE PORTFOLIO COMPLETO CON DETECCIÓN H/h Y V/v
       --------------------------------------------------------- */
-      const pages = {
-        'inicio': document.getElementById('page-inicio'),
-        'portfolio': document.getElementById('page-portfolio'),
-        'sobre-anelo': document.getElementById('page-sobre-anelo'),
-        'testimonios': document.getElementById('page-testimonios'),
-        'preguntas': document.getElementById('page-preguntas'),
-        'contacto': document.getElementById('page-contacto')
-      };
+      const homeView = document.getElementById('home-view');
+      const portfolioView = document.getElementById('portfolio-view');
+      const portfolioGrid = document.getElementById('portfolio-grid');
+      const portfolioTitle = document.getElementById('portfolio-category-title');
+      const portfolioSubtitle = document.getElementById('portfolio-category-subtitle');
+      const portfolioTabs = document.querySelectorAll('.portfolio-tab');
 
-      const navTabs = document.querySelectorAll('.nav-tab');
+      function renderPortfolioCategory(catKey) {
+        const data = portfolioData[catKey] || portfolioData.bodas;
+        portfolioTitle.textContent = data.title;
+        portfolioSubtitle.textContent = data.subtitle;
 
-      function switchPage(targetKey) {
-        if (!pages[targetKey]) return;
-
-        Object.keys(pages).forEach(key => {
-          const pageEl = pages[key];
-          if (key === targetKey) {
-            pageEl.style.display = 'block';
-            requestAnimationFrame(() => pageEl.classList.add('active'));
-          } else {
-            pageEl.classList.remove('active');
-            pageEl.style.display = 'none';
-          }
-        });
-
-        navTabs.forEach(tab => {
-          if (tab.dataset.nav === targetKey) {
+        // Actualizar estado activo de las 3 pestañas
+        portfolioTabs.forEach(tab => {
+          if (tab.dataset.cat === catKey) {
             tab.classList.remove('text-earth', 'border-transparent');
             tab.classList.add('text-charcoal', 'border-charcoal');
           } else {
@@ -1182,44 +805,81 @@
           }
         });
 
-        window.scrollTo({ top: 0, behavior: 'smooth' });
+        portfolioGrid.innerHTML = '';
+
+        const validPhotosForLightbox = data.files.map(file => ({
+          src: getPhotoUrl(file),
+          caption: data.title
+        }));
+
+        data.files.forEach((filename, idx) => {
+          const isHorizontal = filename.trim().charAt(0).toLowerCase() === 'h';
+
+          const figure = document.createElement('figure');
+          figure.className = isHorizontal
+            ? 'group cursor-pointer sm:col-span-2 fade-in'
+            : 'group cursor-pointer col-span-1 fade-in';
+
+          const aspectClass = isHorizontal ? 'aspect-[3/2]' : 'aspect-[4/5]';
+
+          figure.innerHTML = `
+            <div class="overflow-hidden rounded-sm bg-stone ${aspectClass} w-full h-full">
+              <img
+                src="${getPhotoUrl(filename)}"
+                alt="ANelo — ${data.title}"
+                class="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.02]"
+                loading="lazy"
+              >
+            </div>
+          `;
+
+          const img = figure.querySelector('img');
+          img.onerror = () => figure.remove();
+
+          figure.addEventListener('click', () => {
+            openLightbox(validPhotosForLightbox, idx);
+          });
+
+          portfolioGrid.appendChild(figure);
+        });
       }
 
-      document.querySelectorAll('[data-nav]').forEach(trigger => {
-        trigger.addEventListener('click', () => {
-          switchPage(trigger.dataset.nav);
+      function openPortfolio(catKey = 'bodas') {
+        renderPortfolioCategory(catKey);
+        homeView.classList.add('hidden');
+        portfolioView.classList.remove('hidden');
+        window.scrollTo({ top: 0, behavior: 'instant' });
+      }
+
+      function closePortfolio(scrollToContact = false) {
+        portfolioView.classList.add('hidden');
+        homeView.classList.remove('hidden');
+        if (scrollToContact) {
+          setTimeout(() => {
+            document.getElementById('hablemos')?.scrollIntoView({ behavior: 'smooth' });
+          }, 50);
+        } else {
+          window.scrollTo({ top: 0, behavior: 'instant' });
+        }
+      }
+
+      document.querySelectorAll('[data-open-portfolio]').forEach(btn => {
+        btn.addEventListener('click', () => openPortfolio(btn.dataset.openPortfolio));
+      });
+
+      portfolioTabs.forEach(tab => {
+        tab.addEventListener('click', () => {
+          renderPortfolioCategory(tab.dataset.cat);
+          window.scrollTo({ top: 0, behavior: 'smooth' });
         });
       });
 
-      /* ---------------------------------------------------------
-         3. FILTROS DEL PORTFOLIO EXTENDIDO
-      --------------------------------------------------------- */
-      const filterButtons = document.querySelectorAll('.portfolio-filter-btn');
-      const portfolioCards = document.querySelectorAll('.portfolio-card');
-
-      filterButtons.forEach(btn => {
-        btn.addEventListener('click', () => {
-          const selected = btn.dataset.filter;
-
-          filterButtons.forEach(b => {
-            b.classList.remove('text-charcoal', 'border-charcoal');
-            b.classList.add('text-earth', 'border-transparent');
-          });
-          btn.classList.remove('text-earth', 'border-transparent');
-          btn.classList.add('text-charcoal', 'border-charcoal');
-
-          portfolioCards.forEach(card => {
-            if (selected === 'all' || card.dataset.category === selected) {
-              card.classList.remove('hidden-card');
-            } else {
-              card.classList.add('hidden-card');
-            }
-          });
-        });
-      });
+      document.getElementById('close-portfolio-btn').addEventListener('click', () => closePortfolio(false));
+      document.getElementById('close-portfolio-x').addEventListener('click', () => closePortfolio(false));
+      document.getElementById('portfolio-contact-cta').addEventListener('click', () => closePortfolio(true));
 
       /* ---------------------------------------------------------
-         4. LIGHTBOX CON NAVEGACIÓN ANTERIOR / SIGUIENTE Y TECLADO
+         7. VISOR LIGHTBOX (CON FLECHAS Y TECLADO)
       --------------------------------------------------------- */
       const lightbox = document.getElementById('lightbox');
       const lightboxImg = document.getElementById('lightbox-img');
@@ -1228,173 +888,139 @@
       const prevBtn = document.getElementById('prev-lightbox');
       const nextBtn = document.getElementById('next-lightbox');
 
-      let activeLightboxList = [];
-      let currentLightboxIndex = 0;
+      let lightboxItems = [];
+      let currentLightboxIdx = 0;
 
-      function updateLightboxSlide(index) {
-        if (!activeLightboxList.length) return;
-        currentLightboxIndex = (index + activeLightboxList.length) % activeLightboxList.length;
-        const figure = activeLightboxList[currentLightboxIndex];
-        const img = figure.querySelector('img');
-        lightboxImg.src = img.src;
-        lightboxImg.alt = img.alt;
-        lightboxCaption.textContent = figure.dataset.title || img.alt;
+      function updateLightbox(index) {
+        if (!lightboxItems.length) return;
+        currentLightboxIdx = (index + lightboxItems.length) % lightboxItems.length;
+        const item = lightboxItems[currentLightboxIdx];
+        lightboxImg.src = item.src;
+        lightboxCaption.textContent = item.caption || '';
       }
 
-      function bindLightboxTriggers() {
-        const allItems = document.querySelectorAll('.lightbox-item');
-        allItems.forEach(item => {
-          item.addEventListener('click', () => {
-            const group = item.dataset.group;
-            activeLightboxList = Array.from(
-              document.querySelectorAll(`.lightbox-item[data-group="${group}"]:not(.hidden-card)`)
-            );
-            const clickedIndex = activeLightboxList.indexOf(item);
-            updateLightboxSlide(clickedIndex >= 0 ? clickedIndex : 0);
-
-            lightbox.classList.remove('hidden');
-            requestAnimationFrame(() => lightbox.classList.remove('opacity-0'));
-            document.body.style.overflow = 'hidden';
-          });
-        });
+      function openLightbox(items, startIndex = 0) {
+        lightboxItems = items;
+        updateLightbox(startIndex);
+        lightbox.classList.remove('hidden');
+        requestAnimationFrame(() => lightbox.classList.remove('opacity-0'));
+        document.body.style.overflow = 'hidden';
       }
 
-      bindLightboxTriggers();
-
-      const closeModal = () => {
+      function closeModal() {
         lightbox.classList.add('opacity-0');
         setTimeout(() => {
           lightbox.classList.add('hidden');
           lightboxImg.src = '';
           document.body.style.overflow = '';
         }, 250);
-      };
+      }
 
       closeBtn.addEventListener('click', closeModal);
       prevBtn.addEventListener('click', (e) => {
         e.stopPropagation();
-        updateLightboxSlide(currentLightboxIndex - 1);
+        updateLightbox(currentLightboxIdx - 1);
       });
       nextBtn.addEventListener('click', (e) => {
         e.stopPropagation();
-        updateLightboxSlide(currentLightboxIndex + 1);
+        updateLightbox(currentLightboxIdx + 1);
       });
-
       lightbox.addEventListener('click', (e) => {
         if (e.target === lightbox) closeModal();
       });
-
       document.addEventListener('keydown', (e) => {
         if (lightbox.classList.contains('hidden')) return;
         if (e.key === 'Escape') closeModal();
-        if (e.key === 'ArrowLeft') updateLightboxSlide(currentLightboxIndex - 1);
-        if (e.key === 'ArrowRight') updateLightboxSlide(currentLightboxIndex + 1);
+        if (e.key === 'ArrowLeft') updateLightbox(currentLightboxIdx - 1);
+        if (e.key === 'ArrowRight') updateLightbox(currentLightboxIdx + 1);
       });
 
       /* ---------------------------------------------------------
-         5. ACORDEÓN DE PREGUNTAS FRECUENTES
+         8. FORMULARIO DE CONTACTO
       --------------------------------------------------------- */
-      const faqItems = document.querySelectorAll('.faq-item');
-      faqItems.forEach(item => {
-        const trigger = item.querySelector('.faq-trigger');
-        trigger.addEventListener('click', () => {
-          const isOpen = item.classList.contains('open');
-          faqItems.forEach(other => other.classList.remove('open'));
-          if (!isOpen) item.classList.add('open');
+      let selectedType = 'Boda';
+      let selectedFormat = 'Videollamada';
+
+      const dateInput = document.getElementById('meeting-date');
+      dateInput.min = new Date().toISOString().split('T')[0];
+
+      function setupToggleGroup(selector, activeClasses, inactiveClasses, onSelect) {
+        const buttons = document.querySelectorAll(selector);
+        buttons.forEach(btn => {
+          btn.addEventListener('click', () => {
+            buttons.forEach(b => {
+              b.classList.remove(...activeClasses);
+              b.classList.add(...inactiveClasses);
+            });
+            btn.classList.remove(...inactiveClasses);
+            btn.classList.add(...activeClasses);
+            onSelect(btn.dataset.value);
+          });
         });
+      }
+
+      setupToggleGroup(
+        '.type-btn',
+        ['border-charcoal', 'bg-charcoal', 'text-ivory'],
+        ['border-sand', 'bg-ivory', 'text-earth'],
+        val => selectedType = val
+      );
+
+      setupToggleGroup(
+        '.format-btn',
+        ['border-charcoal', 'text-charcoal'],
+        ['border-sand', 'text-earth'],
+        val => selectedFormat = val
+      );
+
+      const bookingForm = document.getElementById('booking-form');
+      const confirmationBox = document.getElementById('booking-confirmation');
+      const confirmationSummary = document.getElementById('confirmation-summary');
+      const mailtoFallback = document.getElementById('mailto-fallback');
+      const resetBooking = document.getElementById('reset-booking');
+
+      bookingForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const name = document.getElementById('client-name').value.trim();
+        const email = document.getElementById('client-email').value.trim();
+        const phone = document.getElementById('client-phone').value.trim();
+        const message = document.getElementById('client-message').value.trim();
+        const rawDate = dateInput.value;
+
+        const formattedDate = rawDate
+          ? new Date(rawDate + 'T00:00:00').toLocaleDateString('es-ES', {
+              weekday: 'long',
+              day: 'numeric',
+              month: 'long'
+            })
+          : null;
+
+        const chatDetail = formattedDate
+          ? `Nos encantará charlar por <strong>${selectedFormat}</strong> alrededor del <strong>${formattedDate}</strong>.`
+          : `Os responderemos en las próximas 24-48 h a <strong>${email}</strong>.`;
+
+        confirmationSummary.innerHTML = `
+          Gracias por escribirnos, <strong>${name}</strong>. Hemos preparado vuestro mensaje sobre <strong>${selectedType}</strong>. ${chatDetail}
+        `;
+
+        const subject = encodeURIComponent(`Contacto web ANelo · ${selectedType} (${name})`);
+        const body = encodeURIComponent(
+          `Hola Andrés y Noelia,\n\n` +
+          `Somos ${name} y nos gustaría hablar sobre un reportaje de ${selectedType}.\n\n` +
+          `Mensaje:\n${message}\n\n` +
+          (formattedDate ? `Si os viene bien, nos gustaría charlar por ${selectedFormat} cerca del ${formattedDate}.\n` : `Preferencia de charla: ${selectedFormat}.\n`) +
+          `Email: ${email}\n` +
+          `Teléfono: ${phone}\n\n¡Un abrazo!`
+        );
+        mailtoFallback.href = `mailto:infoanelofotografia@gmail.com?subject=${subject}&body=${body}`;
+
+        bookingForm.classList.add('hidden');
+        confirmationBox.classList.remove('hidden');
       });
 
-      /* ---------------------------------------------------------
-         6. INICIALIZACIÓN REUTILIZABLE DE AMBOS FORMULARIOS DE CONTACTO
-            (Funciona de forma independiente en Inicio abajo y en Contacto)
-      --------------------------------------------------------- */
-      const todayStr = new Date().toISOString().split('T')[0];
-
-      document.querySelectorAll('.anelo-contact-widget').forEach(widget => {
-        let selectedType = 'Boda';
-        let selectedFormat = 'Videollamada';
-
-        const form = widget.querySelector('.anelo-booking-form');
-        const dateInput = widget.querySelector('.meeting-date-input');
-        const typeBtns = widget.querySelectorAll('.type-btn');
-        const formatBtns = widget.querySelectorAll('.format-btn');
-        const confirmationBox = widget.querySelector('.booking-confirmation');
-        const confirmationSummary = widget.querySelector('.confirmation-summary');
-        const mailtoFallback = widget.querySelector('.mailto-fallback');
-        const resetBooking = widget.querySelector('.reset-booking');
-
-        if (dateInput) {
-          dateInput.min = todayStr;
-        }
-
-        typeBtns.forEach(btn => {
-          btn.addEventListener('click', () => {
-            typeBtns.forEach(b => {
-              b.classList.remove('border-charcoal', 'bg-charcoal', 'text-ivory');
-              b.classList.add('border-sand', 'bg-ivory', 'text-earth');
-            });
-            btn.classList.remove('border-sand', 'bg-ivory', 'text-earth');
-            btn.classList.add('border-charcoal', 'bg-charcoal', 'text-ivory');
-            selectedType = btn.dataset.value;
-          });
-        });
-
-        formatBtns.forEach(btn => {
-          btn.addEventListener('click', () => {
-            formatBtns.forEach(b => {
-              b.classList.remove('border-charcoal', 'text-charcoal');
-              b.classList.add('border-sand', 'text-earth');
-            });
-            btn.classList.remove('border-sand', 'text-earth');
-            btn.classList.add('border-charcoal', 'text-charcoal');
-            selectedFormat = btn.dataset.value;
-          });
-        });
-
-        form.addEventListener('submit', (e) => {
-          e.preventDefault();
-          const name = form.elements['clientName'].value.trim();
-          const email = form.elements['clientEmail'].value.trim();
-          const phone = form.elements['clientPhone'].value.trim();
-          const message = form.elements['clientMessage'].value.trim();
-          const rawDate = dateInput ? dateInput.value : '';
-
-          const formattedDate = rawDate
-            ? new Date(rawDate + 'T00:00:00').toLocaleDateString('es-ES', {
-                weekday: 'long',
-                day: 'numeric',
-                month: 'long'
-              })
-            : null;
-
-          const chatDetail = formattedDate
-            ? `Nos encantará charlar por <strong>${selectedFormat}</strong> alrededor del <strong>${formattedDate}</strong>.`
-            : `Os responderemos en las próximas 24–48 h a <strong>${email}</strong> o al <strong>${phone}</strong>.`;
-
-          confirmationSummary.innerHTML = `
-            Gracias por escribirnos, <strong>${name}</strong>. Hemos dejado listo vuestro mensaje sobre <strong>${selectedType}</strong>. ${chatDetail}
-          `;
-
-          const subject = encodeURIComponent(`Hola ANelo · ${selectedType} (${name})`);
-          const body = encodeURIComponent(
-            `Hola Andrés y Noelia,\n\n` +
-            `Somos ${name} y nos gustaría hablar sobre un reportaje de ${selectedType}.\n\n` +
-            `Mensaje:\n${message}\n\n` +
-            (formattedDate
-              ? `Preferencia para charlar: ${selectedFormat} cerca del ${formattedDate}.\n`
-              : `Preferencia para charlar: ${selectedFormat}.\n`) +
-            `\nDatos de contacto:\nEmail: ${email}\nTeléfono: ${phone}\n\n¡Un abrazo!`
-          );
-          mailtoFallback.href = `mailto:infoanelofotografia@gmail.com?subject=${subject}&body=${body}`;
-
-          form.classList.add('hidden');
-          confirmationBox.classList.remove('hidden');
-        });
-
-        resetBooking.addEventListener('click', () => {
-          confirmationBox.classList.add('hidden');
-          form.classList.remove('hidden');
-        });
+      resetBooking.addEventListener('click', () => {
+        confirmationBox.classList.add('hidden');
+        bookingForm.classList.remove('hidden');
       });
 
     });
