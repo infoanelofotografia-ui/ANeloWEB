@@ -152,7 +152,7 @@
       <div class="flex items-center justify-end gap-3.5 lg:col-span-3 text-earth">
         <div class="hidden sm:flex items-center gap-3.5">
           <a
-            href="https://wa.me/34603432764"
+            href="https://wa.me/34603432764?text=%C2%A1Hola!%20He%20visto%20vuestra%20web%20de%20ANelo%20Fotograf%C3%ADa%20y%20me%20gustar%C3%ADa%20recibir%20m%C3%A1s%20informaci%C3%B3n%20sobre%20vuestras%20sesiones."
             data-wa-direct="true"
             target="_blank"
             rel="noopener noreferrer"
@@ -226,7 +226,7 @@
         <a href="#contacto" data-nav-home="contacto" data-nav-key="contacto" class="nav-link text-xs tracking-[0.2em] uppercase text-earth hover:text-burgundy">Contacto</a>
       </nav>
       <div class="pt-4 border-t border-sand flex flex-wrap justify-center items-center gap-5 text-[11px] tracking-[0.16em] uppercase text-burgundy">
-        <a href="https://wa.me/34603432764" data-wa-direct="true" target="_blank" rel="noopener noreferrer" class="underline underline-offset-4">WhatsApp</a>
+        <a href="https://wa.me/34603432764?text=%C2%A1Hola!%20He%20visto%20vuestra%20web%20de%20ANelo%20Fotograf%C3%ADa%20y%20me%20gustar%C3%ADa%20recibir%20m%C3%A1s%20informaci%C3%B3n%20sobre%20vuestras%20sesiones." data-wa-direct="true" target="_blank" rel="noopener noreferrer" class="underline underline-offset-4">WhatsApp</a>
         <a href="https://www.instagram.com/anelophotography/" target="_blank" rel="noopener noreferrer" class="underline underline-offset-4">@anelophotography</a>
         <a href="https://mail.google.com/mail/?view=cm&fs=1&to=infoanelofotografia@gmail.com" target="_blank" rel="noopener noreferrer" class="underline underline-offset-4">Gmail</a>
       </div>
@@ -645,7 +645,7 @@
             </p>
             <p class="text-earth">
               <span class="text-charcoal uppercase text-[11px] tracking-[0.16em]">WhatsApp:</span>
-              <a href="https://wa.me/34603432764" data-wa-direct="true" target="_blank" rel="noopener noreferrer" class="ml-2 underline underline-offset-4 hover:text-burgundy transition-colors">Escribir por WhatsApp</a>
+              <a href="https://wa.me/34603432764?text=%C2%A1Hola!%20He%20visto%20vuestra%20web%20de%20ANelo%20Fotograf%C3%ADa%20y%20me%20gustar%C3%ADa%20recibir%20m%C3%A1s%20informaci%C3%B3n%20sobre%20vuestras%20sesiones." data-wa-direct="true" target="_blank" rel="noopener noreferrer" class="ml-2 underline underline-offset-4 hover:text-burgundy transition-colors">Escribir por WhatsApp</a>
             </p>
             <p class="text-earth">
               <span class="text-charcoal uppercase text-[11px] tracking-[0.16em]">Instagram:</span>
@@ -660,7 +660,7 @@
           <!-- Botones rápidos a canales directos -->
           <div class="flex flex-wrap gap-3 pb-7">
             <a
-              href="https://wa.me/34603432764"
+              href="https://wa.me/34603432764?text=%C2%A1Hola!%20He%20visto%20vuestra%20web%20de%20ANelo%20Fotograf%C3%ADa%20y%20me%20gustar%C3%ADa%20recibir%20m%C3%A1s%20informaci%C3%B3n%20sobre%20vuestras%20sesiones."
               data-wa-direct="true"
               target="_blank"
               rel="noopener noreferrer"
@@ -697,9 +697,10 @@
           </div>
         </div>
 
-        <!-- Columna derecha: Formulario Editorial (FormSubmit a Gmail + CTA posterior a WhatsApp) -->
+        <!-- Columna derecha: Formulario Editorial (Web3Forms a Gmail + CTA posterior a WhatsApp) -->
         <div class="lg:col-span-7 bg-parchment/85 p-7 sm:p-10 xl:p-14 rounded-sm border border-sand">
           <form id="booking-form" class="space-y-6">
+            <input type="checkbox" name="botcheck" class="hidden" style="display:none;" tabindex="-1" autocomplete="off">
             <input type="hidden" id="session-type-input" name="Tipo_de_sesion" value="Boda">
 
             <!-- Selector de tipo de sesión -->
@@ -834,11 +835,13 @@
 
           <!-- Confirmación tras enviar al email de ANelo + botón directo para escribir por WhatsApp -->
           <div id="booking-confirmation" class="hidden text-center py-6 sm:py-8 space-y-5 fade-in">
-            <span class="inline-block font-script text-5xl sm:text-6xl text-burgundy leading-none">
+            <span id="confirmation-heading" class="inline-block font-script text-5xl sm:text-6xl text-burgundy leading-none">
               ¡Mensaje recibido!
             </span>
 
             <p id="confirmation-summary" class="text-sm text-charcoal leading-relaxed max-w-md mx-auto"></p>
+
+            <div id="form-key-warning" class="hidden bg-ivory border border-burgundy/45 rounded-sm p-4 max-w-md mx-auto text-left text-xs text-charcoal leading-relaxed"></div>
 
             <div class="bg-ivory border border-sand rounded-sm p-6 max-w-md mx-auto space-y-4 shadow-sm">
               <p class="font-serif italic text-lg text-earth leading-relaxed">
@@ -846,7 +849,7 @@
               </p>
               <a
                 id="whatsapp-post-submit"
-                href="https://wa.me/34603432764"
+                href="https://wa.me/34603432764?text=%C2%A1Hola!%20He%20visto%20vuestra%20web%20de%20ANelo%20Fotograf%C3%ADa%20y%20me%20gustar%C3%ADa%20recibir%20m%C3%A1s%20informaci%C3%B3n%20sobre%20vuestras%20sesiones."
                 target="_blank"
                 rel="noopener noreferrer"
                 class="inline-flex items-center justify-center gap-2.5 w-full px-6 py-3.5 bg-burgundy text-linen text-[11px] tracking-[0.18em] uppercase rounded-sm hover:bg-burgundyDark transition-colors"
@@ -1006,7 +1009,7 @@
                 Ir al formulario de contacto
               </button>
               <a
-                href="https://wa.me/34603432764"
+                href="https://wa.me/34603432764?text=%C2%A1Hola!%20He%20visto%20vuestra%20web%20de%20ANelo%20Fotograf%C3%ADa%20y%20me%20gustar%C3%ADa%20recibir%20m%C3%A1s%20informaci%C3%B3n%20sobre%20vuestras%20sesiones."
                 data-wa-direct="true"
                 target="_blank"
                 rel="noopener noreferrer"
@@ -1234,7 +1237,7 @@
         <a href="#portfolio-bodas" data-open-portfolio="bodas" class="hover:text-linen transition-colors">Portfolio</a>
         <a href="#faqs" data-open-faqs="true" class="hover:text-linen transition-colors">FAQs</a>
         <a href="https://www.instagram.com/anelophotography/" target="_blank" rel="noopener noreferrer" class="hover:text-linen transition-colors">Instagram (@anelophotography)</a>
-        <a href="https://wa.me/34603432764" data-wa-direct="true" target="_blank" rel="noopener noreferrer" class="hover:text-linen transition-colors">WhatsApp</a>
+        <a href="https://wa.me/34603432764?text=%C2%A1Hola!%20He%20visto%20vuestra%20web%20de%20ANelo%20Fotograf%C3%ADa%20y%20me%20gustar%C3%ADa%20recibir%20m%C3%A1s%20informaci%C3%B3n%20sobre%20vuestras%20sesiones." data-wa-direct="true" target="_blank" rel="noopener noreferrer" class="hover:text-linen transition-colors">WhatsApp</a>
         <a href="https://mail.google.com/mail/?view=cm&fs=1&to=infoanelofotografia@gmail.com" target="_blank" rel="noopener noreferrer" class="hover:text-linen transition-colors">Gmail</a>
       </div>
     </div>
@@ -1286,6 +1289,15 @@
        JAVASCRIPT: CONFIGURACIÓN EDITABLE, CARGADOR INTELIGENTE Y PORTFOLIO 132 FOTOS
   ========================================================== -->
   <script>
+    /* ===========================================================
+       ZONA FÁCIL DE CONFIGURAR: CLAVE DE FORMULARIO Y PLANTILLA DE WHATSAPP
+       1. Entra en https://web3forms.com/, escribe infoanelofotografia@gmail.com
+          y pega aquí abajo la clave (Access Key) que recibirás en tu correo.
+       2. WHATSAPP_PLANTILLA: Mensaje pre-rellenado al abrir cualquier enlace de WhatsApp.
+    ============================================================ */
+    const WEB3FORMS_ACCESS_KEY = "PEGA_AQUI_TU_ACCESS_KEY";
+    const WHATSAPP_PLANTILLA = "¡Hola! He visto vuestra web de ANelo Fotografía y me gustaría recibir más información sobre vuestras sesiones.";
+
     /* ===========================================================
        ZONA FÁCIL DE EDITAR: TELÉFONO, DESTACADAS (10) Y PORTFOLIO (132 FOTOS)
        1. TELEFONO_WHATSAPP: Número con prefijo 34 sin espacios ni '+'.
@@ -1603,10 +1615,11 @@
       const mobileLabel = document.getElementById('mobile-menu-label');
 
       let activeView = 'home';
+      const whatsappTemplateUrl = `https://wa.me/${TELEFONO_WHATSAPP}?text=${encodeURIComponent(WHATSAPP_PLANTILLA)}`;
 
-      /* Sincronizar enlaces directos de WhatsApp con TELEFONO_WHATSAPP */
-      document.querySelectorAll('[data-wa-direct="true"]').forEach((link) => {
-        link.href = `https://wa.me/${TELEFONO_WHATSAPP}`;
+      /* Sincronizar todos los enlaces de WhatsApp de la web con TELEFONO_WHATSAPP y WHATSAPP_PLANTILLA */
+      document.querySelectorAll('a[href*="wa.me"], [data-wa-direct="true"]').forEach((link) => {
+        link.href = whatsappTemplateUrl;
       });
 
       /* Menú móvil desplegable */
@@ -1978,7 +1991,7 @@
         if (e.key === 'ArrowRight') renderLightboxSlide(lightboxIndex + 1);
       });
 
-      /* Formulario de contacto: FormSubmit a infoanelofotografia@gmail.com + CTA WhatsApp */
+      /* Formulario de contacto: Web3Forms a infoanelofotografia@gmail.com + CTA WhatsApp */
       let selectedType = 'Boda';
       const hiddenTypeInput = document.getElementById('session-type-input');
       const typeButtons = document.querySelectorAll('.type-btn');
@@ -1999,13 +2012,29 @@
       const bookingForm = document.getElementById('booking-form');
       const submitBtn = document.getElementById('submit-booking-btn');
       const confirmationBox = document.getElementById('booking-confirmation');
+      const confirmationHeading = document.getElementById('confirmation-heading');
       const confirmationSummary = document.getElementById('confirmation-summary');
+      const formKeyWarning = document.getElementById('form-key-warning');
       const whatsappPostSubmit = document.getElementById('whatsapp-post-submit');
       const gmailFallback = document.getElementById('gmail-fallback');
       const resetBookingBtn = document.getElementById('reset-booking');
 
+      function escapeHtml(str) {
+        return String(str || '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
       bookingForm.addEventListener('submit', async (e) => {
         e.preventDefault();
+
+        const botcheckInput = bookingForm.querySelector('input[name="botcheck"]');
+        if (botcheckInput && botcheckInput.checked) {
+          return;
+        }
 
         const name = document.getElementById('client-name').value.trim();
         const datePlace = document.getElementById('client-date-place').value.trim();
@@ -2015,44 +2044,10 @@
         const referral = document.getElementById('client-referral').value.trim();
         const message = document.getElementById('client-message').value.trim();
 
-        const originalLabel = submitBtn.textContent;
-        submitBtn.disabled = true;
-        submitBtn.textContent = 'Enviando...';
-
         const subjectLine = `Nuevo mensaje web ANelo · ${selectedType} (${name})`;
-        const payload = {
-          _subject: subjectLine,
-          _captcha: 'false',
-          _template: 'table',
-          Tipo_de_sesion: selectedType,
-          Nombre: name,
-          Fecha_y_lugar: datePlace || 'No especificado',
-          Email: email,
-          Telefono: phone,
-          Instagram: instagram || 'No indicado',
-          Como_nos_han_conocido: referral || 'No indicado',
-          Historia: message
-        };
-
-        try {
-          await fetch(`https://formsubmit.co/ajax/${EMAIL_ANELO}`, {
-            method: 'POST',
-            headers: {
-              'Content-Type': 'application/json',
-              'Accept': 'application/json'
-            },
-            body: JSON.stringify(payload)
-          });
-        } catch (_) {
-          /* Continúa con elegancia si se prueba localmente antes de activar FormSubmit */
-        } finally {
-          submitBtn.disabled = false;
-          submitBtn.textContent = originalLabel;
-        }
-
-        const waLines = [
+        const mailCopyLines = [
           `Hola ANelo, somos ${name}.`,
-          `Acabamos de escribiros por la web para una sesión de ${selectedType}.`,
+          `Sesión: ${selectedType}`,
           datePlace ? `Fecha y lugar aproximados: ${datePlace}` : null,
           '',
           `Nuestra historia: ${message}`,
@@ -2062,12 +2057,81 @@
           referral ? `Cómo os hemos conocido: ${referral}` : null
         ].filter(Boolean).join('\n');
 
-        whatsappPostSubmit.href = `https://wa.me/${TELEFONO_WHATSAPP}?text=${encodeURIComponent(waLines)}`;
-        gmailFallback.href = `https://mail.google.com/mail/?view=cm&fs=1&to=${EMAIL_ANELO}&su=${encodeURIComponent(subjectLine)}&body=${encodeURIComponent(waLines)}`;
+        whatsappPostSubmit.href = whatsappTemplateUrl;
+        gmailFallback.href = `https://mail.google.com/mail/?view=cm&fs=1&to=${EMAIL_ANELO}&su=${encodeURIComponent(subjectLine)}&body=${encodeURIComponent(mailCopyLines)}`;
 
-        confirmationSummary.innerHTML = `
-          ¡Muchas gracias por escribirnos, <strong>${name}</strong>! Hemos recibido vuestro mensaje sobre <strong>${selectedType}</strong> en nuestro correo (<strong>${EMAIL_ANELO}</strong>) y os responderemos muy pronto.
-        `;
+        const trimmedKey = (WEB3FORMS_ACCESS_KEY || '').trim();
+        if (!trimmedKey || trimmedKey === 'PEGA_AQUI_TU_ACCESS_KEY') {
+          if (confirmationHeading) confirmationHeading.textContent = 'Falta activar la clave';
+          confirmationSummary.innerHTML = '';
+          if (formKeyWarning) {
+            formKeyWarning.innerHTML = '<strong>Aviso de configuración:</strong> falta pegar la clave <code>Access Key</code> de Web3Forms en la constante <code>WEB3FORMS_ACCESS_KEY</code> (al principio del bloque <code>&lt;script&gt;</code> en <code>index.html</code>) para recibir el formulario por correo. Mientras tanto, podéis escribirnos directamente por WhatsApp pulsando el botón de abajo.';
+            formKeyWarning.classList.remove('hidden');
+          }
+          bookingForm.classList.add('hidden');
+          confirmationBox.classList.remove('hidden');
+          return;
+        }
+
+        const originalLabel = submitBtn.textContent;
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'Enviando...';
+
+        const payload = {
+          access_key: trimmedKey,
+          from_name: 'Web ANelo Fotografía',
+          subject: subjectLine,
+          replyto: email,
+          botcheck: false,
+          Tipo_de_sesion: selectedType,
+          Nombre: name,
+          Email: email,
+          Telefono: phone,
+          Fecha_y_lugar: datePlace || 'No especificado',
+          Instagram: instagram || 'No indicado',
+          Como_nos_han_conocido: referral || 'No indicado',
+          Mensaje: message
+        };
+
+        try {
+          const response = await fetch('https://api.web3forms.com/submit', {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+              'Accept': 'application/json'
+            },
+            body: JSON.stringify(payload)
+          });
+          const data = await response.json();
+
+          if (response.ok && data && data.success) {
+            if (confirmationHeading) confirmationHeading.textContent = '¡Mensaje recibido!';
+            if (formKeyWarning) {
+              formKeyWarning.innerHTML = '';
+              formKeyWarning.classList.add('hidden');
+            }
+            confirmationSummary.innerHTML = `
+              ¡Muchas gracias por escribirnos, <strong>${escapeHtml(name)}</strong>! Hemos recibido vuestro mensaje sobre <strong>${escapeHtml(selectedType)}</strong> en nuestro correo (<strong>${EMAIL_ANELO}</strong>) y os responderemos muy pronto.
+            `;
+          } else {
+            if (confirmationHeading) confirmationHeading.textContent = 'Aviso en el envío';
+            confirmationSummary.innerHTML = '';
+            if (formKeyWarning) {
+              formKeyWarning.innerHTML = 'No se pudo completar el envío automático por correo (revisa que la clave <code>WEB3FORMS_ACCESS_KEY</code> sea válida). Podéis enviarnos vuestro mensaje directamente por WhatsApp o Gmail aquí abajo.';
+              formKeyWarning.classList.remove('hidden');
+            }
+          }
+        } catch (_) {
+          if (confirmationHeading) confirmationHeading.textContent = 'Aviso de conexión';
+          confirmationSummary.innerHTML = '';
+          if (formKeyWarning) {
+            formKeyWarning.innerHTML = 'Hubo un problema de conexión al enviar el formulario. Podéis escribirnos directamente por WhatsApp o abrir la copia en Gmail con los botones de abajo.';
+            formKeyWarning.classList.remove('hidden');
+          }
+        } finally {
+          submitBtn.disabled = false;
+          submitBtn.textContent = originalLabel;
+        }
 
         bookingForm.classList.add('hidden');
         confirmationBox.classList.remove('hidden');
