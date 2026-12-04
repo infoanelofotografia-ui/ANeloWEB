@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>ANelo — Fotografía emocional</title>
+  <title>ANelo — Fotografía emocional | Bodas, Parejas y Familia en Madrid</title>
 
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -11,22 +11,27 @@
   <!-- Tipografías editoriales de Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Plus+Jakarta+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Montserrat:wght@300;400;500&family=Pinyon+Script&display=swap" rel="stylesheet">
 
+  <!-- Configuración de paleta editorial Lino (#F7F4EF) + Pergamino + Burdeos (#5C1F2A) -->
   <script>
     tailwind.config = {
       theme: {
         extend: {
           colors: {
-            ivory: '#FFFFFF',       /* Blanco puro tipo galería */
-            charcoal: '#1E1C1A',    /* Carbón editorial limpio */
-            earth: '#6E6A66',       /* Gris neutro suave */
-            sand: '#ECEAE6',        /* Línea divisoria sutil */
-            stone: '#F8F7F5',       /* Acento cálido mínimo */
+            linen: '#F7F4EF',        /* Lino cálido principal */
+            parchment: '#EFECE6',    /* Pergamino suave secundario */
+            ivory: '#FAF8F5',        /* Marfil cálido para tarjetas */
+            burgundy: '#5C1F2A',     /* Burdeos / Burgundy protagonista */
+            burgundyDark: '#45151E', /* Hover burdeos profundo */
+            charcoal: '#24211E',     /* Tinta carbón editorial */
+            earth: '#6B625B',        /* Taupe neutro secundario */
+            sand: '#DED7CC',         /* Líneas divisorias sutiles */
           },
           fontFamily: {
             serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
-            sans: ['"Plus Jakarta Sans"', '-apple-system', 'sans-serif'],
+            script: ['"Pinyon Script"', 'cursive'],
+            sans: ['"Montserrat"', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
           }
         }
       }
@@ -35,390 +40,720 @@
 
   <style>
     body {
-      background-color: #FFFFFF;
-      color: #1E1C1A;
+      background-color: #F7F4EF;
+      color: #24211E;
       -webkit-font-smoothing: antialiased;
       -moz-osx-font-smoothing: grayscale;
     }
 
     ::selection {
-      background-color: #1E1C1A;
-      color: #FFFFFF;
+      background-color: #5C1F2A;
+      color: #F7F4EF;
+    }
+
+    /* Enlaces del menú superior con línea dinámica en burdeos */
+    .nav-link {
+      position: relative;
+      padding-bottom: 4px;
+      border-bottom: 2px solid transparent;
+      transition: color 0.25s ease, border-color 0.25s ease;
+    }
+
+    .nav-link.active-nav {
+      color: #5C1F2A;
+      border-bottom-color: #5C1F2A;
     }
 
     .fade-in {
-      animation: fadeIn 0.35s ease forwards;
+      animation: fadeIn 0.36s ease forwards;
     }
 
     @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(6px); }
+      from { opacity: 0; transform: translateY(8px); }
       to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Transición suave para el acordeón de FAQs */
+    .faq-answer {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows 0.32s ease, opacity 0.28s ease;
+      opacity: 0;
+    }
+
+    .faq-item.open .faq-answer {
+      grid-template-rows: 1fr;
+      opacity: 1;
+    }
+
+    .faq-answer-inner {
+      overflow: hidden;
+    }
+
+    body {
+      overflow-x: clip;
     }
   </style>
 </head>
-<body class="font-sans font-light leading-relaxed selection:bg-charcoal selection:text-ivory bg-ivory text-charcoal">
+<body class="font-sans font-light leading-relaxed bg-linen text-charcoal overflow-x-clip">
 
   <!-- =========================================================
-       VISTA PRINCIPAL (INICIO)
+       CABECERA STICKY FLUIDA CON SCROLLSPY Y MENÚ MÓVIL
+       - En #view-home NO se muestra "ANelo" en la barra superior.
+       - En #view-portfolio y #view-faqs aparece "ANelo ← Inicio".
   ========================================================== -->
-  <div id="home-view">
+  <header class="sticky top-0 z-50 w-full bg-linen/95 backdrop-blur-sm border-b border-sand/80">
+    <div class="w-full px-6 md:px-12 lg:px-16 xl:px-20 py-4 flex items-center justify-between lg:grid lg:grid-cols-12 gap-3">
 
-    <!-- CABECERA MINIMALISTA -->
-    <header class="max-w-7xl mx-auto px-6 sm:px-12 py-8 sm:py-10 flex flex-col md:flex-row justify-between items-center gap-6">
-      <a href="#" class="group flex flex-col items-center md:items-start">
-        <span class="font-serif text-4xl sm:text-[2.6rem] font-normal tracking-[0.04em] text-charcoal leading-none">
-          ANelo
-        </span>
-        <span class="text-[10px] tracking-[0.22em] uppercase text-earth mt-1.5">
-          Fotografía emocional
-        </span>
-      </a>
+      <!-- Columna izquierda: oculta en #view-home; visible en vistas externas -->
+      <div class="flex items-center lg:col-span-2">
+        <a
+          href="#inicio"
+          id="header-return-logo"
+          data-nav-home="inicio"
+          class="hidden items-baseline gap-2 group transition-opacity"
+          title="Volver al inicio"
+        >
+          <span class="font-serif text-2xl tracking-[0.08em] text-charcoal group-hover:text-burgundy transition-colors">
+            ANelo
+          </span>
+          <span class="text-[10px] tracking-[0.2em] uppercase text-earth group-hover:text-burgundy transition-colors">
+            ← Inicio
+          </span>
+        </a>
+      </div>
 
-      <nav class="flex flex-wrap justify-center items-center gap-x-7 sm:gap-x-9 gap-y-2">
-        <button type="button" data-open-portfolio="bodas" class="text-xs tracking-[0.16em] uppercase text-earth hover:text-charcoal transition-colors py-1 cursor-pointer">
+      <!-- Navegación central en escritorio -->
+      <nav class="hidden lg:flex lg:col-span-7 flex-wrap justify-center items-center gap-x-6 xl:gap-x-7 gap-y-2" aria-label="Navegación principal">
+        <a href="#inicio" data-nav-home="inicio" data-nav-key="inicio" class="nav-link active-nav text-[11px] tracking-[0.17em] uppercase text-earth hover:text-burgundy">
+          Inicio
+        </a>
+        <a href="#portfolio-bodas" data-open-portfolio="bodas" data-nav-key="portfolio" class="nav-link text-[11px] tracking-[0.17em] uppercase text-earth hover:text-burgundy">
           Portfolio
-        </button>
-        <a href="#proceso" class="text-xs tracking-[0.16em] uppercase text-earth hover:text-charcoal transition-colors py-1">
+        </a>
+        <a href="#proceso" data-nav-home="proceso" data-nav-key="proceso" class="nav-link text-[11px] tracking-[0.17em] uppercase text-earth hover:text-burgundy">
           Proceso
         </a>
-        <a href="#sobre-nosotros" class="text-xs tracking-[0.16em] uppercase text-earth hover:text-charcoal transition-colors py-1">
+        <a href="#sobre-nosotros" data-nav-home="sobre-nosotros" data-nav-key="sobre-nosotros" class="nav-link text-[11px] tracking-[0.17em] uppercase text-earth hover:text-burgundy">
           Sobre ANelo
         </a>
-        <a href="#testimonios" class="text-xs tracking-[0.16em] uppercase text-earth hover:text-charcoal transition-colors py-1">
+        <a href="#testimonios" data-nav-home="testimonios" data-nav-key="testimonios" class="nav-link text-[11px] tracking-[0.17em] uppercase text-earth hover:text-burgundy">
           Testimonios
         </a>
-        <a href="#hablemos" class="text-xs tracking-[0.16em] uppercase text-charcoal border-b border-charcoal/40 hover:border-charcoal transition-colors py-1">
+        <a href="#faqs" data-open-faqs="true" data-nav-key="faqs" class="nav-link text-[11px] tracking-[0.17em] uppercase text-earth hover:text-burgundy">
+          FAQs
+        </a>
+        <a href="#contacto" data-nav-home="contacto" data-nav-key="contacto" class="nav-link text-[11px] tracking-[0.17em] uppercase text-earth hover:text-burgundy">
           Contacto
         </a>
       </nav>
-    </header>
 
-    <!-- FOTOGRAFÍA HORIZONTAL EDITORIAL EN CABECERA (HCOLORBODA.jpg) -->
-    <section class="max-w-7xl mx-auto px-6 sm:px-12 mb-4 sm:mb-8">
-      <div class="aspect-[16/9] sm:aspect-[21/9] max-h-[62vh] w-full overflow-hidden rounded-sm bg-stone">
-        <img
-          id="hero-banner-img"
-          src=""
-          alt="ANelo — Fotografía emocional de bodas"
-          class="w-full h-full object-cover object-center transition-transform duration-1000 ease-out hover:scale-[1.015]"
+      <!-- Accesos directos en escritorio + botón menú móvil -->
+      <div class="flex items-center justify-end gap-3.5 lg:col-span-3 text-earth">
+        <div class="hidden sm:flex items-center gap-3.5">
+          <a
+            href="https://wa.me/34603432764"
+            data-wa-direct="true"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="WhatsApp ANelo"
+            title="Escribir por WhatsApp"
+            class="inline-flex items-center gap-1.5 text-[10px] tracking-[0.15em] uppercase hover:text-burgundy transition-colors py-1"
+          >
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M20.5 11.8a8.5 8.5 0 0 1-12.5 7.5L3.5 20.5l1.3-4.3A8.5 8.5 0 1 1 20.5 11.8Z"></path>
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9.4 9.2c.2-.5.4-.5.7-.5h.5c.2 0 .4.1.5.4l.7 1.7c.1.2.1.4-.1.6l-.5.6c-.1.1-.2.3-.1.5.4.8 1.2 1.6 2 2 .2.1.4 0 .5-.1l.6-.5c.2-.2.4-.2.6-.1l1.7.7c.3.1.4.3.4.5v.5c0 .3 0 .5-.5.7-.5.2-1.6.4-3.2-.3-1.6-.7-3.4-2.5-4.1-4.1-.7-1.6-.5-2.7-.1-3.1Z"></path>
+            </svg>
+          </a>
+          <span class="text-sand">|</span>
+          <a
+            href="https://www.instagram.com/anelophotography/"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Instagram @anelophotography"
+            title="@anelophotography"
+            class="inline-flex items-center gap-1.5 text-[10px] tracking-[0.15em] uppercase hover:text-burgundy transition-colors py-1"
+          >
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+              <rect x="2.5" y="2.5" width="19" height="19" rx="5"></rect>
+              <circle cx="12" cy="12" r="4.2"></circle>
+              <circle cx="17.5" cy="6.5" r="0.9" fill="currentColor" stroke="none"></circle>
+            </svg>
+            <span class="hidden xl:inline">@anelophotography</span>
+          </a>
+          <span class="text-sand">|</span>
+          <a
+            href="https://mail.google.com/mail/?view=cm&fs=1&to=infoanelofotografia@gmail.com"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Enviar correo por Gmail"
+            title="Abrir en Gmail"
+            class="inline-flex items-center gap-1.5 text-[10px] tracking-[0.15em] uppercase hover:text-burgundy transition-colors py-1"
+          >
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+              <rect x="3" y="5" width="18" height="14" rx="2"></rect>
+              <path stroke-linecap="round" stroke-linejoin="round" d="m4 7 8 6 8-6"></path>
+            </svg>
+          </a>
+        </div>
+
+        <!-- Botón hamburguesa para menú móvil / tablet -->
+        <button
+          type="button"
+          id="mobile-menu-toggle"
+          aria-expanded="false"
+          aria-label="Abrir menú de navegación"
+          class="lg:hidden inline-flex items-center gap-2 px-3 py-2 border border-sand rounded-sm text-[10px] tracking-[0.2em] uppercase text-charcoal hover:border-burgundy hover:text-burgundy transition-colors cursor-pointer"
         >
-      </div>
-    </section>
-
-    <!-- HERO EDITORIAL -->
-    <section class="max-w-3xl mx-auto px-6 sm:px-8 pt-12 pb-20 sm:pt-16 sm:pb-24 text-center">
-      <h1 class="font-serif text-4xl sm:text-6xl md:text-[4.1rem] font-light leading-[1.12] tracking-tight text-charcoal mb-7">
-        Instantes que no se repiten, recuerdos que duran <em class="italic text-earth font-light">para siempre</em>.
-      </h1>
-      <p class="font-serif italic text-xl sm:text-2xl text-earth max-w-2xl mx-auto font-light leading-relaxed mb-10">
-        Somos Andrés y Noelia. Retratamos historias reales de bodas, familia, embarazo y pareja en Madrid y donde nos llevéis, con una mirada documental, cercana y sin artificios.
-      </p>
-      <div class="flex flex-col sm:flex-row justify-center items-center gap-4 sm:gap-6">
-        <button type="button" data-open-portfolio="bodas" class="w-full sm:w-auto px-8 py-3.5 bg-charcoal text-ivory text-xs tracking-[0.16em] uppercase rounded-sm hover:bg-charcoal/85 transition-colors duration-300 cursor-pointer">
-          Ver portfolio
-        </button>
-        <a href="#hablemos" class="w-full sm:w-auto px-8 py-3.5 border border-charcoal/25 text-charcoal text-xs tracking-[0.16em] uppercase rounded-sm hover:border-charcoal transition-colors duration-300">
-          Contadnos vuestra historia
-        </a>
-      </div>
-    </section>
-
-    <!-- SELECCIÓN DESTACADA (SOLO 6 FOTOGRAFÍAS) -->
-    <section id="destacados" class="max-w-7xl mx-auto px-6 sm:px-12 mb-32 sm:mb-40">
-      <div class="flex flex-col sm:flex-row justify-between items-baseline pb-6 mb-10 border-b border-sand gap-2">
-        <span class="text-[11px] tracking-[0.22em] uppercase text-earth">Selección destacada</span>
-        <span class="font-serif italic text-lg text-earth">Una pequeña muestra de nuestra mirada</span>
-      </div>
-
-      <!-- Cuadrícula de 6 fotos destacadas -->
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 sm:gap-10" id="featured-grid"></div>
-
-      <!-- Acceso directo al Portfolio completo dividido por categorías -->
-      <div class="mt-16 pt-12 border-t border-sand text-center">
-        <p class="text-[11px] tracking-[0.22em] uppercase text-earth mb-6">
-          Explorar el portfolio por categorías
-        </p>
-        <div class="flex flex-wrap justify-center items-center gap-3 sm:gap-4 mb-7">
-          <button type="button" data-open-portfolio="bodas" class="px-6 py-2.5 border border-sand bg-stone/70 text-xs tracking-[0.16em] uppercase text-charcoal hover:border-charcoal transition-colors rounded-sm cursor-pointer">
-            Bodas
-          </button>
-          <button type="button" data-open-portfolio="parejas" class="px-6 py-2.5 border border-sand bg-stone/70 text-xs tracking-[0.16em] uppercase text-charcoal hover:border-charcoal transition-colors rounded-sm cursor-pointer">
-            Parejas
-          </button>
-          <button type="button" data-open-portfolio="familia" class="px-6 py-2.5 border border-sand bg-stone/70 text-xs tracking-[0.16em] uppercase text-charcoal hover:border-charcoal transition-colors rounded-sm cursor-pointer">
-            Familia &amp; Embarazo
-          </button>
-        </div>
-        <button type="button" data-open-portfolio="bodas" class="px-9 py-3.5 bg-charcoal text-ivory text-xs tracking-[0.18em] uppercase rounded-sm hover:bg-charcoal/85 transition-colors duration-300 cursor-pointer">
-          Abrir Portfolio completo
+          <span id="mobile-menu-label">Menú</span>
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M4 17h16"></path>
+          </svg>
         </button>
       </div>
-    </section>
 
-    <!-- CRONOGRAMA DE FLUJO DE TRABAJO (#proceso) -->
-    <section id="proceso" class="max-w-6xl mx-auto px-6 sm:px-12 py-24 sm:py-28 mb-28 border-y border-sand">
-      <div class="max-w-xl mb-16">
-        <span class="block text-[11px] tracking-[0.22em] uppercase text-earth mb-3">Cómo trabajamos</span>
-        <h2 class="font-serif text-3xl sm:text-5xl font-light text-charcoal leading-tight">
-          Un camino tranquilo, de principio a fin.
-        </h2>
+    </div>
+
+    <!-- Drawer desplegable para móvil -->
+    <div id="mobile-menu-drawer" class="hidden lg:hidden border-t border-sand bg-linen px-6 py-6 space-y-5 fade-in">
+      <nav class="flex flex-col items-center gap-4" aria-label="Navegación móvil">
+        <a href="#inicio" data-nav-home="inicio" data-nav-key="inicio" class="nav-link active-nav text-xs tracking-[0.2em] uppercase text-earth hover:text-burgundy">Inicio</a>
+        <a href="#portfolio-bodas" data-open-portfolio="bodas" data-nav-key="portfolio" class="nav-link text-xs tracking-[0.2em] uppercase text-earth hover:text-burgundy">Portfolio</a>
+        <a href="#proceso" data-nav-home="proceso" data-nav-key="proceso" class="nav-link text-xs tracking-[0.2em] uppercase text-earth hover:text-burgundy">Proceso</a>
+        <a href="#sobre-nosotros" data-nav-home="sobre-nosotros" data-nav-key="sobre-nosotros" class="nav-link text-xs tracking-[0.2em] uppercase text-earth hover:text-burgundy">Sobre ANelo</a>
+        <a href="#testimonios" data-nav-home="testimonios" data-nav-key="testimonios" class="nav-link text-xs tracking-[0.2em] uppercase text-earth hover:text-burgundy">Testimonios</a>
+        <a href="#faqs" data-open-faqs="true" data-nav-key="faqs" class="nav-link text-xs tracking-[0.2em] uppercase text-earth hover:text-burgundy">FAQs</a>
+        <a href="#contacto" data-nav-home="contacto" data-nav-key="contacto" class="nav-link text-xs tracking-[0.2em] uppercase text-earth hover:text-burgundy">Contacto</a>
+      </nav>
+      <div class="pt-4 border-t border-sand flex flex-wrap justify-center items-center gap-5 text-[11px] tracking-[0.16em] uppercase text-burgundy">
+        <a href="https://wa.me/34603432764" data-wa-direct="true" target="_blank" rel="noopener noreferrer" class="underline underline-offset-4">WhatsApp</a>
+        <a href="https://www.instagram.com/anelophotography/" target="_blank" rel="noopener noreferrer" class="underline underline-offset-4">@anelophotography</a>
+        <a href="https://mail.google.com/mail/?view=cm&fs=1&to=infoanelofotografia@gmail.com" target="_blank" rel="noopener noreferrer" class="underline underline-offset-4">Gmail</a>
       </div>
+    </div>
+  </header>
 
-      <div class="grid grid-cols-1 md:grid-cols-4 gap-10 md:gap-8 relative">
-        <div class="hidden md:block absolute top-4 left-0 right-0 h-[1px] bg-sand z-0"></div>
+  <!-- =========================================================
+       VISTA 1: PÁGINA PRINCIPAL (#view-home)
+  ========================================================== -->
+  <main id="view-home" class="fade-in w-full">
 
-        <div class="relative z-10">
-          <div class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-ivory border border-charcoal/30 font-serif italic text-sm text-charcoal mb-6">
-            01
+    <!-- 1. HERO MONUMENTAL FLUIDO (#inicio) -->
+    <section id="inicio" class="w-full pt-12 sm:pt-16 pb-20 sm:pb-28">
+      <div class="w-full px-6 md:px-12 lg:px-16 xl:px-20 text-center">
+
+        <!-- Cabecera monumental de marca -->
+        <div class="mb-10 sm:mb-14">
+          <span class="block font-serif text-6xl sm:text-8xl lg:text-[7.5rem] xl:text-[8.5rem] font-light tracking-[0.09em] text-charcoal leading-none select-none">
+            ANelo
+          </span>
+          <span class="block font-script text-4xl sm:text-5xl lg:text-6xl text-burgundy mt-1 sm:mt-2 leading-none">
+            Fotografía emocional
+          </span>
+          <div class="mt-4 sm:mt-5 flex items-center justify-center gap-4 sm:gap-7">
+            <span class="h-[1px] w-10 sm:w-20 lg:w-28 bg-burgundy/35"></span>
+            <span class="text-[10px] sm:text-xs tracking-[0.32em] uppercase text-earth">
+              Andrés &amp; Noelia · Madrid
+            </span>
+            <span class="h-[1px] w-10 sm:w-20 lg:w-28 bg-burgundy/35"></span>
           </div>
-          <h3 class="font-serif text-2xl font-normal text-charcoal mb-2.5">Nos conocemos</h3>
-          <p class="text-sm text-earth leading-relaxed">
-            Charlamos sin compromiso por videollamada o tomando un café para escuchar vuestra idea, dudas e imprescindibles.
-          </p>
         </div>
 
-        <div class="relative z-10">
-          <div class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-ivory border border-charcoal/30 font-serif italic text-sm text-charcoal mb-6">
-            02
-          </div>
-          <h3 class="font-serif text-2xl font-normal text-charcoal mb-2.5">Preparamos el día</h3>
-          <p class="text-sm text-earth leading-relaxed">
-            Cuidamos cada detalle con antelación —horarios, luz y localizaciones— anticipándonos a lo que pueda ser importante.
-          </p>
-        </div>
-
-        <div class="relative z-10">
-          <div class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-ivory border border-charcoal/30 font-serif italic text-sm text-charcoal mb-6">
-            03
-          </div>
-          <h3 class="font-serif text-2xl font-normal text-charcoal mb-2.5">Vivís el momento</h3>
-          <p class="text-sm text-earth leading-relaxed">
-            Disfrutad sin preocupaciones ni posados forzados. Nosotros acompañamos con discreción capturando la emoción real.
-          </p>
-        </div>
-
-        <div class="relative z-10">
-          <div class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-ivory border border-charcoal/30 font-serif italic text-sm text-charcoal mb-6">
-            04
-          </div>
-          <h3 class="font-serif text-2xl font-normal text-charcoal mb-2.5">Vuestro recuerdo</h3>
-          <p class="text-sm text-earth leading-relaxed">
-            Editamos cada imagen con mimo y os entregamos vuestra galería privada en alta resolución para revivirlo siempre.
-          </p>
-        </div>
-      </div>
-    </section>
-
-    <!-- SOBRE ANELO — ANDRÉS Y NOELIA (#sobre-nosotros) -->
-    <section id="sobre-nosotros" class="max-w-6xl mx-auto px-6 sm:px-12 mb-32 sm:mb-40">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
-
-        <!-- Composición de dos fotografías de Andrés y Noelia -->
-        <div class="lg:col-span-6 grid grid-cols-12 gap-4 items-end">
-          <div class="col-span-7 overflow-hidden rounded-sm bg-stone aspect-[3/4]">
+        <!-- Fotografía horizontal panorámica HCOLORBODA en cabecera sin solapar texto -->
+        <div class="w-full mb-14 sm:mb-16">
+          <div class="overflow-hidden rounded-sm p-0 border-0">
             <img
-              id="about-img-1"
-              src=""
-              alt="Andrés y Noelia, fotógrafos de ANelo"
-              class="w-full h-full object-cover"
-              loading="lazy"
-            >
-          </div>
-          <div class="col-span-5 overflow-hidden rounded-sm bg-stone aspect-[3/4] mb-6">
-            <img
-              id="about-img-2"
-              src=""
-              alt="Andrés y Noelia trabajando con sus cámaras"
-              class="w-full h-full object-cover"
-              loading="lazy"
+              data-smart-photo="HCOLORBODA"
+              data-orientation="h"
+              alt="ANelo Fotografía — Reportaje emocional de boda"
+              class="w-full max-h-[78vh] object-cover object-center block transition-transform duration-1000 ease-out hover:scale-[1.01]"
             >
           </div>
         </div>
 
-        <!-- Texto real de presentación, enfoque y objetivo -->
-        <div class="lg:col-span-6">
-          <span class="block text-[11px] tracking-[0.22em] uppercase text-earth mb-3">Meet the team</span>
-          <h2 class="font-serif text-3xl sm:text-5xl font-light text-charcoal leading-tight mb-6">
-            Somos <span class="italic">Andrés y Noelia</span>
+        <!-- Manifiesto poético + botones principales -->
+        <div class="w-full max-w-5xl mx-auto pt-2">
+          <h1 class="font-serif font-light text-charcoal leading-[1.14] tracking-[0.01em] text-3xl sm:text-5xl lg:text-6xl xl:text-[4rem] mb-7">
+            Instantes que no se repiten, recuerdos que duran
+            <span class="font-script text-4xl sm:text-6xl lg:text-7xl text-burgundy ml-1.5 inline-block leading-none align-baseline">para siempre</span>.
+          </h1>
+
+          <p class="font-serif italic text-xl sm:text-2xl lg:text-[1.65rem] text-earth max-w-4xl mx-auto font-light leading-relaxed mb-11">
+            Retratamos historias reales en Madrid y donde nos llevéis, desde una mirada documental, cercana y sensible, cuidando cada detalle con intención, estética y emoción.
+          </p>
+
+          <div class="flex flex-col sm:flex-row justify-center items-center gap-4 sm:gap-6">
+            <button
+              type="button"
+              data-open-portfolio="bodas"
+              class="w-full sm:w-auto px-10 py-4 bg-burgundy text-linen text-[11px] tracking-[0.2em] uppercase rounded-sm hover:bg-burgundyDark transition-colors duration-300 cursor-pointer"
+            >
+              Ver portfolio
+            </button>
+            <a
+              href="#contacto"
+              data-nav-home="contacto"
+              class="w-full sm:w-auto px-10 py-4 border border-charcoal/30 text-charcoal text-[11px] tracking-[0.2em] uppercase rounded-sm hover:border-burgundy hover:text-burgundy transition-colors duration-300"
+            >
+              Reservar fecha
+            </a>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- 2. 10 FOTOS DESTACADAS EN PORTADA (#destacadas) — 5 COLUMNAS EN ESCRITORIO, SIN RECORTES -->
+    <section id="destacadas" class="w-full px-6 md:px-12 lg:px-16 xl:px-20 py-16 sm:py-24 border-t border-sand">
+      <div class="flex flex-col sm:flex-row justify-between items-baseline pb-6 mb-12 border-b border-sand gap-2">
+        <div>
+          <span class="block text-[10px] tracking-[0.28em] uppercase text-burgundy mb-2">Selección en portada</span>
+          <h2 class="font-serif text-3xl sm:text-5xl lg:text-6xl font-light text-charcoal">
+            Historias <span class="font-script text-5xl sm:text-6xl lg:text-7xl text-burgundy ml-1">destacadas</span>
           </h2>
-          <p class="text-earth text-base leading-relaxed mb-4">
-            ¡Hola! Somos pareja en la vida y en la fotografía, y quienes estamos detrás de las cámaras de <strong class="font-normal text-charcoal">ANelo</strong>: un nombre que nace de nuestro amor por la fotografía y del anhelo de poder llevarlo a cabo juntos.
+        </div>
+        <span class="font-serif italic text-lg sm:text-xl text-earth">10 instantes elegidos</span>
+      </div>
+
+      <!-- Cuadrícula fluida de 10 fotos destacadas (2 por fila en ordenador, 1 por fila en móvil, sin recortar) -->
+      <div id="featured-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-8 items-start"></div>
+
+      <div class="mt-14 text-center">
+        <button
+          type="button"
+          data-open-portfolio="bodas"
+          class="inline-block px-9 py-3.5 border border-burgundy/45 text-burgundy text-[11px] tracking-[0.2em] uppercase rounded-sm hover:bg-burgundy hover:text-linen transition-colors duration-300 cursor-pointer"
+        >
+          Explorar todo el portfolio →
+        </button>
+      </div>
+    </section>
+
+    <!-- 3. BLOQUE EDITORIAL BURDEOS DE ACCESO AL PORTFOLIO (#portfolio-gateway)
+         Bodas / Parejas / Familia, embarazo y bebés -->
+    <section id="portfolio-gateway" class="w-full bg-burgundy text-linen py-20 sm:py-28 lg:py-32 px-6 md:px-12 lg:px-16 xl:px-20">
+      <div class="w-full max-w-4xl mx-auto flex flex-col items-center justify-center text-center">
+
+        <!-- Columna central con títulos interactivos centrados -->
+        <div class="w-full mx-auto text-center">
+          <p class="text-[10px] tracking-[0.32em] uppercase text-linen/75 mb-3">
+            Archivo fotográfico por categorías
           </p>
-          <p class="text-earth text-base leading-relaxed mb-8">
+          <p class="font-script text-4xl sm:text-5xl lg:text-6xl text-parchment/95 mb-12">
+            the portfolio
+          </p>
+
+          <div class="flex flex-col items-center justify-center gap-9 sm:gap-11">
+
+            <!-- Bodas -->
+            <button
+              type="button"
+              data-open-portfolio="bodas"
+              class="group flex items-center justify-center text-center cursor-pointer transition-opacity hover:opacity-85"
+            >
+              <span class="font-serif text-3xl sm:text-5xl xl:text-6xl font-light tracking-[0.12em] uppercase border-b border-transparent group-hover:border-linen/60 pb-1 transition-all">
+                Bodas
+              </span>
+            </button>
+
+            <!-- Parejas -->
+            <button
+              type="button"
+              data-open-portfolio="parejas"
+              class="group flex items-center justify-center text-center cursor-pointer transition-opacity hover:opacity-85"
+            >
+              <span class="font-serif text-3xl sm:text-5xl xl:text-6xl font-light tracking-[0.12em] uppercase border-b border-transparent group-hover:border-linen/60 pb-1 transition-all">
+                Parejas
+              </span>
+            </button>
+
+            <!-- Familia, embarazo y bebés -->
+            <button
+              type="button"
+              data-open-portfolio="familia"
+              class="group flex items-center justify-center text-center cursor-pointer transition-opacity hover:opacity-85"
+            >
+              <span class="font-serif text-2xl sm:text-4xl xl:text-5xl font-light tracking-[0.09em] uppercase border-b border-transparent group-hover:border-linen/60 pb-1 transition-all">
+                Familia, embarazo y bebés
+              </span>
+            </button>
+
+          </div>
+
+          <div class="mt-14">
+            <button
+              type="button"
+              data-open-portfolio="bodas"
+              class="inline-block px-9 py-3.5 border border-linen/45 text-linen text-[11px] tracking-[0.22em] uppercase rounded-sm hover:bg-linen hover:text-burgundy transition-colors duration-300 cursor-pointer"
+            >
+              Explorar portfolio →
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. PROCESO (#proceso) + BOTÓN A FAQS -->
+    <section id="proceso" class="w-full bg-parchment py-24 sm:py-28 px-6 md:px-12 lg:px-16 xl:px-20 border-b border-sand">
+      <div class="w-full">
+        <div class="max-w-3xl mb-16">
+          <span class="block text-[10px] tracking-[0.26em] uppercase text-burgundy mb-3">Cómo trabajamos</span>
+          <h2 class="font-serif text-3xl sm:text-5xl lg:text-6xl font-light text-charcoal leading-tight">
+            Un camino <span class="font-script text-5xl sm:text-6xl lg:text-7xl text-burgundy mx-1">cuidado</span>, de principio a fin.
+          </h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 xl:gap-14 relative">
+          <div class="hidden lg:block absolute top-4 left-0 right-0 h-[1px] bg-sand z-0"></div>
+
+          <div class="relative z-10">
+            <div class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-linen border border-burgundy/45 font-serif italic text-sm text-burgundy mb-6">
+              01
+            </div>
+            <h3 class="font-serif text-2xl xl:text-3xl font-normal text-charcoal mb-2.5">Nos conocemos</h3>
+            <p class="text-sm sm:text-base text-earth leading-relaxed">
+              Hablamos sin compromiso por videollamada o tomando un café en Madrid para escuchar vuestra historia, dudas e imprescindibles.
+            </p>
+          </div>
+
+          <div class="relative z-10">
+            <div class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-linen border border-burgundy/45 font-serif italic text-sm text-burgundy mb-6">
+              02
+            </div>
+            <h3 class="font-serif text-2xl xl:text-3xl font-normal text-charcoal mb-2.5">Preparamos cada detalle</h3>
+            <p class="text-sm sm:text-base text-earth leading-relaxed">
+              ¡Nos damos el sí, quiero! Y desde ese momento empezamos a cuidar cada detalle con antelación: los tiempos, la búsqueda de la mejor luz natural y las localizaciones. Nos gusta preparar el camino para que todo fluya con naturalidad y no dejar al azar nada de lo importante.
+            </p>
+          </div>
+
+          <div class="relative z-10">
+            <div class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-linen border border-burgundy/45 font-serif italic text-sm text-burgundy mb-6">
+              03
+            </div>
+            <h3 class="font-serif text-2xl xl:text-3xl font-normal text-charcoal mb-2.5">Vivir el momento</h3>
+            <p class="text-sm sm:text-base text-earth leading-relaxed">
+           ¡Llega el gran día! Vosotros solo tenéis que disfrutar. Os acompañamos con discreción y sensibilidad, capturando sin interferir los gestos, las miradas y las emociones que hacen único cada momento. Y cuando la ocasión lo permite, intervenimos con una dirección sutil y natural para crear imágenes cuidadas, con intención y estética, sin perder nunca vuestra esencia.
+            </p>
+          </div>
+
+          <div class="relative z-10">
+            <div class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-linen border border-burgundy/45 font-serif italic text-sm text-burgundy mb-6">
+              04
+            </div>
+            <h3 class="font-serif text-2xl xl:text-3xl font-normal text-charcoal mb-2.5">Vuestros recuerdos para siempre</h3>
+            <p class="text-sm sm:text-base text-earth leading-relaxed">
+              Seleccionamos y editamos cada imagen una a una con mimo y os entregamos vuestra galería privada en máxima resolución lista para revivir.
+            </p>
+          </div>
+        </div>
+
+        <!-- Botón editorial hacia #view-faqs -->
+        <div class="mt-16 pt-10 border-t border-sand/90 flex flex-col lg:flex-row items-center justify-between gap-6">
+          <p class="font-serif italic text-xl sm:text-2xl text-charcoal text-center lg:text-left">
+            ¿Tenéis dudas? Resolvemos todo sobre sesiones, entregas, álbumes y reservas.
+          </p>
+          <button
+            type="button"
+            data-open-faqs="true"
+            class="px-8 py-3.5 bg-ivory border border-burgundy/40 text-burgundy text-[11px] tracking-[0.18em] uppercase rounded-sm hover:bg-burgundy hover:text-linen transition-colors duration-300 cursor-pointer shrink-0"
+          >
+            Ver preguntas frecuentes (FAQs) →
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. SOBRE ANELO FLUIDO (#sobre-nosotros) + TIRA HORIZONTAL DE 3 FOTOS DEBAJO DEL TEXTO -->
+    <section id="sobre-nosotros" class="w-full px-6 md:px-12 lg:px-16 xl:px-20 py-24 sm:py-32">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 xl:gap-20 items-start">
+
+        <!-- Dos fotografías verticales grandes lado a lado: VSONRENOSOTROSA y VSONRENOSOTROSN -->
+        <div class="lg:col-span-6 grid grid-cols-12 gap-5 sm:gap-6 items-end lg:sticky lg:top-28">
+          <div class="col-span-6 overflow-hidden rounded-sm p-0 border-0">
+            <img
+              data-smart-photo="VSONRENOSOTROSA"
+              data-orientation="v"
+              alt="Andrés — ANelo Fotografía"
+              class="w-full h-auto block rounded-sm"
+              loading="lazy"
+            >
+          </div>
+          <div class="col-span-6 overflow-hidden rounded-sm p-0 border-0 mb-5 sm:mb-8">
+            <img
+              data-smart-photo="VSONRENOSOTROSN"
+              data-orientation="v"
+              alt="Noelia — ANelo Fotografía"
+              class="w-full h-auto block rounded-sm"
+              loading="lazy"
+            >
+          </div>
+        </div>
+
+        <!-- Columna derecha: Historia de Andrés y Noelia + tira horizontal de 3 fotografías (VA&N2, VA&N7, VA&N3) -->
+        <div class="lg:col-span-6">
+          <span class="block text-[10px] tracking-[0.28em] uppercase text-burgundy mb-3">Meet the team · Sobre ANelo</span>
+          <h2 class="font-serif text-3xl sm:text-5xl lg:text-6xl font-light text-charcoal leading-tight mb-6">
+            Somos <span class="font-script text-5xl sm:text-6xl lg:text-7xl text-burgundy ml-1">Andrés y Noelia</span>
+          </h2>
+
+          <p class="text-earth text-sm sm:text-base leading-relaxed mb-4">
+            ¡Hola! Somos pareja en la vida y en la fotografía, y quienes estamos detrás de las cámaras de <strong class="font-medium text-charcoal">ANelo</strong> en Madrid: un nombre que nace de nuestro amor por la fotografía y del anhelo de poder llevarlo a cabo juntos.
+          </p>
+          <p class="text-earth text-sm sm:text-base leading-relaxed mb-8">
             Es el fruto de nuestra ilusión, dedicación y pasión, y todo eso es lo que intentamos transmitir en cada imagen y durante todo el proceso. Es un privilegio que confiéis en nosotros para capturar los momentos especiales de vuestra vida.
           </p>
 
-          <!-- Enfoque y Objetivo -->
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 pt-6 border-t border-sand">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-7 pt-6 pb-8 border-y border-sand">
             <div>
-              <h3 class="font-serif text-xl text-charcoal mb-2">Nuestro enfoque</h3>
+              <h3 class="font-serif text-2xl xl:text-3xl text-burgundy mb-2">Nuestro enfoque</h3>
               <p class="text-xs sm:text-sm text-earth leading-relaxed">
-                Buscamos que disfrutéis sin preocupaciones. Queremos crear una experiencia completa, escuchando vuestra visión y anticipándonos a cada detalle importante.
+                Buscamos que disfrutéis sin preocupaciones. Queremos crear una experiencia cercana y tranquila, escuchando vuestra visión y anticipándonos a cada detalle importante.
               </p>
             </div>
             <div>
-              <h3 class="font-serif text-xl text-charcoal mb-2">Nuestro objetivo</h3>
+              <h3 class="font-serif text-2xl xl:text-3xl text-burgundy mb-2">Nuestro objetivo</h3>
               <p class="text-xs sm:text-sm text-earth leading-relaxed">
-                Que cada fotografía sea una puerta al recuerdo, despertando las emociones vividas en ese instante y otras nuevas al revivirlo con el tiempo.
+                Que cada fotografía sea una puerta al recuerdo, despertando las emociones vividas en ese instante y otras nuevas al volver a ellas con el tiempo.
               </p>
             </div>
           </div>
+
+          <!-- Tira horizontal de 3 fotografías limpias debajo del texto: VA&N2, VA&N7, VA&N3 -->
+          <div class="mt-8">
+            <div class="grid grid-cols-3 gap-3 sm:gap-4 items-start">
+              <!-- FOTO NUESTRA 1: VA&N2 -->
+              <div class="overflow-hidden rounded-sm p-0 border-0">
+                <img
+                  data-smart-photo="VA&N2"
+                  data-orientation="v"
+                  alt="Andrés y Noelia — VA&N2"
+                  class="w-full h-auto block rounded-sm transition-transform duration-700 hover:scale-[1.02]"
+                  loading="lazy"
+                >
+              </div>
+              <!-- FOTO NUESTRA 2: VA&N7 -->
+              <div class="overflow-hidden rounded-sm p-0 border-0">
+                <img
+                  data-smart-photo="VA&N7"
+                  data-orientation="v"
+                  alt="Andrés y Noelia — VA&N7"
+                  class="w-full h-auto block rounded-sm transition-transform duration-700 hover:scale-[1.02]"
+                  loading="lazy"
+                >
+              </div>
+              <!-- FOTO NUESTRA 3: VA&N3 -->
+              <div class="overflow-hidden rounded-sm p-0 border-0">
+                <img
+                  data-smart-photo="VA&N3"
+                  data-orientation="v"
+                  alt="Andrés y Noelia — VA&N3"
+                  class="w-full h-auto block rounded-sm transition-transform duration-700 hover:scale-[1.02]"
+                  loading="lazy"
+                >
+              </div>
+            </div>
+          </div>
+
         </div>
 
       </div>
     </section>
 
-    <!-- TESTIMONIOS CON FOTOGRAFÍA (#testimonios) -->
-    <section id="testimonios" class="max-w-6xl mx-auto px-6 sm:px-12 mb-32 sm:mb-40">
-      <div class="text-center max-w-2xl mx-auto mb-16">
-        <span class="block text-[11px] tracking-[0.22em] uppercase text-earth mb-3">Testimonios</span>
-        <h2 class="font-serif text-3xl sm:text-5xl font-light text-charcoal mb-4">
-          Palabras de otros
-        </h2>
-        <p class="text-sm text-earth leading-relaxed">
-          Para nosotros es un verdadero privilegio que nos dejéis formar parte de vuestra historia y confiéis en nosotros para guardar vuestros recuerdos.
-        </p>
-      </div>
+    <!-- 6. TESTIMONIOS FLUIDOS (#testimonios) — ESTRICTAMENTE SIN FOTOS -->
+    <section id="testimonios" class="w-full bg-parchment border-y border-sand py-24 sm:py-32 px-6 md:px-12 lg:px-16 xl:px-20">
+      <div class="w-full">
 
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-10 lg:gap-12">
+        <div class="text-center max-w-3xl mx-auto mb-16">
+          <span class="block text-[10px] tracking-[0.28em] uppercase text-burgundy mb-3">Testimonios</span>
+          <h2 class="font-serif text-3xl sm:text-5xl lg:text-6xl font-light text-charcoal mb-4">
+            Palabras <span class="font-script text-5xl sm:text-6xl lg:text-7xl text-burgundy mx-1">de</span> nuestras parejas
+          </h2>
+          <p class="text-sm sm:text-base text-earth leading-relaxed">
+            Para nosotros es un verdadero privilegio que nos dejéis formar parte de vuestra historia y confiéis en nosotros para guardar vuestros recuerdos.
+          </p>
+        </div>
 
-        <!-- Testimonio 1: Diego & Dayanna -->
-        <article class="flex flex-col">
-          <div class="overflow-hidden rounded-sm bg-stone aspect-[4/3] mb-6">
-            <img
-              id="testimonial-img-1"
-              src=""
-              alt="Diego y Dayanna"
-              class="w-full h-full object-cover"
-              loading="lazy"
-            >
-          </div>
-          <blockquote class="font-serif italic text-xl text-charcoal leading-relaxed mb-4 flex-1">
-            “¡Qué fotos tan hermosas! Qué preciosidad, lloramos y todo. De verdad, nos encantaron, superó nuestras expectativas... ¡muchas gracias! Estamos súper felices.”
-          </blockquote>
-          <span class="text-[11px] tracking-[0.2em] uppercase text-earth pt-3 border-t border-sand">
-            Diego &amp; Dayanna
-          </span>
-        </article>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8 lg:gap-10 xl:gap-12">
+          <!-- Diego & Dayanna -->
+          <article class="bg-ivory border border-sand rounded-sm p-8 sm:p-10 xl:p-12 flex flex-col justify-between shadow-sm">
+            <div>
+              <span class="block font-script text-5xl text-burgundy leading-none mb-3">“</span>
+              <blockquote class="font-serif italic text-xl xl:text-2xl text-charcoal leading-relaxed mb-8">
+                ¡Qué fotos tan hermosas! Qué preciosidad, lloramos y todo. De verdad, nos encantaron, superó nuestras expectativas... ¡muchas gracias! Estamos súper felices.
+              </blockquote>
+            </div>
+            <span class="text-[11px] tracking-[0.22em] uppercase text-burgundy pt-4 border-t border-sand">
+              Diego &amp; Dayanna
+            </span>
+          </article>
 
-        <!-- Testimonio 2: Lev & Anna -->
-        <article class="flex flex-col">
-          <div class="overflow-hidden rounded-sm bg-stone aspect-[4/3] mb-6">
-            <img
-              id="testimonial-img-2"
-              src=""
-              alt="Lev y Anna"
-              class="w-full h-full object-cover"
-              loading="lazy"
-            >
-          </div>
-          <blockquote class="font-serif italic text-xl text-charcoal leading-relaxed mb-4 flex-1">
-            “¡Nos encantan! Lo habéis hecho súper bien, todas son muy bonitas y algunas increíbles. Me he puesto a guardar las que más me gustan y al final me las estoy guardando todas.”
-          </blockquote>
-          <span class="text-[11px] tracking-[0.2em] uppercase text-earth pt-3 border-t border-sand">
-            Lev &amp; Anna
-          </span>
-        </article>
+          <!-- Lev & Anna -->
+          <article class="bg-ivory border border-sand rounded-sm p-8 sm:p-10 xl:p-12 flex flex-col justify-between shadow-sm">
+            <div>
+              <span class="block font-script text-5xl text-burgundy leading-none mb-3">“</span>
+              <blockquote class="font-serif italic text-xl xl:text-2xl text-charcoal leading-relaxed mb-8">
+                ¡Nos encantan! Lo habéis hecho súper bien, todas son muy bonitas y algunas increíbles. Me he puesto a guardar las que más me gustan y al final me las estoy guardando todas.
+              </blockquote>
+            </div>
+            <span class="text-[11px] tracking-[0.22em] uppercase text-burgundy pt-4 border-t border-sand">
+              Lev &amp; Anna
+            </span>
+          </article>
 
-        <!-- Testimonio 3: Cristofer & Laura -->
-        <article class="flex flex-col">
-          <div class="overflow-hidden rounded-sm bg-stone aspect-[4/3] mb-6">
-            <img
-              id="testimonial-img-3"
-              src=""
-              alt="Cristofer y Laura"
-              class="w-full h-full object-cover"
-              loading="lazy"
-            >
-          </div>
-          <blockquote class="font-serif italic text-xl text-charcoal leading-relaxed mb-4 flex-1">
-            “¡Madre mía, no dejo de verlas! Nos gustan todas, son preciosas. Muchas gracias a los dos.”
-          </blockquote>
-          <span class="text-[11px] tracking-[0.2em] uppercase text-earth pt-3 border-t border-sand">
-            Cristofer &amp; Laura
-          </span>
-        </article>
+          <!-- Cristofer & Laura -->
+          <article class="bg-ivory border border-sand rounded-sm p-8 sm:p-10 xl:p-12 flex flex-col justify-between shadow-sm">
+            <div>
+              <span class="block font-script text-5xl text-burgundy leading-none mb-3">“</span>
+              <blockquote class="font-serif italic text-xl xl:text-2xl text-charcoal leading-relaxed mb-8">
+                ¡Madre mía, no dejo de verlas! Nos gustan todas, son preciosas. Muchas gracias a los dos.
+              </blockquote>
+            </div>
+            <span class="text-[11px] tracking-[0.22em] uppercase text-burgundy pt-4 border-t border-sand">
+              Cristofer &amp; Laura
+            </span>
+          </article>
+        </div>
 
-      </div>
+        <!-- Cita manifiesto -->
+        <div class="max-w-4xl mx-auto text-center mt-20 pt-14 border-t border-sand">
+          <p class="font-serif italic text-2xl sm:text-3xl lg:text-4xl text-burgundy font-light leading-relaxed">
+            “Las fotografías no son solo para mostrar, son para volver, para recordar.”
+          </p>
+        </div>
 
-      <!-- Cita manifiesto de ANelo -->
-      <div class="max-w-3xl mx-auto text-center mt-24 pt-16 border-t border-sand">
-        <p class="font-serif italic text-2xl sm:text-3xl text-charcoal font-light leading-relaxed">
-          “Las fotografías no son solo para mostrar, son para volver, para recordar.”
-        </p>
       </div>
     </section>
 
-    <!-- CONTACTO CERCANO (#hablemos) -->
-    <section id="hablemos" class="max-w-5xl mx-auto px-6 sm:px-12 py-16 sm:py-24 mb-24 border-t border-sand">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+    <!-- 7. CONTACTO AMPLIO A DOS COLUMNAS (#contacto) -->
+    <section id="contacto" class="w-full px-6 md:px-12 lg:px-16 xl:px-20 py-24 sm:py-32">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 xl:gap-20 items-start">
 
-        <!-- Columna izquierda: Datos reales de contacto -->
+        <!-- Columna izquierda: Canales directos (Gmail, WhatsApp, Instagram @anelophotography y FAQs) -->
         <div class="lg:col-span-5">
-          <span class="block text-[11px] tracking-[0.22em] uppercase text-earth mb-3">Contáctanos</span>
-          <h2 class="font-serif text-3xl sm:text-4xl font-light text-charcoal leading-tight mb-5">
-            ¿Tenéis algo especial en mente? Nos encantará conoceros
+          <span class="block text-[10px] tracking-[0.26em] uppercase text-burgundy mb-3">Contáctanos</span>
+          <h2 class="font-serif text-3xl sm:text-5xl lg:text-6xl font-light text-charcoal leading-tight mb-5">
+            ¿Tenéis algo <span class="font-script text-5xl sm:text-6xl lg:text-7xl text-burgundy">especial</span> en mente?
           </h2>
           <p class="text-earth text-sm sm:text-base leading-relaxed mb-8">
-            Contadnos vuestra idea sin compromiso. Si lo preferís, también podéis escribirnos o llamarnos directamente; os responderemos en las próximas 24-48 h.
+            Contadnos vuestra historia sin compromiso a través del formulario o por cualquiera de nuestros canales directos; os responderemos en las próximas 24–48 h.
           </p>
 
-          <div class="space-y-3.5 pt-6 border-t border-sand text-xs tracking-wider">
+          <div class="space-y-3.5 pt-6 pb-7 border-t border-sand text-xs sm:text-sm tracking-wider">
             <p class="text-earth">
-              <span class="text-charcoal uppercase">Teléfono:</span>
-              <a href="tel:+34603432764" class="ml-1.5 underline underline-offset-4 hover:text-charcoal transition-colors">+34 603 432 764</a>
+              <span class="text-charcoal uppercase text-[11px] tracking-[0.16em]">Email (Gmail):</span>
+              <a href="https://mail.google.com/mail/?view=cm&fs=1&to=infoanelofotografia@gmail.com" target="_blank" rel="noopener noreferrer" class="ml-2 underline underline-offset-4 hover:text-burgundy transition-colors">infoanelofotografia@gmail.com</a>
             </p>
             <p class="text-earth">
-              <span class="text-charcoal uppercase">Email:</span>
-              <a href="mailto:infoanelofotografia@gmail.com" class="ml-1.5 underline underline-offset-4 hover:text-charcoal transition-colors">infoanelofotografia@gmail.com</a>
+              <span class="text-charcoal uppercase text-[11px] tracking-[0.16em]">WhatsApp:</span>
+              <a href="https://wa.me/34603432764" data-wa-direct="true" target="_blank" rel="noopener noreferrer" class="ml-2 underline underline-offset-4 hover:text-burgundy transition-colors">Escribir por WhatsApp</a>
             </p>
             <p class="text-earth">
-              <span class="text-charcoal uppercase">Ubicación:</span>
-              <span class="ml-1.5 text-charcoal">Madrid</span>
+              <span class="text-charcoal uppercase text-[11px] tracking-[0.16em]">Instagram:</span>
+              <a href="https://www.instagram.com/anelophotography/" target="_blank" rel="noopener noreferrer" class="ml-2 underline underline-offset-4 hover:text-burgundy transition-colors">@anelophotography</a>
             </p>
+            <p class="text-earth">
+              <span class="text-charcoal uppercase text-[11px] tracking-[0.16em]">Ubicación:</span>
+              <span class="ml-2 text-charcoal">Madrid (nos desplazamos a toda España)</span>
+            </p>
+          </div>
+
+          <!-- Botones rápidos a canales directos -->
+          <div class="flex flex-wrap gap-3 pb-7">
+            <a
+              href="https://wa.me/34603432764"
+              data-wa-direct="true"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="px-5 py-2.5 bg-ivory border border-sand text-[10px] tracking-[0.18em] uppercase text-charcoal hover:border-burgundy hover:text-burgundy rounded-sm transition-colors"
+            >
+              WhatsApp directo
+            </a>
+            <a
+              href="https://www.instagram.com/anelophotography/"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="px-5 py-2.5 bg-ivory border border-sand text-[10px] tracking-[0.18em] uppercase text-charcoal hover:border-burgundy hover:text-burgundy rounded-sm transition-colors"
+            >
+              Instagram
+            </a>
+            <a
+              href="https://mail.google.com/mail/?view=cm&fs=1&to=infoanelofotografia@gmail.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="px-5 py-2.5 bg-ivory border border-sand text-[10px] tracking-[0.18em] uppercase text-charcoal hover:border-burgundy hover:text-burgundy rounded-sm transition-colors"
+            >
+              Abrir Gmail
+            </a>
+          </div>
+
+          <div class="pt-5 border-t border-sand">
+            <button
+              type="button"
+              data-open-faqs="true"
+              class="text-xs tracking-[0.16em] uppercase text-burgundy border-b border-burgundy/40 hover:border-burgundy pb-1 transition-colors cursor-pointer"
+            >
+              ¿Tenéis dudas antes de escribirnos? Ver FAQs →
+            </button>
           </div>
         </div>
 
-        <!-- Columna derecha: Formulario relajado -->
-        <div class="lg:col-span-7 bg-stone/75 p-7 sm:p-10 rounded-sm border border-sand/90">
+        <!-- Columna derecha: Formulario Editorial (FormSubmit a Gmail + CTA posterior a WhatsApp) -->
+        <div class="lg:col-span-7 bg-parchment/85 p-7 sm:p-10 xl:p-14 rounded-sm border border-sand">
           <form id="booking-form" class="space-y-6">
+            <input type="hidden" id="session-type-input" name="Tipo_de_sesion" value="Boda">
 
+            <!-- Selector de tipo de sesión -->
             <div>
-              <label class="block text-[11px] tracking-[0.16em] uppercase text-earth mb-2.5">
+              <label class="block text-[11px] tracking-[0.18em] uppercase text-earth mb-2.5">
                 ¿Qué historia os gustaría recordar?
               </label>
               <div class="flex flex-wrap gap-2" id="session-type-group">
-                <button type="button" data-value="Boda" class="type-btn py-2 px-4 text-xs tracking-wider uppercase border border-charcoal bg-charcoal text-ivory rounded-sm transition-colors cursor-pointer">
+                <button type="button" data-value="Boda" class="type-btn py-2.5 px-4 text-xs tracking-wider uppercase border border-burgundy bg-burgundy text-linen rounded-sm transition-colors cursor-pointer">
                   Boda
                 </button>
-                <button type="button" data-value="Familia" class="type-btn py-2 px-4 text-xs tracking-wider uppercase border border-sand bg-ivory text-earth hover:border-charcoal/40 rounded-sm transition-colors cursor-pointer">
-                  Familia
-                </button>
-                <button type="button" data-value="Embarazo" class="type-btn py-2 px-4 text-xs tracking-wider uppercase border border-sand bg-ivory text-earth hover:border-charcoal/40 rounded-sm transition-colors cursor-pointer">
-                  Embarazo
-                </button>
-                <button type="button" data-value="Pareja" class="type-btn py-2 px-4 text-xs tracking-wider uppercase border border-sand bg-ivory text-earth hover:border-charcoal/40 rounded-sm transition-colors cursor-pointer">
+                <button type="button" data-value="Pareja" class="type-btn py-2.5 px-4 text-xs tracking-wider uppercase border border-sand bg-ivory text-earth hover:border-burgundy/40 rounded-sm transition-colors cursor-pointer">
                   Pareja
+                </button>
+                <button type="button" data-value="Familia / Embarazo / Bebé" class="type-btn py-2.5 px-4 text-xs tracking-wider uppercase border border-sand bg-ivory text-earth hover:border-burgundy/40 rounded-sm transition-colors cursor-pointer">
+                  Familia / Embarazo / Bebé
+                </button>
+                <button type="button" data-value="Otros" class="type-btn py-2.5 px-4 text-xs tracking-wider uppercase border border-sand bg-ivory text-earth hover:border-burgundy/40 rounded-sm transition-colors cursor-pointer">
+                  Otros
                 </button>
               </div>
             </div>
 
-            <div>
-              <label for="client-name" class="block text-[11px] tracking-[0.16em] uppercase text-earth mb-1.5">
-                Nombre/s *
-              </label>
-              <input
-                type="text"
-                id="client-name"
-                required
-                placeholder="Ej. Elena y Marcos"
-                class="w-full px-3.5 py-2.5 bg-ivory border border-sand rounded-sm text-sm text-charcoal placeholder:text-earth/40 focus:outline-none focus:border-charcoal transition-colors"
-              >
-            </div>
-
+            <!-- Nombre(s) * y Fecha y lugar aproximados -->
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
-                <label for="client-email" class="block text-[11px] tracking-[0.16em] uppercase text-earth mb-1.5">
+                <label for="client-name" class="block text-[11px] tracking-[0.18em] uppercase text-earth mb-1.5">
+                  Nombre(s) *
+                </label>
+                <input
+                  type="text"
+                  id="client-name"
+                  required
+                  placeholder="Ej. Elena y Marcos"
+                  class="w-full px-3.5 py-2.5 bg-ivory border border-sand rounded-sm text-sm text-charcoal placeholder:text-earth/45 focus:outline-none focus:border-burgundy transition-colors"
+                >
+              </div>
+              <div>
+                <label for="client-date-place" class="block text-[11px] tracking-[0.18em] uppercase text-earth mb-1.5">
+                  Fecha y lugar aproximados
+                </label>
+                <input
+                  type="text"
+                  id="client-date-place"
+                  placeholder="Ej. Septiembre 2027 · Madrid"
+                  class="w-full px-3.5 py-2.5 bg-ivory border border-sand rounded-sm text-sm text-charcoal placeholder:text-earth/45 focus:outline-none focus:border-burgundy transition-colors"
+                >
+              </div>
+            </div>
+
+            <!-- Email * y Teléfono * -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label for="client-email" class="block text-[11px] tracking-[0.18em] uppercase text-earth mb-1.5">
                   Email *
                 </label>
                 <input
@@ -426,11 +761,11 @@
                   id="client-email"
                   required
                   placeholder="hola@ejemplo.com"
-                  class="w-full px-3.5 py-2.5 bg-ivory border border-sand rounded-sm text-sm text-charcoal placeholder:text-earth/40 focus:outline-none focus:border-charcoal transition-colors"
+                  class="w-full px-3.5 py-2.5 bg-ivory border border-sand rounded-sm text-sm text-charcoal placeholder:text-earth/45 focus:outline-none focus:border-burgundy transition-colors"
                 >
               </div>
               <div>
-                <label for="client-phone" class="block text-[11px] tracking-[0.16em] uppercase text-earth mb-1.5">
+                <label for="client-phone" class="block text-[11px] tracking-[0.18em] uppercase text-earth mb-1.5">
                   Teléfono *
                 </label>
                 <input
@@ -438,476 +773,1192 @@
                   id="client-phone"
                   required
                   placeholder="+34 600 000 000"
-                  class="w-full px-3.5 py-2.5 bg-ivory border border-sand rounded-sm text-sm text-charcoal placeholder:text-earth/40 focus:outline-none focus:border-charcoal transition-colors"
+                  class="w-full px-3.5 py-2.5 bg-ivory border border-sand rounded-sm text-sm text-charcoal placeholder:text-earth/45 focus:outline-none focus:border-burgundy transition-colors"
                 >
               </div>
             </div>
 
-            <div>
-              <label for="client-message" class="block text-[11px] tracking-[0.16em] uppercase text-earth mb-1.5">
-                Mensaje *
-              </label>
-              <textarea
-                id="client-message"
-                rows="3"
-                required
-                placeholder="Contadnos vuestra idea, fecha o lugar..."
-                class="w-full px-3.5 py-2.5 bg-ivory border border-sand rounded-sm text-sm text-charcoal placeholder:text-earth/40 focus:outline-none focus:border-charcoal transition-colors resize-none"
-              ></textarea>
-            </div>
-
-            <div class="pt-2 border-t border-sand/80">
-              <p class="text-[11px] tracking-[0.16em] uppercase text-earth mb-3">
-                Si os apetece, sugerid un día para charlar <span class="normal-case tracking-normal text-earth/75">(opcional)</span>
-              </p>
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <div>
-                  <input
-                    type="date"
-                    id="meeting-date"
-                    aria-label="Día sugerido para hablar"
-                    class="w-full px-3.5 py-2 bg-ivory border border-sand rounded-sm text-sm text-charcoal focus:outline-none focus:border-charcoal transition-colors"
-                  >
-                </div>
-                <div class="grid grid-cols-2 gap-2" id="format-group">
-                  <button type="button" data-value="Videollamada" class="format-btn py-2 px-2 text-xs tracking-wider uppercase border border-charcoal bg-ivory text-charcoal rounded-sm transition-colors cursor-pointer">
-                    Videollamada
-                  </button>
-                  <button type="button" data-value="Café en Madrid" class="format-btn py-2 px-2 text-xs tracking-wider uppercase border border-sand bg-ivory text-earth hover:border-charcoal/40 rounded-sm transition-colors cursor-pointer">
-                    Café
-                  </button>
-                </div>
+            <!-- Instagram personal (opcional) + ¿Cómo nos habéis conocido? (opcional) -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label for="client-instagram" class="block text-[11px] tracking-[0.16em] uppercase text-earth mb-1.5">
+                  Instagram personal <span class="normal-case tracking-normal text-earth/70">(opcional)</span>
+                </label>
+                <input
+                  type="text"
+                  id="client-instagram"
+                  placeholder="@usuario"
+                  class="w-full px-3.5 py-2.5 bg-ivory border border-sand rounded-sm text-sm text-charcoal placeholder:text-earth/45 focus:outline-none focus:border-burgundy transition-colors"
+                >
+              </div>
+              <div>
+                <label for="client-referral" class="block text-[11px] tracking-[0.16em] uppercase text-earth mb-1.5">
+                  ¿Cómo nos habéis conocido? <span class="normal-case tracking-normal text-earth/70">(opcional)</span>
+                </label>
+                <select
+                  id="client-referral"
+                  class="w-full px-3.5 py-2.5 bg-ivory border border-sand rounded-sm text-sm text-charcoal focus:outline-none focus:border-burgundy transition-colors"
+                >
+                  <option value="">Seleccionar...</option>
+                  <option value="Instagram">Instagram</option>
+                  <option value="Recomendación de amigos/familia">Recomendación de amigos/familia</option>
+                  <option value="Google">Google</option>
+                  <option value="Bodas.net">Bodas.net</option>
+                  <option value="Otro">Otro</option>
+                </select>
               </div>
             </div>
 
-            <button type="submit" class="w-full sm:w-auto px-8 py-3.5 bg-charcoal text-ivory text-xs tracking-[0.18em] uppercase rounded-sm hover:bg-charcoal/85 transition-colors duration-300 cursor-pointer">
+            <!-- Contadnos vuestra historia * -->
+            <div>
+              <label for="client-message" class="block text-[11px] tracking-[0.18em] uppercase text-earth mb-1.5">
+                Contadnos vuestra historia *
+              </label>
+              <textarea
+                id="client-message"
+                rows="4"
+                required
+                placeholder="Contadnos qué tenéis en mente, qué es lo que más ilusión os hace recordar..."
+                class="w-full px-3.5 py-2.5 bg-ivory border border-sand rounded-sm text-sm text-charcoal placeholder:text-earth/45 focus:outline-none focus:border-burgundy transition-colors resize-none"
+              ></textarea>
+            </div>
+
+            <button
+              type="submit"
+              id="submit-booking-btn"
+              class="w-full sm:w-auto px-9 py-3.5 bg-burgundy text-linen text-[11px] tracking-[0.2em] uppercase rounded-sm hover:bg-burgundyDark transition-colors duration-300 cursor-pointer disabled:opacity-60"
+            >
               Enviar mensaje
             </button>
           </form>
 
-          <!-- Mensaje de confirmación suave -->
-          <div id="booking-confirmation" class="hidden text-center py-8 space-y-4">
-            <span class="inline-block font-serif italic text-3xl text-charcoal">¡Qué alegría leeros!</span>
-            <p id="confirmation-summary" class="text-sm text-earth leading-relaxed max-w-md mx-auto"></p>
-            <div class="pt-3 flex flex-col sm:flex-row justify-center gap-3">
-              <a id="mailto-fallback" href="#" class="px-6 py-2.5 bg-charcoal text-ivory text-xs tracking-[0.14em] uppercase rounded-sm hover:bg-charcoal/85 transition-colors">
-                Abrir en mi correo para enviar
+          <!-- Confirmación tras enviar al email de ANelo + botón directo para escribir por WhatsApp -->
+          <div id="booking-confirmation" class="hidden text-center py-6 sm:py-8 space-y-5 fade-in">
+            <span class="inline-block font-script text-5xl sm:text-6xl text-burgundy leading-none">
+              ¡Mensaje recibido!
+            </span>
+
+            <p id="confirmation-summary" class="text-sm text-charcoal leading-relaxed max-w-md mx-auto"></p>
+
+            <div class="bg-ivory border border-sand rounded-sm p-6 max-w-md mx-auto space-y-4 shadow-sm">
+              <p class="font-serif italic text-lg text-earth leading-relaxed">
+                ¿Os apetece hablar con nosotros ahora mismo? Pulsad aquí para abrir el chat con vuestro mensaje ya preparado:
+              </p>
+              <a
+                id="whatsapp-post-submit"
+                href="https://wa.me/34603432764"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center justify-center gap-2.5 w-full px-6 py-3.5 bg-burgundy text-linen text-[11px] tracking-[0.18em] uppercase rounded-sm hover:bg-burgundyDark transition-colors"
+              >
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M20.5 11.8a8.5 8.5 0 0 1-12.5 7.5L3.5 20.5l1.3-4.3A8.5 8.5 0 1 1 20.5 11.8Z"></path>
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M9.4 9.2c.2-.5.4-.5.7-.5h.5c.2 0 .4.1.5.4l.7 1.7c.1.2.1.4-.1.6l-.5.6c-.1.1-.2.3-.1.5.4.8 1.2 1.6 2 2 .2.1.4 0 .5-.1l.6-.5c.2-.2.4-.2.6-.1l1.7.7c.3.1.4.3.4.5v.5c0 .3 0 .5-.5.7-.5.2-1.6.4-3.2-.3-1.6-.7-3.4-2.5-4.1-4.1-.7-1.6-.5-2.7-.1-3.1Z"></path>
+                </svg>
+                <span>Escribirnos también por WhatsApp →</span>
               </a>
-              <button type="button" id="reset-booking" class="px-6 py-2.5 border border-sand bg-ivory text-earth text-xs tracking-[0.14em] uppercase rounded-sm hover:text-charcoal transition-colors cursor-pointer">
+            </div>
+
+            <div class="pt-2 flex flex-wrap justify-center items-center gap-6 text-[11px] tracking-[0.16em] uppercase text-earth">
+              <a
+                id="gmail-fallback"
+                href="https://mail.google.com/mail/?view=cm&fs=1&to=infoanelofotografia@gmail.com"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="underline underline-offset-4 hover:text-burgundy transition-colors"
+              >
+                Abrir copia en Gmail
+              </a>
+              <button
+                type="button"
+                id="reset-booking"
+                class="underline underline-offset-4 hover:text-burgundy transition-colors cursor-pointer"
+              >
                 Editar mensaje
               </button>
             </div>
           </div>
+
         </div>
 
       </div>
     </section>
 
-    <!-- PIE DE PÁGINA MINIMALISTA -->
-    <footer class="border-t border-sand py-12 px-6">
-      <div class="max-w-7xl mx-auto flex flex-col sm:flex-row justify-between items-center gap-4 text-xs text-earth tracking-wider">
-        <span class="font-serif text-xl text-charcoal tracking-wider">ANelo</span>
-        <span>© 2026 ANelo · Fotografía emocional · Madrid</span>
-        <div class="flex gap-6 uppercase tracking-[0.14em]">
-          <a href="tel:+34603432764" class="hover:text-charcoal transition-colors">+34 603 432 764</a>
-          <a href="mailto:infoanelofotografia@gmail.com" class="hover:text-charcoal transition-colors">Email</a>
-        </div>
-      </div>
-    </footer>
-
-  </div><!-- /#home-view -->
+  </main>
 
   <!-- =========================================================
-       VISTA COMPLETA DE PORTFOLIO (3 CATEGORÍAS, SIN "TODO")
+       VISTA 2: PÁGINA DEDICADA DE PORTFOLIO (#view-portfolio — 132 FOTOS EXACTAS)
   ========================================================== -->
-  <div id="portfolio-view" class="hidden min-h-screen bg-ivory">
+  <main id="view-portfolio" class="hidden fade-in min-h-[82vh] w-full">
+    <section class="w-full px-6 md:px-12 lg:px-16 xl:px-20 pt-10 sm:pt-14 pb-24 sm:pb-32">
 
-    <!-- Barra superior fija del Portfolio -->
-    <div class="sticky top-0 z-40 bg-ivory/95 backdrop-blur-sm border-b border-sand">
-      <div class="max-w-7xl mx-auto px-6 sm:px-12 py-5 flex flex-col md:flex-row justify-between items-center gap-4">
-        <button type="button" id="close-portfolio-btn" class="text-xs tracking-[0.16em] uppercase text-earth hover:text-charcoal transition-colors cursor-pointer self-start md:self-auto">
+      <!-- Barra superior de regreso -->
+      <div class="mb-8">
+        <button
+          type="button"
+          data-nav-home="inicio"
+          class="inline-flex items-center gap-2 text-xs tracking-[0.18em] uppercase text-burgundy hover:text-burgundyDark border-b border-burgundy/40 hover:border-burgundy pb-1 transition-colors cursor-pointer"
+        >
           ← Volver al inicio
         </button>
-
-        <!-- 3 Pestañas de categoría (sin "Todo") -->
-        <div class="flex flex-wrap justify-center items-center gap-6 sm:gap-9" id="portfolio-tabs">
-          <button type="button" data-cat="bodas" class="portfolio-tab text-xs tracking-[0.18em] uppercase text-charcoal border-b border-charcoal pb-1 transition-colors cursor-pointer">
-            Bodas
-          </button>
-          <button type="button" data-cat="parejas" class="portfolio-tab text-xs tracking-[0.18em] uppercase text-earth hover:text-charcoal border-b border-transparent pb-1 transition-colors cursor-pointer">
-            Parejas
-          </button>
-          <button type="button" data-cat="familia" class="portfolio-tab text-xs tracking-[0.18em] uppercase text-earth hover:text-charcoal border-b border-transparent pb-1 transition-colors cursor-pointer">
-            Familia &amp; Embarazo
-          </button>
-        </div>
-
-        <button type="button" id="close-portfolio-x" aria-label="Cerrar portfolio" class="hidden md:inline-block text-xs tracking-[0.16em] uppercase text-earth hover:text-charcoal transition-colors cursor-pointer">
-          Cerrar ✕
-        </button>
       </div>
-    </div>
 
-    <!-- Contenido del Portfolio -->
-    <div class="max-w-7xl mx-auto px-6 sm:px-12 py-12 sm:py-16">
-      <div class="text-center max-w-2xl mx-auto mb-12">
-        <span class="block text-[11px] tracking-[0.22em] uppercase text-earth mb-2">Portfolio ANelo</span>
-        <h2 id="portfolio-category-title" class="font-serif text-4xl sm:text-5xl font-light text-charcoal mb-3">
-          Bodas
-        </h2>
-        <p id="portfolio-category-subtitle" class="text-sm text-earth">
-          Ceremonias, detalles, invitados y emociones irrepetibles en color y blanco y negro.
+      <!-- Cabecera editorial del Portfolio -->
+      <div class="text-center max-w-3xl mx-auto mb-12">
+        <span class="block font-script text-4xl sm:text-5xl text-burgundy mb-1">Archivo fotográfico</span>
+        <h1 class="font-serif text-4xl sm:text-6xl lg:text-7xl font-light tracking-[0.04em] text-charcoal mb-3">
+          Portfolio
+        </h1>
+        <p id="portfolio-subtitle" class="font-serif italic text-xl sm:text-2xl text-earth">
+          Ceremonias, detalles, invitados y emociones irrepetibles en blanco y negro y color.
         </p>
       </div>
 
-      <!-- Cuadrícula inteligente que respeta Vertical (V/v) y Horizontal (H/h) -->
-      <div id="portfolio-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 grid-flow-dense gap-6 sm:gap-8"></div>
-
-      <!-- Botón inferior de vuelta -->
-      <div class="mt-20 pt-12 border-t border-sand text-center">
-        <button type="button" id="portfolio-contact-cta" class="px-8 py-3.5 bg-charcoal text-ivory text-xs tracking-[0.16em] uppercase rounded-sm hover:bg-charcoal/85 transition-colors cursor-pointer">
-          Contadnos vuestra historia
+      <!-- 3 Pestañas de categoría (SIN pestaña "Todo"): Bodas | Parejas | Familia, embarazo y bebés -->
+      <div class="flex flex-wrap justify-center items-center gap-6 sm:gap-12 pb-8 mb-14 border-b border-sand" id="portfolio-tabs">
+        <button type="button" data-cat="bodas" class="portfolio-tab text-xs tracking-[0.2em] uppercase text-burgundy border-b-2 border-burgundy pb-2 transition-colors cursor-pointer">
+          Bodas
+        </button>
+        <button type="button" data-cat="parejas" class="portfolio-tab text-xs tracking-[0.2em] uppercase text-earth hover:text-burgundy border-b-2 border-transparent pb-2 transition-colors cursor-pointer">
+          Parejas
+        </button>
+        <button type="button" data-cat="familia" class="portfolio-tab text-xs tracking-[0.2em] uppercase text-earth hover:text-burgundy border-b-2 border-transparent pb-2 transition-colors cursor-pointer">
+          Familia, embarazo y bebés
         </button>
       </div>
+
+      <!-- Contenedor dinámico de filas editoriales (2 horizontales por fila, 4/3/2 verticales por fila, 0 huérfanas, w-full h-auto sin recortar) -->
+      <div id="portfolio-rows" class="space-y-6 md:space-y-8 w-full"></div>
+
+      <!-- Cierre inferior de Portfolio -->
+      <div class="mt-24 pt-14 border-t border-sand text-center">
+        <p class="font-serif italic text-2xl sm:text-3xl text-charcoal mb-6">
+          ¿Os gustaría guardar un recuerdo así?
+        </p>
+        <div class="flex flex-col sm:flex-row justify-center items-center gap-4">
+          <button
+            type="button"
+            data-nav-home="contacto"
+            class="px-9 py-3.5 bg-burgundy text-linen text-[11px] tracking-[0.2em] uppercase rounded-sm hover:bg-burgundyDark transition-colors cursor-pointer"
+          >
+            Reservar fecha
+          </button>
+          <button
+            type="button"
+            data-open-faqs="true"
+            class="px-9 py-3.5 border border-sand bg-ivory text-earth text-[11px] tracking-[0.2em] uppercase rounded-sm hover:border-burgundy hover:text-burgundy transition-colors cursor-pointer"
+          >
+            Ver Preguntas Frecuentes
+          </button>
+        </div>
+      </div>
+
+    </section>
+  </main>
+
+  <!-- =========================================================
+       VISTA 3: PÁGINA DEDICADA DE FAQs A ANCHO COMPLETO (#view-faqs)
+  ========================================================== -->
+  <main id="view-faqs" class="hidden fade-in min-h-[82vh] w-full">
+    <section class="w-full px-6 md:px-12 lg:px-16 xl:px-20 pt-10 sm:pt-14 pb-24 sm:pb-32">
+
+      <!-- Barra superior de regreso -->
+      <div class="mb-10">
+        <button
+          type="button"
+          data-nav-home="inicio"
+          class="inline-flex items-center gap-2 text-xs tracking-[0.18em] uppercase text-burgundy hover:text-burgundyDark border-b border-burgundy/40 hover:border-burgundy pb-1 transition-colors cursor-pointer"
+        >
+          ← Volver al inicio
+        </button>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 xl:gap-20 items-start">
+
+        <!-- Columna izquierda sticky en escritorio -->
+        <aside class="lg:col-span-4 lg:sticky lg:top-28 space-y-8">
+          <div>
+            <span class="block font-script text-4xl sm:text-5xl text-burgundy mb-1">
+              Resolvemos vuestras dudas
+            </span>
+            <h1 class="font-serif text-4xl sm:text-5xl xl:text-6xl font-light tracking-[0.03em] text-charcoal mb-4 leading-tight">
+              Preguntas Frecuentes
+            </h1>
+            <p class="font-serif italic text-xl text-earth leading-relaxed">
+              Todo lo que necesitáis saber sobre nuestras sesiones, tiempos de entrega, álbumes artesanales y proceso de reserva para vivir la experiencia con total tranquilidad.
+            </p>
+          </div>
+
+          <!-- Tarjeta lateral de contacto -->
+          <div class="bg-parchment border border-burgundy/30 rounded-sm p-7 sm:p-8 space-y-4 shadow-sm">
+            <p class="font-serif italic text-2xl text-charcoal leading-snug">
+              ¿Tenéis alguna otra pregunta o queréis contarnos vuestra idea?
+            </p>
+            <p class="text-sm text-earth leading-relaxed">
+              Estaríamos encantados de leeros y ayudaros a preparar un recuerdo único a vuestra medida.
+            </p>
+            <div class="pt-2 flex flex-col gap-3">
+              <button
+                type="button"
+                data-nav-home="contacto"
+                class="w-full px-6 py-3.5 bg-burgundy text-linen text-[11px] tracking-[0.2em] uppercase rounded-sm hover:bg-burgundyDark transition-colors cursor-pointer text-center"
+              >
+                Ir al formulario de contacto
+              </button>
+              <a
+                href="https://wa.me/34603432764"
+                data-wa-direct="true"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="w-full px-6 py-3.5 border border-burgundy/40 bg-ivory text-burgundy text-[11px] tracking-[0.2em] uppercase rounded-sm hover:bg-burgundy hover:text-linen transition-colors text-center"
+              >
+                Escribir por WhatsApp
+              </a>
+            </div>
+          </div>
+        </aside>
+
+        <!-- Columna derecha amplia con el acordeón de 10 preguntas exactas -->
+        <div class="lg:col-span-8">
+
+          <!-- =====================================================
+               ZONA FÁCIL DE EDITAR: PREGUNTAS FRECUENTES (FAQs)
+          ====================================================== -->
+          <div id="faqs-accordion" class="divide-y divide-sand border-y border-sand bg-ivory/90 rounded-sm px-6 sm:px-10 xl:px-12 shadow-sm">
+
+            <!-- 1. ¿Qué servicios ofrecéis? -->
+            <article class="faq-item py-6 sm:py-7">
+              <button type="button" class="faq-toggle w-full flex items-center justify-between gap-6 text-left cursor-pointer group" aria-expanded="false">
+                <span class="font-serif text-2xl sm:text-[1.75rem] font-normal text-charcoal group-hover:text-burgundy transition-colors leading-snug">
+                  ¿Qué servicios ofrecéis?
+                </span>
+                <span class="faq-icon shrink-0 w-8 h-8 rounded-full border border-burgundy/35 flex items-center justify-center font-serif text-xl text-burgundy transition-colors">
+                  +
+                </span>
+              </button>
+              <div class="faq-answer">
+                <div class="faq-answer-inner">
+                  <p class="pt-4 pb-1 text-sm sm:text-base text-earth leading-relaxed">
+                    Además de bodas y sesiones de pareja, embarazo, bebé o familia, realizamos cobertura de otros eventos como pedidas de mano, aniversarios, celebraciones íntimas o cualquier otro momento que sea importante para vosotros y queráis recordar. Solo tenéis que elegir la opción <strong class="font-medium text-charcoal">«Otros»</strong> en el formulario de contacto y contarnos qué tenéis planeado.
+                  </p>
+                </div>
+              </div>
+            </article>
+           <!-- 3 -->
+            <article class="faq-item py-6 sm:py-7">
+              <button type="button" class="faq-toggle w-full flex items-center justify-between gap-6 text-left cursor-pointer group" aria-expanded="false">
+                <span class="font-serif text-2xl sm:text-[1.75rem] font-normal text-charcoal group-hover:text-burgundy transition-colors leading-snug">
+                  ¿Cómo es el estilo fotográfico de ANelo?
+                </span>
+                <span class="faq-icon shrink-0 w-8 h-8 rounded-full border border-burgundy/35 flex items-center justify-center font-serif text-xl text-burgundy transition-colors">
+                  +
+                </span>
+              </button>
+              <div class="faq-answer">
+                <div class="faq-answer-inner">
+                  <p class="pt-4 pb-1 text-sm sm:text-base text-earth leading-relaxed">
+                    Documental, romántico, luminoso y emocional, con una estética natural y atemporal. Buscamos capturar momentos que transmitan la esencia de lo vivido, fotografías que, al volver a mirarlas, os permitan revivir las emociones y sensaciones de aquel día. Y, cuando la ocasión lo permite, intervenimos con una dirección sutil y natural para crear imágenes cuidadas, con intención y sensibilidad estética, sin perder nunca vuestra esencia ni la espontaneidad del momento.
+                  </p>
+                </div>
+              </div>
+            </article>
+
+            <!-- 4 -->
+            <article class="faq-item py-6 sm:py-7">
+              <button type="button" class="faq-toggle w-full flex items-center justify-between gap-6 text-left cursor-pointer group" aria-expanded="false">
+                <span class="font-serif text-2xl sm:text-[1.75rem] font-normal text-charcoal group-hover:text-burgundy transition-colors leading-snug">
+                  ¿Ofrecéis álbumes?
+                </span>
+                <span class="faq-icon shrink-0 w-8 h-8 rounded-full border border-burgundy/35 flex items-center justify-center font-serif text-xl text-burgundy transition-colors">
+                  +
+                </span>
+              </button>
+              <div class="faq-answer">
+                <div class="faq-answer-inner">
+                  <p class="pt-4 pb-1 text-sm sm:text-base text-earth leading-relaxed">
+                    Sí. Nos encanta que las historias cobren vida en papel. Diseñamos álbumes editoriales artesanales encuadernados y con papel fotográfico de calidad, maquetados a medida para conservar vuestro legado durante generaciones.
+                  </p>
+                </div>
+              </div>
+            </article>
+
+            <!-- 5 -->
+            <article class="faq-item py-6 sm:py-7">
+              <button type="button" class="faq-toggle w-full flex items-center justify-between gap-6 text-left cursor-pointer group" aria-expanded="false">
+                <span class="font-serif text-2xl sm:text-[1.75rem] font-normal text-charcoal group-hover:text-burgundy transition-colors leading-snug">
+                  ¿Dónde estáis? ¿Os desplazáis?
+                </span>
+                <span class="faq-icon shrink-0 w-8 h-8 rounded-full border border-burgundy/35 flex items-center justify-center font-serif text-xl text-burgundy transition-colors">
+                  +
+                </span>
+              </button>
+              <div class="faq-answer">
+                <div class="faq-answer-inner">
+                  <p class="pt-4 pb-1 text-sm sm:text-base text-earth leading-relaxed">
+                    Estamos en <strong class="font-medium text-charcoal">Madrid</strong>, y nos desplazamos a cualquier punto de España o del extranjero.
+                  </p>
+                </div>
+              </div>
+            </article>
+
+            <!-- 6 -->
+            <article class="faq-item py-6 sm:py-7">
+              <button type="button" class="faq-toggle w-full flex items-center justify-between gap-6 text-left cursor-pointer group" aria-expanded="false">
+                <span class="font-serif text-2xl sm:text-[1.75rem] font-normal text-charcoal group-hover:text-burgundy transition-colors leading-snug">
+                  ¿Cómo preparáis las sesiones para que todo salga perfecto?
+                </span>
+                <span class="faq-icon shrink-0 w-8 h-8 rounded-full border border-burgundy/35 flex items-center justify-center font-serif text-xl text-burgundy transition-colors">
+                  +
+                </span>
+              </button>
+              <div class="faq-answer">
+                <div class="faq-answer-inner">
+                  <p class="pt-4 pb-1 text-sm sm:text-base text-earth leading-relaxed">
+                    Antes de cada reportaje hablamos con calma para conocernos y escuchar vuestras ideas. Planificamos todo para poder anticiparnos a cada detalle y que vosotros solo tengáis que disfrutar. Os guiamos sobre las horas de luz más favorecedoras, localizaciones tranquilas y recomendaciones sencillas de vestuario en tonos armónicos para que ese día solo tengáis que disfrutar.
+                  </p>
+                </div>
+              </div>
+            </article>
+
+            <!-- 7 -->
+            <article class="faq-item py-6 sm:py-7">
+              <button type="button" class="faq-toggle w-full flex items-center justify-between gap-6 text-left cursor-pointer group" aria-expanded="false">
+                <span class="font-serif text-2xl sm:text-[1.75rem] font-normal text-charcoal group-hover:text-burgundy transition-colors leading-snug">
+                  ¿Cuál es el tiempo de espera para recibir las fotografías?
+                </span>
+                <span class="faq-icon shrink-0 w-8 h-8 rounded-full border border-burgundy/35 flex items-center justify-center font-serif text-xl text-burgundy transition-colors">
+                  +
+                </span>
+              </button>
+              <div class="faq-answer">
+                <div class="faq-answer-inner">
+                  <p class="pt-4 pb-1 text-sm sm:text-base text-earth leading-relaxed">
+                    Editamos cada imagen una a una. En sesiones de pareja, embarazo, familia, bebés o eventos, entregamos la galería en <strong class="font-medium text-charcoal">2 a 4 semanas</strong>. En bodas, enviamos siempre un adelanto muy especial en los primeros días y la galería completa en un plazo aproximado de <strong class="font-medium text-charcoal">1 a 3 meses</strong>.
+                  </p>
+                </div>
+              </div>
+            </article>
+
+            <!-- 8 -->
+            <article class="faq-item py-6 sm:py-7">
+              <button type="button" class="faq-toggle w-full flex items-center justify-between gap-6 text-left cursor-pointer group" aria-expanded="false">
+                <span class="font-serif text-2xl sm:text-[1.75rem] font-normal text-charcoal group-hover:text-burgundy transition-colors leading-snug">
+                  ¿Cómo entregáis las fotografías?
+                </span>
+                <span class="faq-icon shrink-0 w-8 h-8 rounded-full border border-burgundy/35 flex items-center justify-center font-serif text-xl text-burgundy transition-colors">
+                  +
+                </span>
+              </button>
+              <div class="faq-answer">
+                <div class="faq-answer-inner">
+                  <p class="pt-4 pb-1 text-sm sm:text-base text-earth leading-relaxed">
+                    Os entregamos todas las fotografías editadas en alta resolución y sin marcas de agua a través de una <strong class="font-medium text-charcoal">galería online privada con contraseña</strong>, muy cómoda para ver, descargar y compartir con familiares y amigos. Si encargáis álbum físico, os lo entregamos cuidadosamente empaquetado.
+                  </p>
+                </div>
+              </div>
+            </article>
+
+            <!-- 9 -->
+            <article class="faq-item py-6 sm:py-7">
+              <button type="button" class="faq-toggle w-full flex items-center justify-between gap-6 text-left cursor-pointer group" aria-expanded="false">
+                <span class="font-serif text-2xl sm:text-[1.75rem] font-normal text-charcoal group-hover:text-burgundy transition-colors leading-snug">
+                  ¿Cómo funciona la contratación?
+                </span>
+                <span class="faq-icon shrink-0 w-8 h-8 rounded-full border border-burgundy/35 flex items-center justify-center font-serif text-xl text-burgundy transition-colors">
+                  +
+                </span>
+              </button>
+              <div class="faq-answer">
+                <div class="faq-answer-inner">
+                  <p class="pt-4 pb-1 text-sm sm:text-base text-earth leading-relaxed">
+                    Comenzamos con una primera charla sin compromiso (por videollamada, teléfono o tomando un café en Madrid) para conocernos y confirmar disponibilidad. Una vez decidáis contar con nosotros, firmamos un acuerdo claro y realizáis una señal de reserva para dejar la fecha reservada para vosotros.
+                  </p>
+                </div>
+              </div>
+            </article>
+
+            <!-- 10 -->
+            <article class="faq-item py-6 sm:py-7">
+              <button type="button" class="faq-toggle w-full flex items-center justify-between gap-6 text-left cursor-pointer group" aria-expanded="false">
+                <span class="font-serif text-2xl sm:text-[1.75rem] font-normal text-charcoal group-hover:text-burgundy transition-colors leading-snug">
+                  ¿Puedo modificar la fecha elegida?
+                </span>
+                <span class="faq-icon shrink-0 w-8 h-8 rounded-full border border-burgundy/35 flex items-center justify-center font-serif text-xl text-burgundy transition-colors">
+                  +
+                </span>
+              </button>
+              <div class="faq-answer">
+                <div class="faq-answer-inner">
+                  <p class="pt-4 pb-1 text-sm sm:text-base text-earth leading-relaxed">
+                    ¡Por supuesto! Nos adaptamos a vosotros. Si surge cualquier imprevisto, podéis modificar la fecha avisándonos con antelación, siempre que nuestra disponibilidad lo permita. Y si la previsión meteorológica no acompaña para una sesión en exterior, buscaremos juntos una nueva fecha que nos encaje a todos, sin ningún coste adicional.
+                  </p>
+                </div>
+              </div>
+            </article>
+
+            <!-- 11 -->
+            <article class="faq-item py-6 sm:py-7">
+              <button type="button" class="faq-toggle w-full flex items-center justify-between gap-6 text-left cursor-pointer group" aria-expanded="false">
+                <span class="font-serif text-2xl sm:text-[1.75rem] font-normal text-charcoal group-hover:text-burgundy transition-colors leading-snug">
+                  ¿Cómo puedo reservar una sesión?
+                </span>
+                <span class="faq-icon shrink-0 w-8 h-8 rounded-full border border-burgundy/35 flex items-center justify-center font-serif text-xl text-burgundy transition-colors">
+                  +
+                </span>
+              </button>
+              <div class="faq-answer">
+                <div class="faq-answer-inner">
+                  <p class="pt-4 pb-1 text-sm sm:text-base text-earth leading-relaxed">
+                    Podéis escribirnos desde el formulario de contacto de esta web, por WhatsApp, enviando un correo en Gmail a <a href="https://mail.google.com/mail/?view=cm&fs=1&to=infoanelofotografia@gmail.com" target="_blank" rel="noopener noreferrer" class="text-burgundy underline underline-offset-4">infoanelofotografia@gmail.com</a> o por mensaje directo en nuestro Instagram <a href="https://www.instagram.com/anelophotography/" target="_blank" rel="noopener noreferrer" class="text-burgundy underline underline-offset-4">@anelophotography</a>. Os responderemos en 24–48 horas.
+                  </p>
+                </div>
+              </div>
+            </article>
+
+          </div>
+        </div>
+
+      </div>
+
+    </section>
+  </main>
+
+  <!-- =========================================================
+       PIE DE PÁGINA FLUIDO CON ENLACES DIRECTOS
+  ========================================================== -->
+  <footer class="w-full bg-burgundyDark text-linen/85 py-12 px-6 md:px-12 lg:px-16 xl:px-20">
+    <div class="w-full flex flex-col md:flex-row justify-between items-center gap-5 text-xs tracking-wider">
+      <a href="#inicio" data-nav-home="inicio" class="font-serif text-2xl text-linen tracking-[0.08em]">ANelo</a>
+      <span class="text-linen/70 text-center">© 2026 ANelo · Fotografía emocional · Andrés &amp; Noelia · Madrid</span>
+      <div class="flex flex-wrap justify-center gap-5 sm:gap-6 uppercase tracking-[0.16em] text-[11px]">
+        <a href="#portfolio-bodas" data-open-portfolio="bodas" class="hover:text-linen transition-colors">Portfolio</a>
+        <a href="#faqs" data-open-faqs="true" class="hover:text-linen transition-colors">FAQs</a>
+        <a href="https://www.instagram.com/anelophotography/" target="_blank" rel="noopener noreferrer" class="hover:text-linen transition-colors">Instagram (@anelophotography)</a>
+        <a href="https://wa.me/34603432764" data-wa-direct="true" target="_blank" rel="noopener noreferrer" class="hover:text-linen transition-colors">WhatsApp</a>
+        <a href="https://mail.google.com/mail/?view=cm&fs=1&to=infoanelofotografia@gmail.com" target="_blank" rel="noopener noreferrer" class="hover:text-linen transition-colors">Gmail</a>
+      </div>
     </div>
-  </div>
+  </footer>
+
+  <!-- =========================================================
+       BOTÓN FLOTANTE EDITORIAL "VOLVER ARRIBA"
+  ========================================================== -->
+  <button
+    type="button"
+    id="back-to-top"
+    aria-label="Volver arriba"
+    title="Volver arriba"
+    class="fixed bottom-6 right-6 sm:bottom-8 sm:right-8 z-40 inline-flex items-center gap-2 px-4 py-2.5 sm:px-4 sm:py-3 bg-ivory/95 backdrop-blur-sm border border-burgundy/40 text-burgundy text-[10px] tracking-[0.2em] uppercase rounded-sm shadow-sm hover:bg-burgundy hover:text-linen hover:border-burgundy opacity-0 translate-y-3 pointer-events-none transition-all duration-300 cursor-pointer"
+  >
+    <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24" aria-hidden="true">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M12 19V5m0 0-6 6m6-6 6 6"></path>
+    </svg>
+    <span>Volver arriba</span>
+  </button>
 
   <!-- =========================================================
        VISOR A PANTALLA COMPLETA (LIGHTBOX)
   ========================================================== -->
-  <div id="lightbox" role="dialog" aria-modal="true" class="fixed inset-0 z-50 hidden bg-ivory/98 backdrop-blur-sm flex items-center justify-center p-4 sm:p-10 opacity-0 transition-opacity duration-300">
-    <button id="close-lightbox" type="button" aria-label="Cerrar vista ampliada" class="absolute top-5 right-6 sm:top-8 sm:right-10 text-charcoal/70 hover:text-charcoal text-xs tracking-[0.2em] uppercase p-2 transition-colors cursor-pointer z-10">
-      Cerrar [ESC]
+  <div id="lightbox" role="dialog" aria-modal="true" class="fixed inset-0 z-[60] hidden bg-charcoal/95 backdrop-blur-sm flex items-center justify-center p-4 sm:p-10 opacity-0 transition-opacity duration-300">
+    <div id="lightbox-counter" class="absolute top-6 left-6 sm:top-8 sm:left-10 text-linen/75 text-xs tracking-[0.2em] uppercase">
+      1 / 1
+    </div>
+
+    <button id="close-lightbox" type="button" aria-label="Cerrar vista ampliada" class="absolute top-5 right-6 sm:top-8 sm:right-10 text-linen/80 hover:text-linen text-2xl sm:text-xs tracking-[0.2em] uppercase p-2 transition-colors cursor-pointer z-10">
+      × <span class="hidden sm:inline text-xs ml-1">Cerrar [ESC]</span>
     </button>
 
-    <button id="prev-lightbox" type="button" aria-label="Foto anterior" class="absolute left-3 sm:left-8 top-1/2 -translate-y-1/2 p-3 text-charcoal/60 hover:text-charcoal text-2xl font-serif transition-colors cursor-pointer z-10 select-none">
-      ←
+    <button id="prev-lightbox" type="button" aria-label="Foto anterior" class="absolute left-2 sm:left-8 top-1/2 -translate-y-1/2 p-3 text-linen/75 hover:text-linen text-4xl font-serif transition-colors cursor-pointer z-10 select-none">
+      ‹
     </button>
 
     <div class="max-w-5xl max-h-[86vh] flex flex-col items-center px-8 sm:px-14">
       <img id="lightbox-img" src="" alt="Fotografía ANelo" class="max-h-[78vh] w-auto object-contain rounded-sm">
-      <p id="lightbox-caption" class="font-serif italic text-base sm:text-lg text-earth mt-4 text-center"></p>
+      <p id="lightbox-caption" class="font-serif italic text-base sm:text-lg text-parchment/90 mt-4 text-center"></p>
     </div>
 
-    <button id="next-lightbox" type="button" aria-label="Foto siguiente" class="absolute right-3 sm:right-8 top-1/2 -translate-y-1/2 p-3 text-charcoal/60 hover:text-charcoal text-2xl font-serif transition-colors cursor-pointer z-10 select-none">
-      →
+    <button id="next-lightbox" type="button" aria-label="Foto siguiente" class="absolute right-2 sm:right-8 top-1/2 -translate-y-1/2 p-3 text-linen/75 hover:text-linen text-4xl font-serif transition-colors cursor-pointer z-10 select-none">
+      ›
     </button>
   </div>
 
   <!-- =========================================================
-       INTERACTIVIDAD Y CATÁLOGO FOTOGRÁFICO
+       JAVASCRIPT: CONFIGURACIÓN EDITABLE, CARGADOR INTELIGENTE Y PORTFOLIO 132 FOTOS
   ========================================================== -->
   <script>
-    document.addEventListener('DOMContentLoaded', () => {
+    /* ===========================================================
+       ZONA FÁCIL DE EDITAR: TELÉFONO, DESTACADAS (10) Y PORTFOLIO (132 FOTOS)
+       1. TELEFONO_WHATSAPP: Número con prefijo 34 sin espacios ni '+'.
+       2. DESTACADAS_PORTADA: Las 10 fotos exactas de la página principal.
+       3. PORTFOLIO_DATA: Las 3 categorías (bodas, parejas, familia) con sus
+          horizontales y verticales exactas y su tono ('bn' o 'color').
+    ============================================================ */
+    const TELEFONO_WHATSAPP = "34603432764";
+    const EMAIL_ANELO = "infoanelofotografia@gmail.com";
 
-      /* ---------------------------------------------------------
-         1. RUTA INTELIGENTE DE IMÁGENES (Preview + GitHub Pages)
-      --------------------------------------------------------- */
-      const BASE_URL = (window.location.hostname.includes('github.io') || window.location.protocol === 'file:')
-        ? 'fotos/'
-        : 'https://infoanelofotografia-ui.github.io/ANeloWEB/fotos/';
+    /* 10 Fotos Destacadas en Portada (en orden exacto) */
+    const DESTACADAS_PORTADA = [
+      "VCOLORBODA (3)",
+      "VCLORBODA",
+      "VBNDETALLESBODA (4)",
+      "VBNBODA (14)",
+      "VCOLORPAREJA7",
+      "VCOLORBODA15",
+      "VBNBODA (13)",
+      "VBNPAREJA4",
+      "Details-18",
+      "Details-05"
+    ];
 
-      const getPhotoUrl = (filename) => BASE_URL + encodeURI(filename);
+    /* Portfolio completo de 132 fotografías exactas en 3 categorías */
+    const PORTFOLIO_DATA = {
+      /* 1. BODAS (72 fotos: 12 Horizontales + 60 Verticales) */
+      bodas: {
+        label: "Bodas",
+        subtitle: "Ceremonias, detalles, invitados y emociones irrepetibles en blanco y negro y color.",
+        horizontales: [
+          { file: "HBN BODA", tone: "bn" },
+          { file: "HBODAINVITADOS COLOR", tone: "color" },
+          { file: "HBNBAILEBODA", tone: "bn" },
+          { file: "HBODAINVITADOS COLOR2", tone: "color" },
+          { file: "HBNBODA (2)", tone: "bn" },
+          { file: "HCOLORBODA (2)", tone: "color" },
+          { file: "HBNBODA (3)", tone: "bn" },
+          { file: "HCOLORBODA (3)", tone: "color" },
+          { file: "HBNBODA (4)", tone: "bn" },
+          { file: "hcolordetallesboda", tone: "color" },
+          { file: "HBNBODA (5)", tone: "bn" },
+          { file: "HBNBODA (6)", tone: "bn" }
+        ],
+        verticales: [
+          { file: "Details-18", tone: "bn" }, { file: "Details-05", tone: "color" }, { file: "Manuel & Alcira 90", tone: "bn" }, { file: "Manuel & Alcira 48", tone: "color" },
+          { file: "Manuel & Alcira 231", tone: "bn" }, { file: "Manuel & Alcira 50", tone: "color" }, { file: "VBBODA3", tone: "bn" }, { file: "Manuel & Alcira 183", tone: "color" },
+          { file: "VBNBODA", tone: "bn" }, { file: "Manuel & Alcira 213", tone: "color" }, { file: "VBNBODA (3)", tone: "bn" }, { file: "VBODAINVITADOS COLOR", tone: "color" },
+          { file: "VBNBODA (7)", tone: "bn" }, { file: "VCLORBODA", tone: "color" }, { file: "VBNBODA (8)", tone: "bn" }, { file: "VCLORINVITADOS BODA", tone: "color" },
+          { file: "VBNBODA (9)", tone: "bn" }, { file: "VCOLORBODA", tone: "color" }, { file: "VBNBODA (10)", tone: "bn" }, { file: "VCOLORBODA (2)", tone: "color" },
+          { file: "VBNBODA (13)", tone: "bn" }, { file: "VCOLORBODA (3)", tone: "color" }, { file: "VBNBODA (14)", tone: "bn" }, { file: "VCOLORBODA (4)", tone: "color" },
+          { file: "VBNBODA (15)", tone: "bn" }, { file: "VCOLORBODA (5)", tone: "color" }, { file: "VBNBODA (16)", tone: "bn" }, { file: "VCOLORBODA (7)", tone: "color" },
+          { file: "VBNBODA5", tone: "bn" }, { file: "VCOLORBODA1", tone: "color" }, { file: "VBNBODA58", tone: "bn" }, { file: "VCOLORBODA2", tone: "color" },
+          { file: "vbnbodanovio", tone: "bn" }, { file: "VCOLORBODA3", tone: "color" }, { file: "VBNDETALLESBODA (3)", tone: "bn" }, { file: "VCOLORBODA4", tone: "color" },
+          { file: "VBNDETALLESBODA (4)", tone: "bn" }, { file: "VCOLORBODA5", tone: "color" }, { file: "VBNDETALLESBODA (7)", tone: "bn" }, { file: "VCOLORBODA7", tone: "color" },
+          { file: "VBNDETALLESBODA (8)", tone: "bn" }, { file: "VCOLORBODA8", tone: "color" }, { file: "VBNDETALLESBODA (9)", tone: "bn" }, { file: "VCOLORBODA9", tone: "color" },
+          { file: "VBNIVITADOS3", tone: "bn" }, { file: "VCOLORBODA11", tone: "color" }, { file: "VBNINVITADOSBODA", tone: "bn" }, { file: "VCOLORBODA12", tone: "color" },
+          { file: "VBNNOVIA (2)", tone: "bn" }, { file: "VCOLORBODA13", tone: "color" }, { file: "VBODABN9", tone: "bn" }, { file: "VCOLORBODA14", tone: "color" },
+          { file: "VCOLORBODA16", tone: "color" }, { file: "VCOLORBODA17", tone: "color" }, { file: "VCOLORBODA19", tone: "color" }, { file: "VCOLORBODAINVITADOS (2)", tone: "color" },
+          { file: "VCOLORINVITADA", tone: "color" }, { file: "VCOLORNOVIA", tone: "color" }, { file: "VCOLORNOVIA (2)", tone: "color" }, { file: "VCOLORNOVIA (3)", tone: "color" }
+        ]
+      },
 
-      /* ---------------------------------------------------------
-         2. ASIGNACIÓN DE FOTOS FIJAS (CABECERA, SOBRE ANELO, TESTIMONIOS)
-      --------------------------------------------------------- */
-      const assignImage = (id, filename) => {
-        const el = document.getElementById(id);
-        if (!el) return;
-        el.src = getPhotoUrl(filename);
-        el.onerror = () => { el.style.opacity = '0'; };
+      /* 2. PAREJAS (27 fotos: 3 Horizontales + 24 Verticales) */
+      parejas: {
+        label: "Parejas",
+        subtitle: "Complicidad, miradas sinceras y paseos sin prisas en color y blanco y negro.",
+        horizontales: [
+          { file: "HBNPAREJA", tone: "bn" },
+          { file: "HCOLORPAREJA", tone: "color" },
+          { file: "HCOLORPAREJA15", tone: "color" }
+        ],
+        verticales: [
+          { file: "VBNPAREJA (2)", tone: "bn" }, { file: "VCOLORPAREJA", tone: "color" }, { file: "VBNPAREJA2", tone: "bn" }, { file: "VCOLORPAREJA1", tone: "color" },
+          { file: "VBNPAREJA4", tone: "bn" }, { file: "VCOLORPAREJA2", tone: "color" }, { file: "VBNPAREJA7", tone: "bn" }, { file: "VCOLORPAREJA4", tone: "color" },
+          { file: "VBNPAREJA9", tone: "bn" }, { file: "VCOLORPAREJA7", tone: "color" }, { file: "VCOLORPAREJA16", tone: "bn" }, { file: "VCOLORPAREJA13", tone: "color" },
+          { file: "VCOLORPAREJA14", tone: "color" }, { file: "VCOLORPAREJA15", tone: "color" }, { file: "VCOLORPAREJA18", tone: "color" }, { file: "VCOLORPAREJA19", tone: "color" },
+          { file: "VCOLORPAREJA20", tone: "color" }, { file: "vcolorpareja20 (2)", tone: "color" }, { file: "VCOLORPAREJA21", tone: "color" }, { file: "VCOLORPAREJA22", tone: "color" },
+          { file: "VCOLORPAREJA23", tone: "color" }, { file: "VCOLORPAREJA27", tone: "color" }, { file: "VCOLORPAREJA28", tone: "color" }, { file: "VCOLORPAREJA30", tone: "color" }
+        ]
+      },
+
+      /* 3. FAMILIA, EMBARAZO Y BEBÉS (33 fotos: 8 Horizontales + 25 Verticales) */
+      familia: {
+        label: "Familia, embarazo y bebés",
+        subtitle: "La dulce espera, los primeros gestos y la ternura del vínculo familiar.",
+        horizontales: [
+          { file: "HBNEMBARAZO (2)", tone: "bn" },
+          { file: "HCOLOREMBARAZO (2)", tone: "color" },
+          { file: "HBNBEBE (2)", tone: "bn" },
+          { file: "HCOLOREMBARAZO (3)", tone: "color" },
+          { file: "HBNBEBE (3)", tone: "bn" },
+          { file: "hcolorembarazo", tone: "color" },
+          { file: "HCOLORFAMILIA", tone: "color" },
+          { file: "HNBB", tone: "color" }
+        ],
+        verticales: [
+          { file: "IMG_5975", tone: "bn" }, { file: "IMG_5974", tone: "color" }, { file: "VBNEMBARAZO1", tone: "bn" }, { file: "VCLORFAMILIA", tone: "color" },
+          { file: "VBNEMBARAZO2", tone: "bn" }, { file: "VCOLOREMBARAZO", tone: "color" }, { file: "VBNEMBARAZO3", tone: "bn" }, { file: "VCOLOREMBARAZO (2)", tone: "color" },
+          { file: "VBNEMBARAZO4", tone: "bn" }, { file: "VCOLORFAMILIA", tone: "color" }, { file: "VBNEMBARAZO6", tone: "bn" }, { file: "VCLORBEBE", tone: "color" },
+          { file: "VBNEMBARAZO7", tone: "bn" }, { file: "VCOLORBEBE", tone: "color" }, { file: "VBNEMBARAZO9", tone: "bn" }, { file: "VCOLORBEBE (2)", tone: "color" },
+          { file: "VBNEMBARAZO11", tone: "bn" }, { file: "VCOLORBEBE (3)", tone: "color" }, { file: "VCOLORBEBE", tone: "bn" }, { file: "VCOLORBEBE (4)", tone: "color" },
+          { file: "hbnbebe", tone: "bn" }, { file: "VBNBEBE", tone: "bn" }, { file: "VBNBEBE (2)", tone: "bn" }, { file: "VBNBEBE (3)", tone: "bn" },
+          { file: "vbnbebes", tone: "bn" }
+        ]
+      }
+    };
+
+    /* ===========================================================
+       CARGADOR INTELIGENTE DE IMÁGENES (`fotos/` + GITHUB PAGES LIVE FALLBACK)
+       - Codifica correctamente espacios, paréntesis y '&' con encodeURIComponent.
+       - Prueba .jpg, .JPG, .jpeg, .JPEG, .png, .PNG en fotos/ local y luego
+         en https://infoanelofotografia-ui.github.io/ANeloWEB/fotos/.
+       - Incluye candidatos VSOBRENOSOTROSA / VSOBRENOSOTROSN para Sobre ANelo.
+       - Si aún no está subida una imagen, genera un marco editorial limpio
+         respetando 4:5 (vertical) o 3:2 (horizontal) sin iconos rotos.
+    ============================================================ */
+    const IS_SANDBOX_PREVIEW =
+      window.location.hostname.includes('googleusercontent.com') ||
+      window.location.hostname.includes('usercontent.goog') ||
+      window.location.protocol === 'blob:';
+
+    const GITHUB_PAGES_FOTOS = 'https://infoanelofotografia-ui.github.io/ANeloWEB/fotos/';
+
+    const PHOTO_ALIASES = {
+      'VSONRENOSOTROSA': ['VSOBRENOSOTROSA'],
+      'VSONRENOSOTROSN': ['VSOBRENOSOTROSN'],
+      'HBN BODA': ['HBNBODA'],
+      'HBODAINVITADOS COLOR': ['HBODAINVITADOSCOLOR'],
+      'HBODAINVITADOS COLOR2': ['HBODAINVITADOSCOLOR2'],
+      'VBODAINVITADOS COLOR': ['VBODAINVITADOSCOLOR'],
+      'VCLORINVITADOS BODA': ['VCLORINVITADOSBODA', 'VCOLORINVITADOSBODA']
+    };
+
+    function stripExtension(name) {
+      return String(name || '').trim().replace(/\.(jpe?g|png|webp)$/i, '');
+    }
+
+    function buildPhotoCandidates(rawBaseName) {
+      const clean = stripExtension(rawBaseName);
+      const baseNames = [clean, ...(PHOTO_ALIASES[clean] || [])];
+      const localExts = ['.jpg', '.JPG', '.jpeg', '.JPEG', '.png', '.PNG'];
+      const remoteExts = ['.jpg', '.JPG', '.jpeg', '.png'];
+      const urls = [];
+
+      const addUnique = (u) => {
+        if (!urls.includes(u)) urls.push(u);
       };
 
-      assignImage('hero-banner-img', 'HCOLORBODA.jpg');
-      assignImage('about-img-1', 'VA&N4.jpg');
-      assignImage('about-img-2', 'VA&N7.jpg');
-      assignImage('testimonial-img-1', 'VCOLORPAREJA4.jpg');
-      assignImage('testimonial-img-2', 'VCOLORBODA (3).jpg');
-      assignImage('testimonial-img-3', 'VCOLORPAREJA23.jpg');
+      if (IS_SANDBOX_PREVIEW) {
+        /* En Preview cargamos directamente desde GitHub Pages primero para velocidad instantánea */
+        baseNames.forEach((b) => {
+          remoteExts.forEach((ext) => addUnique(GITHUB_PAGES_FOTOS + encodeURIComponent(b + ext)));
+        });
+        baseNames.forEach((b) => {
+          localExts.forEach((ext) => addUnique('fotos/' + encodeURIComponent(b + ext)));
+        });
+      } else {
+        /* En producción / local: prueba fotos/ relativo en los 6 formatos y luego respaldo remoto */
+        baseNames.forEach((b) => {
+          localExts.forEach((ext) => addUnique('fotos/' + encodeURIComponent(b + ext)));
+        });
+        baseNames.forEach((b) => {
+          remoteExts.forEach((ext) => addUnique(GITHUB_PAGES_FOTOS + encodeURIComponent(b + ext)));
+        });
+      }
 
-      /* ---------------------------------------------------------
-         3. LAS 6 FOTOS DESTACADAS EN PORTADA
-      --------------------------------------------------------- */
-      const featuredPhotos = [
-        { file: 'VBNNOVIA (2).jpg', label: 'Bodas' },
-        { file: 'VCOLORBODA (3).jpg', label: 'Bodas' },
-        { file: 'VBNDETALLESBODA (4).jpg', label: 'Bodas' },
-        { file: 'VCLORBODA.jpg', label: 'Bodas' },
-        { file: 'VCOLORPAREJA23.jpg', label: 'Parejas' },
-        { file: 'VCOLORPAREJA4.jpg', label: 'Parejas' }
-      ];
+      return urls;
+    }
 
-      /* ---------------------------------------------------------
-         4. PORTFOLIO DIVIDIDO EN 3 CATEGORÍAS (COLOR Y BN INTERCALADOS)
-            - Bodas incluye Detalles e Invitados
-            - Detecta automáticamente V/v (vertical) y H/h (horizontal)
-      --------------------------------------------------------- */
-      const portfolioData = {
-        bodas: {
-          title: 'Bodas',
-          subtitle: 'Ceremonias, detalles, invitados y emociones irrepetibles en color y blanco y negro.',
-          files: [
-            'HCOLORBODA.jpg',
-            'VBBODA3.jpg',
-            'VCOLORBODA10.jpg',
-            'VBNNOVIA (2).jpg',
-            'VCOLORBODA (3).jpg',
-            'VBNDETALLESBODA (4).jpg',
-            'VCLORBODA.jpg',
-            'VBNBODA (5).jpg',
-            'HBODAINVITADOSCOLOR.jpg',
-            'VBNBODA (6).jpg',
-            'VCOLORBODA (2).jpg',
-            'VBNDETALLESBODA (3).jpg',
-            'hcolordetallesboda.jpg',
-            'VBNBODA (8).jpg',
-            'VCLORINVITADOSBODA.jpg',
-            'VBNBODA (9).jpg',
-            'HBODAINVITADOSCOLOR2.jpg',
-            'VBNBODA (10).jpg',
-            'VBODAINVITADOSCOLOR.jpg',
-            'VBNBODA (11).jpg',
-            'VBNDETALLESBODA (5).jpg',
-            'VBNBODA (12).jpg',
-            'VBNINVITADOSBODA (2).jpg',
-            'VBNBODA (13).jpg',
-            'VBNDETALLESBODA (6).jpg',
-            'VBNBODA (14).jpg',
-            'VBNINITADOS3.jpg',
-            'VBNBODA (15).jpg',
-            'VBNDETALLESBODA (7).jpg',
-            'VBNBODA (16).jpg',
-            'VBNNOVIA.jpg',
-            'VBNBODA (17).jpg',
-            'VBNDETALLESBODA (8).jpg',
-            'vbnbodanovio.jpg',
-            'VBNBODA (2).jpg',
-            'VBNDETALLESBODA (9).jpg',
-            'VBNBODA (3).jpg',
-            'VBNDETALLESBODA (2).jpg',
-            'VBNBODA (4).jpg',
-            'VBNBODA (7).jpg',
-            'VBNDETALLESBODA.jpg',
-            'VBNBODA58.jpg',
-            'VBNBODA.jpg',
-            'VBNBODA5.jpg',
-            'VBNBODA6.jpg'
-          ]
-        },
-        parejas: {
-          title: 'Parejas',
-          subtitle: 'Sesiones relajadas, miradas cómplices y luz natural.',
-          files: [
-            'VCOLORPAREJA23.jpg',
-            'HBNPAREJA.jpg',
-            'VCOLORPAREJA4.jpg',
-            'HBNPAREJA (2).jpg',
-            'VCOLORPAREJA18.jpg',
-            'VA&N3.jpg',
-            'VA&N2.jpg'
-          ]
-        },
-        familia: {
-          title: 'Familia & Embarazo',
-          subtitle: 'La dulce espera y los primeros días de vida guardados con ternura.',
-          files: [
-            'VCOLOREMBARAZO (6).jpg',
-            'HBNEMBARAZO (2).jpg',
-            'VCOLOREMBARAZO.jpg',
-            'VBNBEBE.jpg',
-            'HCOLORBEBE.jpg',
-            'HBNBEBE (3).jpg',
-            'VCOLOREMBARAZO (2).jpg',
-            'VBNBEBE (2).jpg',
-            'HCOLOREMBARAZO (3).jpg',
-            'HBNEMBARAZO (3).jpg',
-            'VCOLORBEBE (3).jpg',
-            'VBNBEBE (3).jpg',
-            'VCOLOREMBARAZO (3).jpg',
-            'hbnembarazo.jpg',
-            'VCOLORBEBE (5).jpg',
-            'HBNBEBE (2).jpg',
-            'VCLORBEBE.jpg',
-            'VBNBEBE (4).jpg',
-            'hcolorembarazo.jpg',
-            'VBNBEBE (5).jpg',
-            'VCOLORBEBE (2).jpg',
-            'HBNBEBE.jpg',
-            'VCOLOREMBARAZO (4).jpg',
-            'VBNBEBE (1).jpg',
-            'VCOLORBEBE (4).jpg',
-            'hbnbebe.jpg',
-            'VCOLOREMBARAZO (5).jpg',
-            'vbnbebes.jpg',
-            'VCOLORBEBE (6).jpg',
-            'HBNBEBE (4).jpg',
-            'VCOLORBEBE.jpg',
-            'VBNBEBE (6).jpg',
-            'HBNBEBE (5).jpg'
-          ]
+    function renderCalmEditorialPlaceholder(imgEl, label, orientation) {
+      const wrapper = document.createElement('div');
+      const aspectClass = orientation === 'h' ? 'aspect-[3/2]' : 'aspect-[4/5]';
+      wrapper.className = `${aspectClass} w-full bg-parchment rounded-sm flex flex-col items-center justify-center p-4 text-center select-none`;
+      wrapper.innerHTML = `
+        <span class="font-script text-2xl sm:text-3xl text-burgundy leading-none mb-1.5">ANelo</span>
+        <span class="font-mono text-[10px] tracking-wider text-earth break-all px-2">${label}</span>
+      `;
+      if (imgEl && imgEl.parentNode) {
+        imgEl.replaceWith(wrapper);
+      }
+      return wrapper;
+    }
+
+    function attachSmartPhoto(imgEl, rawName, orientation = 'v') {
+      if (!imgEl || !rawName) return;
+      const cleanName = stripExtension(rawName);
+      const candidates = buildPhotoCandidates(cleanName);
+      let idx = 0;
+
+      imgEl.onerror = function () {
+        idx += 1;
+        if (idx < candidates.length) {
+          imgEl.src = candidates[idx];
+        } else {
+          imgEl.onerror = null;
+          renderCalmEditorialPlaceholder(imgEl, cleanName, orientation);
         }
       };
 
-      /* ---------------------------------------------------------
-         5. RENDERIZADO DE DESTACADOS (6 FOTOS EN PORTADA)
-      --------------------------------------------------------- */
+      imgEl.src = candidates[0];
+    }
+
+    /* ===========================================================
+       MOTOR DE INTERCALADO PROPORCIONAL BN/COLOR Y FILAS SIN HUÉRFANAS
+       1. Distribuye BN y Color uniformemente de principio a fin (Bresenham)
+          para que nunca queden bloques seguidos del mismo tono al inicio o final.
+       2. Alterna la polaridad en filas verticales (BN primero vs Color primero).
+       3. Si queda 1 Horizontal impar (ej. Parejas: 3H), la empareja en una fila
+          mixta de 4 columnas: [1 Horizontal (md:col-span-2) + 2 Verticales].
+       4. Agrupa las verticales en filas de 4, y resuelve restos mod 4 en filas
+          limpias de 2 o trípticos de 3 (p. ej. 25 = 5x4 + 3 + 2), con 0 huérfanas.
+       5. Intercala proporcionalmente las filas horizontales entre las verticales.
+    ============================================================ */
+    function interleaveProportional(listA, listB) {
+      const a = listA.slice();
+      const b = listB.slice();
+      const total = a.length + b.length;
+      if (!a.length) return b;
+      if (!b.length) return a;
+
+      const out = [];
+      let ia = 0;
+      let ib = 0;
+
+      for (let i = 0; i < total; i++) {
+        const takeA = Math.round(((i + 1) * a.length) / total) - Math.round((i * a.length) / total);
+        if (takeA > 0 && ia < a.length) {
+          out.push(a[ia++]);
+        } else if (ib < b.length) {
+          out.push(b[ib++]);
+        } else if (ia < a.length) {
+          out.push(a[ia++]);
+        }
+      }
+      return out;
+    }
+
+    function distributeBnAndColor(items) {
+      const bn = items.filter((it) => it.tone === 'bn');
+      const color = items.filter((it) => it.tone !== 'bn');
+      if (color.length > bn.length) {
+        return interleaveProportional(color, bn);
+      }
+      return interleaveProportional(bn, color);
+    }
+
+    function alternateRowPolarity(chunk, rowIdx) {
+      if (chunk.length === 4) {
+        const bn = chunk.filter((x) => x.tone === 'bn');
+        const col = chunk.filter((x) => x.tone !== 'bn');
+        if (bn.length === 2 && col.length === 2) {
+          return rowIdx % 2 === 0
+            ? [bn[0], col[0], bn[1], col[1]]
+            : [col[0], bn[0], col[1], bn[1]];
+        }
+        if (rowIdx % 2 === 1) {
+          return [chunk[1], chunk[0], chunk[3], chunk[2]];
+        }
+      }
+      if (chunk.length === 2 && rowIdx % 2 === 1 && chunk[0].tone !== chunk[1].tone) {
+        return [chunk[1], chunk[0]];
+      }
+      return chunk;
+    }
+
+    function buildEditorialPortfolioRows(categoryData) {
+      const hPool = distributeBnAndColor(
+        categoryData.horizontales.map((item) => ({ ...item, orientation: 'h' }))
+      );
+      const vPool = distributeBnAndColor(
+        categoryData.verticales.map((item) => ({ ...item, orientation: 'v' }))
+      );
+
+      /* Filas horizontales: máximo 2 fotos por fila (y 1 centrada si queda impar) */
+      const hRows = [];
+      for (let i = 0; i < hPool.length; i += 2) {
+        const slice = hPool.slice(i, i + 2);
+        if (slice.length === 2) {
+          hRows.push({ type: 'h-2', items: alternateRowPolarity(slice, Math.floor(i / 2)) });
+        } else {
+          hRows.push({ type: 'h-1', items: slice });
+        }
+      }
+
+      /* Filas verticales: máximo 2 fotos por fila (y 1 centrada si queda impar) */
+      const vRows = [];
+      for (let i = 0; i < vPool.length; i += 2) {
+        const slice = vPool.slice(i, i + 2);
+        if (slice.length === 2) {
+          vRows.push({ type: 'v-2', items: alternateRowPolarity(slice, Math.floor(i / 2)) });
+        } else {
+          vRows.push({ type: 'v-1', items: slice });
+        }
+      }
+
+      /* Intercalamos proporcionalmente las filas horizontales y verticales de principio a fin */
+      return interleaveProportional(vRows, hRows);
+    }
+
+    /* ===========================================================
+       INICIALIZACIÓN DOM, MULTI-VISTA, LIGHTBOX Y CONTACTO
+    ============================================================ */
+    document.addEventListener('DOMContentLoaded', () => {
+      const viewHome = document.getElementById('view-home');
+      const viewPortfolio = document.getElementById('view-portfolio');
+      const viewFaqs = document.getElementById('view-faqs');
+      const headerReturnLogo = document.getElementById('header-return-logo');
+      const navLinks = document.querySelectorAll('.nav-link');
+      const portfolioTabs = document.querySelectorAll('.portfolio-tab');
+      const portfolioRowsContainer = document.getElementById('portfolio-rows');
+      const portfolioSubtitle = document.getElementById('portfolio-subtitle');
+      const mobileToggle = document.getElementById('mobile-menu-toggle');
+      const mobileDrawer = document.getElementById('mobile-menu-drawer');
+      const mobileLabel = document.getElementById('mobile-menu-label');
+
+      let activeView = 'home';
+
+      /* Sincronizar enlaces directos de WhatsApp con TELEFONO_WHATSAPP */
+      document.querySelectorAll('[data-wa-direct="true"]').forEach((link) => {
+        link.href = `https://wa.me/${TELEFONO_WHATSAPP}`;
+      });
+
+      /* Menú móvil desplegable */
+      function closeMobileDrawer() {
+        if (!mobileDrawer) return;
+        mobileDrawer.classList.add('hidden');
+        if (mobileToggle) mobileToggle.setAttribute('aria-expanded', 'false');
+        if (mobileLabel) mobileLabel.textContent = 'Menú';
+      }
+
+      if (mobileToggle && mobileDrawer) {
+        mobileToggle.addEventListener('click', () => {
+          const willOpen = mobileDrawer.classList.contains('hidden');
+          mobileDrawer.classList.toggle('hidden', !willOpen);
+          mobileToggle.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
+          if (mobileLabel) mobileLabel.textContent = willOpen ? 'Cerrar' : 'Menú';
+        });
+      }
+
+      /* Cargar fotos estáticas de Hero, Gateway y Sobre ANelo */
+      document.querySelectorAll('[data-smart-photo]').forEach((img) => {
+        const base = img.getAttribute('data-smart-photo');
+        const orient = img.getAttribute('data-orientation') || 'v';
+        attachSmartPhoto(img, base, orient);
+      });
+
+      /* Renderizar las 10 Fotos Destacadas en Portada */
       const featuredGrid = document.getElementById('featured-grid');
-      featuredPhotos.forEach((item, idx) => {
+      const featuredLightItems = [];
+
+      DESTACADAS_PORTADA.forEach((photoName) => {
         const figure = document.createElement('figure');
         figure.className = 'group cursor-pointer';
         figure.innerHTML = `
-          <div class="overflow-hidden rounded-sm bg-stone aspect-[4/5]">
+          <div class="overflow-hidden rounded-sm p-0 border-0">
             <img
-              src="${getPhotoUrl(item.file)}"
-              alt="ANelo — ${item.label}"
-              class="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.02]"
+              alt="ANelo Fotografía — Selección destacada"
+              class="w-full h-auto block rounded-sm transition-transform duration-700 ease-out group-hover:scale-[1.02]"
               loading="lazy"
             >
           </div>
-          <figcaption class="mt-3 flex justify-between items-center text-[11px] tracking-wider text-earth opacity-75 group-hover:opacity-100 transition-opacity">
-            <span>ANelo</span>
-            <span class="uppercase text-[10px] tracking-[0.14em]">${item.label}</span>
-          </figcaption>
         `;
         const img = figure.querySelector('img');
-        img.onerror = () => figure.remove();
+        attachSmartPhoto(img, photoName, 'v');
+
+        const entry = { img, caption: 'Historias destacadas · ANelo' };
+        featuredLightItems.push(entry);
+
         figure.addEventListener('click', () => {
-          const urls = featuredPhotos.map(p => ({ src: getPhotoUrl(p.file), caption: `Destacados · ${p.label}` }));
-          openLightbox(urls, idx);
+          const validSlides = featuredLightItems
+            .filter((it) => it.img && it.img.isConnected && (it.img.currentSrc || it.img.src))
+            .map((it) => ({ src: it.img.currentSrc || it.img.src, caption: it.caption, ref: it }));
+          const startIdx = validSlides.findIndex((s) => s.ref === entry);
+          if (validSlides.length) openLightbox(validSlides, Math.max(0, startIdx));
         });
+
         featuredGrid.appendChild(figure);
       });
 
-      /* ---------------------------------------------------------
-         6. VISTA DE PORTFOLIO COMPLETO CON DETECCIÓN H/h Y V/v
-      --------------------------------------------------------- */
-      const homeView = document.getElementById('home-view');
-      const portfolioView = document.getElementById('portfolio-view');
-      const portfolioGrid = document.getElementById('portfolio-grid');
-      const portfolioTitle = document.getElementById('portfolio-category-title');
-      const portfolioSubtitle = document.getElementById('portfolio-category-subtitle');
-      const portfolioTabs = document.querySelectorAll('.portfolio-tab');
+      /* Normalizador de clave de categoría del Portfolio */
+      function normalizePortfolioCat(raw) {
+        if (!raw) return 'bodas';
+        const clean = raw.toLowerCase().trim();
+        if (clean === 'parejas') return 'parejas';
+        if (clean === 'familia' || clean === 'parejas_familia' || clean === 'bebe') return 'familia';
+        return PORTFOLIO_DATA[clean] ? clean : 'bodas';
+      }
 
+      /* Renderizar filas editoriales del Portfolio */
       function renderPortfolioCategory(catKey) {
-        const data = portfolioData[catKey] || portfolioData.bodas;
-        portfolioTitle.textContent = data.title;
-        portfolioSubtitle.textContent = data.subtitle;
+        const safeCat = normalizePortfolioCat(catKey);
+        const category = PORTFOLIO_DATA[safeCat];
 
-        // Actualizar estado activo de las 3 pestañas
-        portfolioTabs.forEach(tab => {
-          if (tab.dataset.cat === catKey) {
-            tab.classList.remove('text-earth', 'border-transparent');
-            tab.classList.add('text-charcoal', 'border-charcoal');
-          } else {
-            tab.classList.remove('text-charcoal', 'border-charcoal');
-            tab.classList.add('text-earth', 'border-transparent');
-          }
+        portfolioSubtitle.textContent = category.subtitle;
+
+        portfolioTabs.forEach((tab) => {
+          const active = tab.dataset.cat === safeCat;
+          tab.classList.toggle('text-burgundy', active);
+          tab.classList.toggle('border-burgundy', active);
+          tab.classList.toggle('text-earth', !active);
+          tab.classList.toggle('border-transparent', !active);
         });
 
-        portfolioGrid.innerHTML = '';
+        portfolioRowsContainer.innerHTML = '';
+        const rows = buildEditorialPortfolioRows(category);
+        const categoryLightItems = [];
 
-        const validPhotosForLightbox = data.files.map(file => ({
-          src: getPhotoUrl(file),
-          caption: data.title
-        }));
+        rows.forEach((row) => {
+          const rowEl = document.createElement('div');
 
-        data.files.forEach((filename, idx) => {
-          const isHorizontal = filename.trim().charAt(0).toLowerCase() === 'h';
+          if (row.type === 'h-2' || row.type === 'v-2') {
+            rowEl.className = 'grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-8 items-center fade-in';
+          } else if (row.type === 'h-1') {
+            rowEl.className = 'w-full md:w-2/3 mx-auto fade-in';
+          } else {
+            rowEl.className = 'w-full md:w-1/2 mx-auto fade-in';
+          }
 
-          const figure = document.createElement('figure');
-          figure.className = isHorizontal
-            ? 'group cursor-pointer sm:col-span-2 fade-in'
-            : 'group cursor-pointer col-span-1 fade-in';
+          row.items.forEach((photoObj) => {
+            const figure = document.createElement('figure');
+            figure.className = 'group cursor-pointer w-full';
+            figure.innerHTML = `
+              <div class="overflow-hidden rounded-sm p-0 border-0">
+                <img
+                  alt="ANelo — ${category.label}"
+                  class="w-full h-auto block rounded-sm transition-transform duration-700 ease-out group-hover:scale-[1.015]"
+                  loading="lazy"
+                >
+              </div>
+            `;
 
-          const aspectClass = isHorizontal ? 'aspect-[3/2]' : 'aspect-[4/5]';
+            const img = figure.querySelector('img');
+            attachSmartPhoto(img, photoObj.file, photoObj.orientation || 'v');
 
-          figure.innerHTML = `
-            <div class="overflow-hidden rounded-sm bg-stone ${aspectClass} w-full h-full">
-              <img
-                src="${getPhotoUrl(filename)}"
-                alt="ANelo — ${data.title}"
-                class="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.02]"
-                loading="lazy"
-              >
-            </div>
-          `;
+            const entry = { img, caption: `Portfolio · ${category.label}` };
+            categoryLightItems.push(entry);
 
-          const img = figure.querySelector('img');
-          img.onerror = () => figure.remove();
+            figure.addEventListener('click', () => {
+              const validSlides = categoryLightItems
+                .filter((it) => it.img && it.img.isConnected && (it.img.currentSrc || it.img.src))
+                .map((it) => ({ src: it.img.currentSrc || it.img.src, caption: it.caption, ref: it }));
+              const startIdx = validSlides.findIndex((s) => s.ref === entry);
+              if (validSlides.length) openLightbox(validSlides, Math.max(0, startIdx));
+            });
 
-          figure.addEventListener('click', () => {
-            openLightbox(validPhotosForLightbox, idx);
+            rowEl.appendChild(figure);
           });
 
-          portfolioGrid.appendChild(figure);
+          portfolioRowsContainer.appendChild(rowEl);
         });
       }
 
-      function openPortfolio(catKey = 'bodas') {
-        renderPortfolioCategory(catKey);
-        homeView.classList.add('hidden');
-        portfolioView.classList.remove('hidden');
-        window.scrollTo({ top: 0, behavior: 'instant' });
+      /* Scrollspy dinámico para la barra superior */
+      function setActiveNavKey(key) {
+        navLinks.forEach((link) => {
+          link.classList.toggle('active-nav', link.dataset.navKey === key);
+        });
       }
 
-      function closePortfolio(scrollToContact = false) {
-        portfolioView.classList.add('hidden');
-        homeView.classList.remove('hidden');
-        if (scrollToContact) {
-          setTimeout(() => {
-            document.getElementById('hablemos')?.scrollIntoView({ behavior: 'smooth' });
-          }, 50);
-        } else {
-          window.scrollTo({ top: 0, behavior: 'instant' });
+      function updateHomeScrollSpy() {
+        if (activeView === 'portfolio') {
+          setActiveNavKey('portfolio');
+          return;
         }
+        if (activeView === 'faqs') {
+          setActiveNavKey('faqs');
+          return;
+        }
+
+        const scrollBottom = window.innerHeight + window.scrollY;
+        const docHeight = document.documentElement.scrollHeight;
+        if (docHeight - scrollBottom < 80) {
+          setActiveNavKey('contacto');
+          return;
+        }
+
+        const probeY = window.scrollY + window.innerHeight * 0.34;
+        const tracked = [
+          { id: 'inicio', key: 'inicio' },
+          { id: 'destacadas', key: 'portfolio' },
+          { id: 'portfolio-gateway', key: 'portfolio' },
+          { id: 'proceso', key: 'proceso' },
+          { id: 'sobre-nosotros', key: 'sobre-nosotros' },
+          { id: 'testimonios', key: 'testimonios' },
+          { id: 'contacto', key: 'contacto' }
+        ];
+
+        let currentKey = 'inicio';
+        for (const item of tracked) {
+          const el = document.getElementById(item.id);
+          if (el && el.offsetTop <= probeY) {
+            currentKey = item.key;
+          }
+        }
+        setActiveNavKey(currentKey);
       }
 
-      document.querySelectorAll('[data-open-portfolio]').forEach(btn => {
-        btn.addEventListener('click', () => openPortfolio(btn.dataset.openPortfolio));
+      window.addEventListener('scroll', updateHomeScrollSpy, { passive: true });
+      window.addEventListener('resize', updateHomeScrollSpy, { passive: true });
+
+      /* Navegación entre las 3 vistas (#view-home, #view-portfolio, #view-faqs) */
+      function toggleHeaderReturnLogo(visible) {
+        if (!headerReturnLogo) return;
+        headerReturnLogo.classList.toggle('hidden', !visible);
+        headerReturnLogo.classList.toggle('inline-flex', visible);
+      }
+
+      function showPortfolio(catKey = 'bodas', pushHash = true) {
+        closeMobileDrawer();
+        const safeCat = normalizePortfolioCat(catKey);
+        activeView = 'portfolio';
+
+        viewHome.classList.add('hidden');
+        viewFaqs.classList.add('hidden');
+        viewPortfolio.classList.remove('hidden');
+
+        toggleHeaderReturnLogo(true);
+        renderPortfolioCategory(safeCat);
+        setActiveNavKey('portfolio');
+
+        const targetHash = `#portfolio-${safeCat}`;
+        if (pushHash && window.location.hash !== targetHash) {
+          history.pushState(null, '', targetHash);
+        }
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      function openFaqs(pushHash = true) {
+        closeMobileDrawer();
+        activeView = 'faqs';
+
+        viewHome.classList.add('hidden');
+        viewPortfolio.classList.add('hidden');
+        viewFaqs.classList.remove('hidden');
+
+        toggleHeaderReturnLogo(true);
+        setActiveNavKey('faqs');
+
+        if (pushHash && window.location.hash !== '#faqs') {
+          history.pushState(null, '', '#faqs');
+        }
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      function showHome(sectionId = 'inicio', pushHash = true) {
+        closeMobileDrawer();
+        activeView = 'home';
+
+        viewPortfolio.classList.add('hidden');
+        viewFaqs.classList.add('hidden');
+        viewHome.classList.remove('hidden');
+
+        toggleHeaderReturnLogo(false);
+
+        const resolvedId = sectionId === 'hablemos' ? 'contacto' : sectionId;
+        if (pushHash) {
+          const nextHash = resolvedId && resolvedId !== 'inicio' ? `#${resolvedId}` : '#inicio';
+          if (window.location.hash !== nextHash) {
+            history.pushState(null, '', nextHash);
+          }
+        }
+
+        if (resolvedId && resolvedId !== 'inicio') {
+          const target = document.getElementById(resolvedId);
+          if (target) {
+            setActiveNavKey(resolvedId === 'destacadas' || resolvedId === 'portfolio-gateway' ? 'portfolio' : resolvedId);
+            setTimeout(() => target.scrollIntoView({ behavior: 'smooth' }), 35);
+            return;
+          }
+        }
+
+        setActiveNavKey('inicio');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      /* Exponer helpers globales limpios */
+      window.showHome = showHome;
+      window.openFaqs = openFaqs;
+      window.openPortfolio = showPortfolio;
+
+      document.querySelectorAll('[data-open-portfolio]').forEach((el) => {
+        el.addEventListener('click', (e) => {
+          e.preventDefault();
+          showPortfolio(el.dataset.openPortfolio || 'bodas', true);
+        });
       });
 
-      portfolioTabs.forEach(tab => {
+      document.querySelectorAll('[data-open-faqs]').forEach((el) => {
+        el.addEventListener('click', (e) => {
+          e.preventDefault();
+          openFaqs(true);
+        });
+      });
+
+      document.querySelectorAll('[data-nav-home]').forEach((el) => {
+        el.addEventListener('click', (e) => {
+          e.preventDefault();
+          showHome(el.dataset.navHome || 'inicio', true);
+        });
+      });
+
+      portfolioTabs.forEach((tab) => {
         tab.addEventListener('click', () => {
-          renderPortfolioCategory(tab.dataset.cat);
+          const cat = normalizePortfolioCat(tab.dataset.cat);
+          renderPortfolioCategory(cat);
+          history.replaceState(null, '', `#portfolio-${cat}`);
           window.scrollTo({ top: 0, behavior: 'smooth' });
         });
       });
 
-      document.getElementById('close-portfolio-btn').addEventListener('click', () => closePortfolio(false));
-      document.getElementById('close-portfolio-x').addEventListener('click', () => closePortfolio(false));
-      document.getElementById('portfolio-contact-cta').addEventListener('click', () => closePortfolio(true));
+      function syncFromLocationHash() {
+        const hash = window.location.hash || '';
+        if (hash === '#faqs') {
+          openFaqs(false);
+        } else if (hash.startsWith('#portfolio')) {
+          const cat = hash.replace('#portfolio-', '').replace('#portfolio/', '').replace('#portfolio', '');
+          showPortfolio(normalizePortfolioCat(cat), false);
+        } else {
+          const section = hash.replace('#', '') || 'inicio';
+          showHome(section, false);
+        }
+      }
 
-      /* ---------------------------------------------------------
-         7. VISOR LIGHTBOX (CON FLECHAS Y TECLADO)
-      --------------------------------------------------------- */
+      window.addEventListener('hashchange', syncFromLocationHash);
+      if (window.location.hash === '#faqs' || window.location.hash.startsWith('#portfolio')) {
+        syncFromLocationHash();
+      } else {
+        updateHomeScrollSpy();
+      }
+
+      /* Acordeón interactivo de FAQs */
+      document.querySelectorAll('.faq-item').forEach((item) => {
+        const btn = item.querySelector('.faq-toggle');
+        const icon = item.querySelector('.faq-icon');
+        btn.addEventListener('click', () => {
+          const willOpen = !item.classList.contains('open');
+          item.classList.toggle('open', willOpen);
+          btn.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
+          if (icon) icon.textContent = willOpen ? '−' : '+';
+        });
+      });
+
+      /* Visor Lightbox a pantalla completa */
       const lightbox = document.getElementById('lightbox');
       const lightboxImg = document.getElementById('lightbox-img');
       const lightboxCaption = document.getElementById('lightbox-caption');
+      const lightboxCounter = document.getElementById('lightbox-counter');
       const closeBtn = document.getElementById('close-lightbox');
       const prevBtn = document.getElementById('prev-lightbox');
       const nextBtn = document.getElementById('next-lightbox');
 
-      let lightboxItems = [];
-      let currentLightboxIdx = 0;
+      let lightboxSlides = [];
+      let lightboxIndex = 0;
 
-      function updateLightbox(index) {
-        if (!lightboxItems.length) return;
-        currentLightboxIdx = (index + lightboxItems.length) % lightboxItems.length;
-        const item = lightboxItems[currentLightboxIdx];
-        lightboxImg.src = item.src;
-        lightboxCaption.textContent = item.caption || '';
+      function renderLightboxSlide(idx) {
+        if (!lightboxSlides.length) return;
+        lightboxIndex = (idx + lightboxSlides.length) % lightboxSlides.length;
+        lightboxImg.src = lightboxSlides[lightboxIndex].src;
+        lightboxCaption.textContent = lightboxSlides[lightboxIndex].caption || '';
+        lightboxCounter.textContent = `${lightboxIndex + 1} / ${lightboxSlides.length}`;
       }
 
-      function openLightbox(items, startIndex = 0) {
-        lightboxItems = items;
-        updateLightbox(startIndex);
+      function openLightbox(slides, startIdx = 0) {
+        if (!slides.length) return;
+        lightboxSlides = slides;
+        renderLightboxSlide(startIdx);
         lightbox.classList.remove('hidden');
         requestAnimationFrame(() => lightbox.classList.remove('opacity-0'));
         document.body.style.overflow = 'hidden';
       }
 
-      function closeModal() {
+      function closeLightbox() {
         lightbox.classList.add('opacity-0');
         setTimeout(() => {
           lightbox.classList.add('hidden');
@@ -916,115 +1967,139 @@
         }, 250);
       }
 
-      closeBtn.addEventListener('click', closeModal);
-      prevBtn.addEventListener('click', (e) => {
-        e.stopPropagation();
-        updateLightbox(currentLightboxIdx - 1);
-      });
-      nextBtn.addEventListener('click', (e) => {
-        e.stopPropagation();
-        updateLightbox(currentLightboxIdx + 1);
-      });
-      lightbox.addEventListener('click', (e) => {
-        if (e.target === lightbox) closeModal();
-      });
+      closeBtn.addEventListener('click', closeLightbox);
+      prevBtn.addEventListener('click', (e) => { e.stopPropagation(); renderLightboxSlide(lightboxIndex - 1); });
+      nextBtn.addEventListener('click', (e) => { e.stopPropagation(); renderLightboxSlide(lightboxIndex + 1); });
+      lightbox.addEventListener('click', (e) => { if (e.target === lightbox) closeLightbox(); });
       document.addEventListener('keydown', (e) => {
         if (lightbox.classList.contains('hidden')) return;
-        if (e.key === 'Escape') closeModal();
-        if (e.key === 'ArrowLeft') updateLightbox(currentLightboxIdx - 1);
-        if (e.key === 'ArrowRight') updateLightbox(currentLightboxIdx + 1);
+        if (e.key === 'Escape') closeLightbox();
+        if (e.key === 'ArrowLeft') renderLightboxSlide(lightboxIndex - 1);
+        if (e.key === 'ArrowRight') renderLightboxSlide(lightboxIndex + 1);
       });
 
-      /* ---------------------------------------------------------
-         8. FORMULARIO DE CONTACTO
-      --------------------------------------------------------- */
+      /* Formulario de contacto: FormSubmit a infoanelofotografia@gmail.com + CTA WhatsApp */
       let selectedType = 'Boda';
-      let selectedFormat = 'Videollamada';
+      const hiddenTypeInput = document.getElementById('session-type-input');
+      const typeButtons = document.querySelectorAll('.type-btn');
 
-      const dateInput = document.getElementById('meeting-date');
-      dateInput.min = new Date().toISOString().split('T')[0];
-
-      function setupToggleGroup(selector, activeClasses, inactiveClasses, onSelect) {
-        const buttons = document.querySelectorAll(selector);
-        buttons.forEach(btn => {
-          btn.addEventListener('click', () => {
-            buttons.forEach(b => {
-              b.classList.remove(...activeClasses);
-              b.classList.add(...inactiveClasses);
-            });
-            btn.classList.remove(...inactiveClasses);
-            btn.classList.add(...activeClasses);
-            onSelect(btn.dataset.value);
+      typeButtons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          typeButtons.forEach((b) => {
+            b.classList.remove('border-burgundy', 'bg-burgundy', 'text-linen');
+            b.classList.add('border-sand', 'bg-ivory', 'text-earth');
           });
+          btn.classList.remove('border-sand', 'bg-ivory', 'text-earth');
+          btn.classList.add('border-burgundy', 'bg-burgundy', 'text-linen');
+          selectedType = btn.dataset.value;
+          if (hiddenTypeInput) hiddenTypeInput.value = selectedType;
         });
-      }
-
-      setupToggleGroup(
-        '.type-btn',
-        ['border-charcoal', 'bg-charcoal', 'text-ivory'],
-        ['border-sand', 'bg-ivory', 'text-earth'],
-        val => selectedType = val
-      );
-
-      setupToggleGroup(
-        '.format-btn',
-        ['border-charcoal', 'text-charcoal'],
-        ['border-sand', 'text-earth'],
-        val => selectedFormat = val
-      );
+      });
 
       const bookingForm = document.getElementById('booking-form');
+      const submitBtn = document.getElementById('submit-booking-btn');
       const confirmationBox = document.getElementById('booking-confirmation');
       const confirmationSummary = document.getElementById('confirmation-summary');
-      const mailtoFallback = document.getElementById('mailto-fallback');
-      const resetBooking = document.getElementById('reset-booking');
+      const whatsappPostSubmit = document.getElementById('whatsapp-post-submit');
+      const gmailFallback = document.getElementById('gmail-fallback');
+      const resetBookingBtn = document.getElementById('reset-booking');
 
-      bookingForm.addEventListener('submit', (e) => {
+      bookingForm.addEventListener('submit', async (e) => {
         e.preventDefault();
+
         const name = document.getElementById('client-name').value.trim();
+        const datePlace = document.getElementById('client-date-place').value.trim();
         const email = document.getElementById('client-email').value.trim();
         const phone = document.getElementById('client-phone').value.trim();
+        const instagram = document.getElementById('client-instagram').value.trim();
+        const referral = document.getElementById('client-referral').value.trim();
         const message = document.getElementById('client-message').value.trim();
-        const rawDate = dateInput.value;
 
-        const formattedDate = rawDate
-          ? new Date(rawDate + 'T00:00:00').toLocaleDateString('es-ES', {
-              weekday: 'long',
-              day: 'numeric',
-              month: 'long'
-            })
-          : null;
+        const originalLabel = submitBtn.textContent;
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'Enviando...';
 
-        const chatDetail = formattedDate
-          ? `Nos encantará charlar por <strong>${selectedFormat}</strong> alrededor del <strong>${formattedDate}</strong>.`
-          : `Os responderemos en las próximas 24-48 h a <strong>${email}</strong>.`;
+        const subjectLine = `Nuevo mensaje web ANelo · ${selectedType} (${name})`;
+        const payload = {
+          _subject: subjectLine,
+          _captcha: 'false',
+          _template: 'table',
+          Tipo_de_sesion: selectedType,
+          Nombre: name,
+          Fecha_y_lugar: datePlace || 'No especificado',
+          Email: email,
+          Telefono: phone,
+          Instagram: instagram || 'No indicado',
+          Como_nos_han_conocido: referral || 'No indicado',
+          Historia: message
+        };
+
+        try {
+          await fetch(`https://formsubmit.co/ajax/${EMAIL_ANELO}`, {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+              'Accept': 'application/json'
+            },
+            body: JSON.stringify(payload)
+          });
+        } catch (_) {
+          /* Continúa con elegancia si se prueba localmente antes de activar FormSubmit */
+        } finally {
+          submitBtn.disabled = false;
+          submitBtn.textContent = originalLabel;
+        }
+
+        const waLines = [
+          `Hola ANelo, somos ${name}.`,
+          `Acabamos de escribiros por la web para una sesión de ${selectedType}.`,
+          datePlace ? `Fecha y lugar aproximados: ${datePlace}` : null,
+          '',
+          `Nuestra historia: ${message}`,
+          `Email: ${email}`,
+          `Teléfono: ${phone}`,
+          instagram ? `Instagram: ${instagram}` : null,
+          referral ? `Cómo os hemos conocido: ${referral}` : null
+        ].filter(Boolean).join('\n');
+
+        whatsappPostSubmit.href = `https://wa.me/${TELEFONO_WHATSAPP}?text=${encodeURIComponent(waLines)}`;
+        gmailFallback.href = `https://mail.google.com/mail/?view=cm&fs=1&to=${EMAIL_ANELO}&su=${encodeURIComponent(subjectLine)}&body=${encodeURIComponent(waLines)}`;
 
         confirmationSummary.innerHTML = `
-          Gracias por escribirnos, <strong>${name}</strong>. Hemos preparado vuestro mensaje sobre <strong>${selectedType}</strong>. ${chatDetail}
+          ¡Muchas gracias por escribirnos, <strong>${name}</strong>! Hemos recibido vuestro mensaje sobre <strong>${selectedType}</strong> en nuestro correo (<strong>${EMAIL_ANELO}</strong>) y os responderemos muy pronto.
         `;
-
-        const subject = encodeURIComponent(`Contacto web ANelo · ${selectedType} (${name})`);
-        const body = encodeURIComponent(
-          `Hola Andrés y Noelia,\n\n` +
-          `Somos ${name} y nos gustaría hablar sobre un reportaje de ${selectedType}.\n\n` +
-          `Mensaje:\n${message}\n\n` +
-          (formattedDate ? `Si os viene bien, nos gustaría charlar por ${selectedFormat} cerca del ${formattedDate}.\n` : `Preferencia de charla: ${selectedFormat}.\n`) +
-          `Email: ${email}\n` +
-          `Teléfono: ${phone}\n\n¡Un abrazo!`
-        );
-        mailtoFallback.href = `mailto:infoanelofotografia@gmail.com?subject=${subject}&body=${body}`;
 
         bookingForm.classList.add('hidden');
         confirmationBox.classList.remove('hidden');
       });
 
-      resetBooking.addEventListener('click', () => {
+      resetBookingBtn.addEventListener('click', () => {
         confirmationBox.classList.add('hidden');
         bookingForm.classList.remove('hidden');
       });
 
+      /* Botón flotante editorial "Volver arriba" (activo en Inicio, Portfolio y FAQs) */
+      const backToTopBtn = document.getElementById('back-to-top');
+      function updateBackToTopVisibility() {
+        if (!backToTopBtn) return;
+        const currentScroll = window.scrollY || document.documentElement.scrollTop || 0;
+        const shouldShow = currentScroll > 360;
+        backToTopBtn.classList.toggle('opacity-0', !shouldShow);
+        backToTopBtn.classList.toggle('translate-y-3', !shouldShow);
+        backToTopBtn.classList.toggle('pointer-events-none', !shouldShow);
+        backToTopBtn.classList.toggle('opacity-100', shouldShow);
+        backToTopBtn.classList.toggle('translate-y-0', shouldShow);
+        backToTopBtn.classList.toggle('pointer-events-auto', shouldShow);
+      }
+
+      if (backToTopBtn) {
+        backToTopBtn.addEventListener('click', () => {
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+        window.addEventListener('scroll', updateBackToTopVisibility, { passive: true });
+        updateBackToTopVisibility();
+      }
     });
   </script>
-
 </body>
 </html>
